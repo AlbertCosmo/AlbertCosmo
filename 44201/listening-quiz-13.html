@@ -125,15 +125,15 @@
 <div class="wrap wide">
 
   <header>
-    <a class="back" href="./">&larr; Back to Sophomore English (I), class 44201</a>
-    <p class="course">Sophomore English (I), class 44201 (F26) &nbsp;&middot;&nbsp; Listening quiz</p>
+    <a class="back" id="back" href="./">&larr; Back to Sophomore English (I), class 44201</a>
+    <p class="course" id="course">Sophomore English (I), class 44201 (F26) &nbsp;&middot;&nbsp; Listening quiz</p>
     <h1 tabindex="-1">Listening Quiz, Week 13</h1>
     <p class="lead">Watch the video and answer ten questions. The video stays on screen, so you can replay it as often as you need. When you have answered every question, press <b>Submit</b>.</p>
   </header>
 
   <details class="psg" id="passage-1" data-p="1">
     <summary>
-      <span class="ttl"><span class="pn">Week 13</span><h2>Let sleeping dogs lie</h2><span class="meta">Questions 1&ndash;10 &middot; 20 minutes</span></span>
+      <span class="ttl"><span class="pn">Week 13</span><h2>Let sleeping dogs lie</h2><span class="meta">Questions 1&ndash;10 &middot; 10 minutes</span></span>
       <span class="score" aria-live="polite"><span class="lbl">Score</span> <b>&ndash; / 10</b></span>
     </summary>
     <div class="body">
@@ -202,6 +202,13 @@
       ex:"It is an everyday saying used to give advice, as Dan does with Anna." }
   ];
 
+  // Shared by classes 44201 and 84202: ?c=84202 shows that class's name and back link.
+  if (/[?&]c=84202(&|$)/.test(location.search)){
+    var bk = document.getElementById('back'), cs = document.getElementById('course');
+    bk.href = '../84202/'; bk.textContent = '\u2190 Back to Sophomore English (I), class 84202';
+    cs.textContent = 'Sophomore English (I), class 84202 (F26) \u00b7 Listening quiz';
+  }
+
   function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
   var box = document.getElementById('passage-1'), qsWrap = box.querySelector('.qs');
@@ -266,15 +273,15 @@
     resetTimer();
   }
 
-  // 20-minute countdown; it only warns, it never locks the answers.
-  var clock = box.querySelector('.clock'), tBtn = box.querySelector('.timer'), left = 1200, tick = null;
+  // 10-minute countdown; it only warns, it never locks the answers.
+  var clock = box.querySelector('.clock'), tBtn = box.querySelector('.timer'), left = 600, tick = null;
   function show(){
     var m = Math.floor(Math.abs(left) / 60), s = Math.abs(left) % 60;
     clock.textContent = (left < 0 ? '+' : '') + m + ':' + (s < 10 ? '0' : '') + s;
     clock.classList.toggle('up', left <= 0);
   }
   function stopTimer(){ if (tick){ clearInterval(tick); tick = null; tBtn.textContent = 'Resume timer'; } }
-  function resetTimer(){ stopTimer(); left = 1200; show(); tBtn.textContent = 'Start timer'; }
+  function resetTimer(){ stopTimer(); left = 600; show(); tBtn.textContent = 'Start timer'; }
   tBtn.addEventListener('click', function(){
     if (tick){ stopTimer(); return; }
     tBtn.textContent = 'Pause timer';
@@ -297,6 +304,7 @@
   box.open = true;
 })();
 </script>
-<script src="../89154/exam-mode.js?v=20261202"></script>
+<script src="../89154/exam-mode.js?v=20261202b"></script>
+<script src="../assets/next-quiz.js?v=20261202"></script>
 </body>
 </html>

@@ -62,6 +62,9 @@
 
   var awayStart = null, blurTimer = null, ignoreUntil = 0, autoSubmitting = false;
 
+  // For next-quiz.js: who is taking the quiz, and whether a report is still waiting to be sent.
+  window.examMode = { who: function () { return state.who; }, pending: function () { return !!state.outbox; } };
+
   // ---------- styles
   var css = document.createElement('style');
   css.textContent =
@@ -403,7 +406,13 @@
          '<button type="button">' + (state.events.length >= MAX ? 'Submit and see my result' : 'Continue the quiz') + '</button>', false, start);
     return;
   }
+  // Coming straight from the previous quiz in a set (next-quiz.js): fill in the name and number, once.
   var who = null;
+  try {
+    var ho = JSON.parse(sessionStorage.getItem('exam:handoff') || 'null');
+    sessionStorage.removeItem('exam:handoff');
+    if (ho && ho.to === location.pathname.replace(/\.html$/, '') && Date.now() - ho.at < 15 * 60 * 1000) who = { name: ho.name, id: ho.id };
+  } catch (e) {}
   show('<h2>Exam mode</h2><p>Read this before you begin.</p>' + rules +
        (canFs() ? '' : '<p>Full screen is not available on this device; leaving the page is still recorded.</p>') +
        '<div class="xm-who"><label>Your name<input id="xm-name" autocomplete="off" maxlength="80" value="' + esc(who && who.name || '') + '"></label>' +

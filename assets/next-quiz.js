@@ -47,14 +47,30 @@
     var here = norm(location.pathname), sets = SETS[CLASS] || [];
     for (var s = 0; s < sets.length; s++) {
       for (var j = 0; j < sets[s].length - 1; j++) {
-        if (norm(sets[s][j].path) === here) {
-          var nx = sets[s][j + 1], q = 'c=' + encodeURIComponent(CLASS);
+        if (norm(sets[s][j].path) !== here) continue;
+        // Skip a quiz this device has already submitted: exam mode would only show "Already submitted".
+        for (var k = j + 1; k < sets[s].length; k++) {
+          var nx = sets[s][k];
+          if (EXAM && submittedHere(nx.path)) continue;
+          var q = 'c=' + encodeURIComponent(CLASS);
           if (EXAM) q += '&exam' + (params.get('exam') ? '=' + encodeURIComponent(params.get('exam')) : '');
           return { href: nx.path + '?' + q + '#passage-1', path: nx.path, name: nx.name };
         }
+        return null;
       }
     }
     return null;
+  }
+
+  // Same record and same 2-hour expiry as exam-mode.js.
+  function submittedHere(path) {
+    try {
+      var st = JSON.parse(localStorage.getItem('exam:' + CLASS + ':' + path + '#passage-1'));
+      if (!st || !st.done) return false;
+      var t = st.finishedAt || st.startedAt || 0;
+      (st.events || []).forEach(function (e) { t = Math.max(t, e.at + (e.ms || 0)); });
+      return Date.now() - t < 2 * 3600 * 1000;
+    } catch (e) { return false; }
   }
 
   var css = document.createElement('style');

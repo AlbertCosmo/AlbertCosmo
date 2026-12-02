@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Quiz, Week 13: Dead Giveaway</title>
+<meta name="description" content="A listening quiz on the idiom 'dead giveaway', with the video pinned on screen.">
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#0d0d0d; --mute:#3f3e3b; --faint:#67655f;
+    --rule:#ddd9d3; --accent:#6b1723; --card:#ffffff;
+    --ok:#1e7a3c; --okbg:rgba(30,122,60,.08); --bad:#b42318; --badbg:rgba(180,35,24,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --ink:#f5f3f0; --mute:#c8c6c2; --faint:#a09e9a;
+           --rule:#343434; --accent:#eb9ba5; --card:#1c1c1c;
+           --ok:#7ed49b; --okbg:rgba(126,212,155,.12); --bad:#f28b82; --badbg:rgba(242,139,130,.12); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:21px/1.66 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans TC",sans-serif;
+    -webkit-font-smoothing:antialiased; -webkit-user-select:none; user-select:none;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:64px 30px 100px}
+  a{color:var(--accent)}
+  .back{display:inline-block; font-size:17px; font-weight:600; text-decoration:none;
+        border-bottom:1px solid currentColor; margin-bottom:26px}
+  .back:hover{opacity:.7}
+  header{padding-bottom:30px; border-bottom:1px solid var(--rule)}
+  .course{margin:0 0 8px; font-size:15px; color:var(--faint); letter-spacing:.05em; text-transform:uppercase; font-weight:600}
+  h1{margin:0 0 14px; font-size:42px; line-height:1.16; font-weight:650; letter-spacing:-.018em}
+  h1:focus{outline:none}
+  .lead{color:var(--mute); font-size:19.5px; margin:0}
+
+  .psg{margin-top:26px; background:var(--card); border:1px solid var(--rule); border-radius:10px}
+  .psg > summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:14px; padding:20px 26px}
+  .psg > summary::-webkit-details-marker{display:none}
+  .psg .ttl{flex:1 1 auto; min-width:0}
+  .psg .pn{display:block; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .psg h2{margin:2px 0 0; font-size:25px; font-weight:650; letter-spacing:-.01em; line-height:1.3}
+  .psg .meta{display:block; font-size:16px; color:var(--faint); margin-top:2px}
+  .score{flex:0 0 auto; white-space:nowrap; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:700}
+  .score b{color:var(--accent); font-size:18px; letter-spacing:0; margin-left:6px}
+  .body{padding:0 26px 26px; border-top:1px solid var(--rule)}
+
+  .bar{display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:18px 0}
+  .clock{font:600 22px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink); min-width:76px}
+  .clock.up{color:var(--bad)}
+  .ctl{font:inherit; font-size:16px; font-weight:600; padding:9px 18px; border-radius:7px; cursor:pointer;
+       background:var(--bg); color:var(--ink); border:1.5px solid var(--rule); -webkit-appearance:none; appearance:none; touch-action:manipulation}
+  .ctl:hover{opacity:.8}
+  .ctl:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .ctl.main{background:var(--accent); color:#fff; border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .ctl.main{color:#141414} }
+  .ctl[hidden]{display:none}
+  .ctl.sm{font-size:14px; padding:4px 11px; margin-top:8px}
+
+  /* The video stays on screen while the questions scroll. */
+  .player{position:sticky; top:0; z-index:5; background:var(--card); padding:10px 0}
+  .vid{position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden}
+  .vid iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .ptip{margin:8px 0 0; font-size:15px; color:var(--faint); line-height:1.4}
+  .split{display:block}
+  .qs{margin-top:14px}
+
+  .q{padding:14px 0; border-bottom:1px solid var(--rule)}
+  .q:last-child{border-bottom:0}
+  .qt{margin:0 0 10px; font-size:18px; font-weight:500; line-height:1.5}
+  .qn{font-size:14px; letter-spacing:.06em; color:var(--accent); font-weight:700; margin-right:8px}
+  .opts{display:grid; gap:7px}
+  .opt{display:flex; align-items:flex-start; gap:12px; width:100%; margin:0; text-align:left;
+       font:inherit; font-size:17px; line-height:1.45; color:var(--ink); background:var(--bg);
+       border:1.5px solid var(--rule); border-radius:7px; padding:9px 13px; cursor:pointer;
+       -webkit-appearance:none; appearance:none; touch-action:manipulation}
+  .opt:hover:not(:disabled){border-color:var(--faint)}
+  .opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .opt:disabled{cursor:default}
+  .opt .k{flex:0 0 auto; width:25px; height:25px; margin-top:1px; border-radius:50%; border:1.5px solid var(--faint);
+          color:var(--mute); font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center}
+  .opt .t{flex:1 1 0; min-width:0}
+  .opt.sel{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+  .opt.sel .k{background:var(--accent); border-color:var(--accent); color:var(--card)}
+  .opt.ok{border-color:var(--ok); background:var(--okbg); box-shadow:none}
+  .opt.ok .k{border-color:var(--ok); background:transparent; color:var(--ok)}
+  .opt.bad{border-color:var(--bad); background:var(--badbg); box-shadow:none}
+  .opt.bad .k{border-color:var(--bad); background:transparent; color:var(--bad)}
+  .hintt{margin:8px 0 0; font-size:15.5px; color:var(--mute); font-style:italic}
+  .hintt[hidden]{display:none}
+
+  .fb{margin:10px 0 0; padding:10px 14px; border-left:3px solid var(--rule); font-size:16.5px; line-height:1.55; color:var(--mute)}
+  .fb[hidden]{display:none}
+  .fb .res{font-weight:700}
+  .fb .res.ok{color:var(--ok)}
+  .fb .res.bad{color:var(--bad)}
+  .sum{margin:18px 0 0; padding:14px 18px; border-radius:8px; background:var(--bg); border:1px solid var(--rule); font-size:18px}
+  .sum[hidden]{display:none}
+  .sum b{color:var(--accent)}
+
+  footer{margin-top:60px; padding-top:22px; border-top:1px solid var(--rule); font-size:15.5px; color:var(--faint)}
+
+  /* Wide screens: video on the left, questions on the right. */
+  @media (min-width:1100px){
+    .wrap.wide{max-width:1320px}
+    .wrap.wide > header, .wrap.wide > footer{max-width:820px}
+    .split{display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start}
+    .player{top:16px; padding:0}
+    .qs{margin-top:0}
+  }
+  @media (max-width:600px){
+    .wrap{padding:40px 16px 80px}
+    h1{font-size:33px}
+    .psg > summary{padding:16px 18px}
+    .body{padding:0 14px 20px}
+    .psg h2{font-size:21px}
+    .score .lbl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+    .ptip{font-size:13.5px}
+  }
+  @media print{ body{display:none!important} }
+</style>
+<script src="../assets/no-copy.js?v=20261124"></script>
+</head>
+<body>
+<div class="wrap wide">
+
+  <header>
+    <a class="back" href="./">&larr; Back to Sophomore English (I), class 44201</a>
+    <p class="course">Sophomore English (I), class 44201 (F26) &nbsp;&middot;&nbsp; Listening quiz</p>
+    <h1 tabindex="-1">Listening Quiz, Week 13</h1>
+    <p class="lead">Watch the video and answer ten questions. The video stays on screen, so you can replay it as often as you need. When you have answered every question, press <b>Submit</b>.</p>
+  </header>
+
+  <details class="psg" id="passage-1" data-p="1">
+    <summary>
+      <span class="ttl"><span class="pn">Week 13</span><h2>Dead giveaway</h2><span class="meta">Questions 1&ndash;10 &middot; 20 minutes</span></span>
+      <span class="score" aria-live="polite"><span class="lbl">Score</span> <b>&ndash; / 10</b></span>
+    </summary>
+    <div class="body">
+      <div class="bar"><span class="clock" aria-live="off">20:00</span><button type="button" class="ctl timer">Start timer</button></div>
+      <div class="split">
+        <div class="player">
+          <div class="vid">
+            <iframe src="https://www.youtube-nocookie.com/embed/TnE5Ke9OwP0?rel=0&amp;fs=0&amp;playsinline=1&amp;modestbranding=1"
+                    title="Dead giveaway (video)" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <p class="ptip">Use the player&rsquo;s controls to pause, rewind or replay. Stay on this page: do not open the video on YouTube.</p>
+        </div>
+        <div class="qs"></div>
+      </div>
+      <div class="bar"><button type="button" class="ctl main submit">Submit</button><button type="button" class="ctl reset" hidden>Try again</button></div>
+      <p class="sum" hidden></p>
+    </div>
+  </details>
+
+  <footer>Questions adapted for classroom use. Video: <i>Dead giveaway</i>, embedded from YouTube.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var QS = [
+ {
+  "q": "In the video’s office conversation, why does Andrew call Bob’s suit a “dead giveaway”?",
+  "o": [
+   "It unmistakably reveals that Bob has a job interview.",
+   "It proves Bob was recently promoted to manager.",
+   "It violates the company’s strict dress code.",
+   "It shows Bob is trying to hide a mistake in accounting."
+  ],
+  "a": "A",
+  "h": "Compare what Bob normally wears to work with what he is wearing today.",
+  "ex": "Because Bob normally dresses casually in shorts and sneakers, suddenly wearing a suit makes his interview obvious."
+ },
+ {
+  "q": "According to the host’s explanation, what does the word “dead” mean in the expression “dead giveaway”?",
+  "o": [
+   "Frightening and morbid",
+   "Accidental and unfortunate",
+   "Totally and completely",
+   "Quietly and secretly"
+  ],
+  "a": "C",
+  "h": "Think about how “dead” functions as an adverbial intensifier before “giveaway.”",
+  "ex": "In this idiom, “dead” acts as an intensifier meaning completely or unmistakably, rather than referring to death."
+ },
+ {
+  "q": "Which scenario best illustrates a “dead giveaway”?",
+  "o": [
+   "A child denies eating chocolate while having melted chocolate on their face.",
+   "A friend declines dessert after finishing a large dinner.",
+   "A student studies in the library before final exams.",
+   "A coworker arrives five minutes late because of heavy traffic."
+  ],
+  "a": "A",
+  "h": "Look for a detail that makes a hidden truth impossible to conceal.",
+  "ex": "The chocolate stain immediately and completely exposes the truth despite the child’s denial."
+ },
+ {
+  "q": "Which sentence uses the idiom “dead giveaway” with natural English grammar?",
+  "o": [
+   "She looked very dead giveaway when asked about the missing keys.",
+   "His nervous laugh dead giveawayed the surprise party.",
+   "The flour on her apron was a dead giveaway that she had been baking.",
+   "They dead giveaway their plans by booking flights early."
+  ],
+  "a": "C",
+  "h": "Check which part of speech “giveaway” belongs to in the video’s dialogue.",
+  "ex": "“Dead giveaway” functions properly here as a singular countable noun phrase following “was a.”"
+ },
+ {
+  "q": "Why does Anna specify that Bob’s interview is “for another job” rather than an internal meeting?",
+  "o": [
+   "Bob has no reason to dress formally for his current workplace.",
+   "The company only holds interviews on weekends.",
+   "Accounting employees are forbidden from wearing suits internally.",
+   "Andrew already received an email about Bob’s resignation."
+  ],
+  "a": "A",
+  "h": "Consider what Bob’s daily wardrobe tells you about his current office culture.",
+  "ex": "Since Bob wears shorts and sneakers every day at his current job, dressing up signals he is impressing an outside employer."
+ },
+ {
+  "q": "Which phrase can best replace “a dead giveaway” in the sentence: “The British spelling of ‘colour’ was a dead giveaway that the author was not American”?",
+  "o": [
+   "an unmistakable clue",
+   "a dangerous risk",
+   "a minor coincidence",
+   "a misleading distraction"
+  ],
+  "a": "A",
+  "h": "Substitute the video’s definition—“something that clearly shows the truth”—into the sentence.",
+  "ex": "An unmistakable clue preserves the exact meaning of something that clearly and completely reveals the truth."
+ },
+ {
+  "q": "In which other common English expression does “dead” carry the same intensifying meaning as in “dead giveaway”?",
+  "o": [
+   "Dead silence",
+   "Dead weight",
+   "Dead certain",
+   "Dead end"
+  ],
+  "a": "C",
+  "h": "Test which phrase allows you to replace “dead” cleanly with “completely.”",
+  "ex": "“Dead certain” means totally and completely sure, using “dead” as the exact same intensifier."
+ },
+ {
+  "q": "Read this short scenario: “Maya claimed she hadn’t been outside in the rain, even though she was holding a wet umbrella, wearing muddy boots, and checking her watch.” Which detail is NOT a dead giveaway that she went outside?",
+  "o": [
+   "Leaving wet footprints across the hallway",
+   "Wearing freshly muddied boots",
+   "Holding a dripping wet umbrella",
+   "Checking the time on her watch"
+  ],
+  "a": "D",
+  "h": "Identify the single action that could happen even if she never stepped outdoors.",
+  "ex": "Checking a watch is an ordinary indoor action and does not reveal whether she was outside in the rain."
+ },
+ {
+  "q": "What is the key difference between a “dead giveaway” and a “red herring”?",
+  "o": [
+   "A dead giveaway is intentional, whereas a red herring is always accidental.",
+   "A dead giveaway reveals the truth, whereas a red herring misleads people away from it.",
+   "A dead giveaway is formal academic jargon, whereas a red herring is casual slang.",
+   "A dead giveaway applies only to clothing, whereas a red herring applies to speech."
+  ],
+  "a": "B",
+  "h": "Compare whether each type of clue points toward or away from what actually happened.",
+  "ex": "A dead giveaway exposes reality unmistakably, while a red herring is a false clue that diverts attention."
+ },
+ {
+  "q": "How is the idiom “dead giveaway” typically used in terms of register and tone?",
+  "o": [
+   "As a conversational phrase used when an obvious clue exposes a secret",
+   "As a strictly legal term used in courtroom contracts",
+   "As a technical accounting term for charitable tax deductions",
+   "As a solemn expression reserved for discussing tragedies"
+  ],
+  "a": "A",
+  "h": "Recall the setting and tone of the conversation between Anna and Andrew.",
+  "ex": "Speakers routinely use it in casual or workplace conversations when a telltale sign makes something obvious."
+ }
+];
+
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  var box = document.getElementById('passage-1'), qsWrap = box.querySelector('.qs');
+  QS.forEach(function(qd, i){
+    qd.n = i + 1;
+    var d = el('div','q'); d.qd = qd; d.dataset.n = String(qd.n);
+    var lab = el('p','qt','<span class="qn">' + qd.n + '</span>' + qd.q); lab.id = 'q' + qd.n;
+    d.appendChild(lab);
+    var g = el('div','opts'); g.setAttribute('role','group'); g.setAttribute('aria-labelledby', lab.id);
+    qd.o.forEach(function(t, j){
+      var k = 'ABCD'[j], b = el('button','opt','<span class="k">' + k + '</span> <span class="t">' + t + '</span>');
+      b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-pressed','false');
+      g.appendChild(b);
+    });
+    d.appendChild(g);
+    var hb = el('button','ctl sm hbtn','Show hint'); hb.type = 'button'; d.appendChild(hb);
+    var ht = el('p','hintt','Hint: ' + qd.h); ht.hidden = true; d.appendChild(ht);
+    d.appendChild(el('p','fb')).hidden = true;
+    qsWrap.appendChild(d);
+  });
+
+  var total = QS.length, done = false;
+  var scoreB = box.querySelector('.score b'), sum = box.querySelector('.sum');
+  var subBtn = box.querySelector('.submit'), resetBtn = box.querySelector('.reset');
+
+  qsWrap.addEventListener('click', function(e){
+    var hb = e.target.closest('.hbtn');
+    if (hb){ var ht = hb.nextElementSibling; ht.hidden = !ht.hidden; hb.textContent = ht.hidden ? 'Show hint' : 'Hide hint'; return; }
+    var b = e.target.closest('.opt');
+    if (!b || done) return;
+    var q = b.closest('.q');
+    q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); o.setAttribute('aria-pressed','false'); });
+    b.classList.add('sel'); b.setAttribute('aria-pressed','true');
+  });
+
+  function submit(){
+    if (done) return;
+    var unanswered = qsWrap.querySelectorAll('.q').length - qsWrap.querySelectorAll('.opt.sel').length;
+    if (unanswered && !confirm(unanswered + (unanswered === 1 ? ' question is' : ' questions are') + ' still unanswered. Submit anyway?')) return;
+    done = true; stopTimer();
+    var got = 0;
+    qsWrap.querySelectorAll('.q').forEach(function(q){
+      var qd = q.qd, fb = q.querySelector('.fb'), pick = q.querySelector('.opt.sel');
+      var ok = !!pick && pick.dataset.k === qd.a;
+      q.querySelectorAll('.opt').forEach(function(b){ b.disabled = true; b.classList.remove('sel'); if (b.dataset.k === qd.a) b.classList.add('ok'); });
+      if (pick && !ok) pick.classList.add('bad');
+      fb.innerHTML = '<span class="res ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Correct.' : (pick ? '✗ Incorrect.' : '✗ No answer.') + ' Answer: ' + qd.a + '.') + '</span> ' + qd.ex;
+      fb.hidden = false;
+      if (ok) got++;
+    });
+    scoreB.textContent = got + ' / ' + total;
+    sum.innerHTML = 'You scored <b>' + got + ' / ' + total + '</b>. Read the explanation under each question, then watch the video again to hear the key parts.';
+    sum.hidden = false; subBtn.hidden = true; resetBtn.hidden = false;
+    sum.setAttribute('tabindex','-1'); sum.focus();
+  }
+  function reset(){
+    done = false;
+    qsWrap.querySelectorAll('.opt').forEach(function(b){ b.disabled = false; b.classList.remove('sel','ok','bad'); b.setAttribute('aria-pressed','false'); });
+    qsWrap.querySelectorAll('.fb').forEach(function(fb){ fb.hidden = true; fb.innerHTML = ''; });
+    scoreB.textContent = '– / ' + total;
+    sum.hidden = true; subBtn.hidden = false; resetBtn.hidden = true;
+    resetTimer();
+  }
+
+  // 20-minute countdown; it only warns, it never locks the answers.
+  var clock = box.querySelector('.clock'), tBtn = box.querySelector('.timer'), left = 1200, tick = null;
+  function show(){
+    var m = Math.floor(Math.abs(left) / 60), s = Math.abs(left) % 60;
+    clock.textContent = (left < 0 ? '+' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    clock.classList.toggle('up', left <= 0);
+  }
+  function stopTimer(){ if (tick){ clearInterval(tick); tick = null; tBtn.textContent = 'Resume timer'; } }
+  function resetTimer(){ stopTimer(); left = 1200; show(); tBtn.textContent = 'Start timer'; }
+  tBtn.addEventListener('click', function(){
+    if (tick){ stopTimer(); return; }
+    tBtn.textContent = 'Pause timer';
+    tick = setInterval(function(){ left--; show(); }, 1000);
+  });
+  subBtn.addEventListener('click', submit);
+  resetBtn.addEventListener('click', reset);
+  show();
+
+  // Clicking the video moves keyboard focus into it, and the page then cannot see a later
+  // switch to another window. Take focus straight back so exam mode keeps watching.
+  var h1 = document.querySelector('h1');
+  window.addEventListener('blur', function(){
+    setTimeout(function(){
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME') { a.blur(); h1.focus({ preventScroll:true }); }
+    }, 250);
+  });
+
+  box.open = true;
+})();
+</script>
+<script src="../89154/exam-mode.js?v=20261202"></script>
+</body>
+</html>

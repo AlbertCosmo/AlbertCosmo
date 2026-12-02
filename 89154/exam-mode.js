@@ -378,7 +378,7 @@
     '<ul>' +
     '<li><b>Stay on this page until you submit.</b> Switching to another tab or app, another window, or out of full screen is recorded.</li>' +
     '<li>You may leave <b>' + (MAX - 1) + (MAX - 1 === 1 ? ' time' : ' times') + '</b> with a warning. The ' + (MAX === 1 ? 'first' : MAX === 2 ? '2nd' : MAX === 3 ? '3rd' : MAX + 'th') + ' time, your answers are <b>submitted automatically</b>.</li>' +
-    '<li>Copying, pasting, right-click and printing are turned off. You can still highlight the passage.</li>' +
+    '<li>Copying, pasting, right-click and printing are turned off.' + (document.querySelector('.text') ? ' You can still highlight the passage.' : '') + '</li>' +
     '<li>Your result will show how many times you left and for how long. Your teacher may ask to see it.</li>' +
     '</ul>';
 

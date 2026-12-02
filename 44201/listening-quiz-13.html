@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Quiz, Week 13: Let Sleeping Dogs Lie</title>
+<meta name="description" content="A listening quiz on the idiom 'let sleeping dogs lie', with the video pinned on screen.">
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#0d0d0d; --mute:#3f3e3b; --faint:#67655f;
+    --rule:#ddd9d3; --accent:#6b1723; --card:#ffffff;
+    --ok:#1e7a3c; --okbg:rgba(30,122,60,.08); --bad:#b42318; --badbg:rgba(180,35,24,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --ink:#f5f3f0; --mute:#c8c6c2; --faint:#a09e9a;
+           --rule:#343434; --accent:#eb9ba5; --card:#1c1c1c;
+           --ok:#7ed49b; --okbg:rgba(126,212,155,.12); --bad:#f28b82; --badbg:rgba(242,139,130,.12); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:21px/1.66 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans TC",sans-serif;
+    -webkit-font-smoothing:antialiased; -webkit-user-select:none; user-select:none;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:64px 30px 100px}
+  a{color:var(--accent)}
+  .back{display:inline-block; font-size:17px; font-weight:600; text-decoration:none;
+        border-bottom:1px solid currentColor; margin-bottom:26px}
+  .back:hover{opacity:.7}
+  header{padding-bottom:30px; border-bottom:1px solid var(--rule)}
+  .course{margin:0 0 8px; font-size:15px; color:var(--faint); letter-spacing:.05em; text-transform:uppercase; font-weight:600}
+  h1{margin:0 0 14px; font-size:42px; line-height:1.16; font-weight:650; letter-spacing:-.018em}
+  h1:focus{outline:none}
+  .lead{color:var(--mute); font-size:19.5px; margin:0}
+
+  .psg{margin-top:26px; background:var(--card); border:1px solid var(--rule); border-radius:10px}
+  .psg > summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:14px; padding:20px 26px}
+  .psg > summary::-webkit-details-marker{display:none}
+  .psg .ttl{flex:1 1 auto; min-width:0}
+  .psg .pn{display:block; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .psg h2{margin:2px 0 0; font-size:25px; font-weight:650; letter-spacing:-.01em; line-height:1.3}
+  .psg .meta{display:block; font-size:16px; color:var(--faint); margin-top:2px}
+  .score{flex:0 0 auto; white-space:nowrap; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:700}
+  .score b{color:var(--accent); font-size:18px; letter-spacing:0; margin-left:6px}
+  .body{padding:0 26px 26px; border-top:1px solid var(--rule)}
+
+  .bar{display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:18px 0}
+  .clock{font:600 22px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink); min-width:76px}
+  .clock.up{color:var(--bad)}
+  .ctl{font:inherit; font-size:16px; font-weight:600; padding:9px 18px; border-radius:7px; cursor:pointer;
+       background:var(--bg); color:var(--ink); border:1.5px solid var(--rule); -webkit-appearance:none; appearance:none; touch-action:manipulation}
+  .ctl:hover{opacity:.8}
+  .ctl:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .ctl.main{background:var(--accent); color:#fff; border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .ctl.main{color:#141414} }
+  .ctl[hidden]{display:none}
+  .ctl.sm{font-size:14px; padding:4px 11px; margin-top:8px}
+
+  /* The video stays on screen while the questions scroll. */
+  .player{position:sticky; top:0; z-index:5; background:var(--card); padding:10px 0}
+  .vid{position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden}
+  .vid iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .ptip{margin:8px 0 0; font-size:15px; color:var(--faint); line-height:1.4}
+  .split{display:block}
+  .qs{margin-top:14px}
+
+  .q{padding:14px 0; border-bottom:1px solid var(--rule)}
+  .q:last-child{border-bottom:0}
+  .qt{margin:0 0 10px; font-size:18px; font-weight:500; line-height:1.5}
+  .qn{font-size:14px; letter-spacing:.06em; color:var(--accent); font-weight:700; margin-right:8px}
+  .opts{display:grid; gap:7px}
+  .opt{display:flex; align-items:flex-start; gap:12px; width:100%; margin:0; text-align:left;
+       font:inherit; font-size:17px; line-height:1.45; color:var(--ink); background:var(--bg);
+       border:1.5px solid var(--rule); border-radius:7px; padding:9px 13px; cursor:pointer;
+       -webkit-appearance:none; appearance:none; touch-action:manipulation}
+  .opt:hover:not(:disabled){border-color:var(--faint)}
+  .opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .opt:disabled{cursor:default}
+  .opt .k{flex:0 0 auto; width:25px; height:25px; margin-top:1px; border-radius:50%; border:1.5px solid var(--faint);
+          color:var(--mute); font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center}
+  .opt .t{flex:1 1 0; min-width:0}
+  .opt.sel{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+  .opt.sel .k{background:var(--accent); border-color:var(--accent); color:var(--card)}
+  .opt.ok{border-color:var(--ok); background:var(--okbg); box-shadow:none}
+  .opt.ok .k{border-color:var(--ok); background:transparent; color:var(--ok)}
+  .opt.bad{border-color:var(--bad); background:var(--badbg); box-shadow:none}
+  .opt.bad .k{border-color:var(--bad); background:transparent; color:var(--bad)}
+  .hintt{margin:8px 0 0; font-size:15.5px; color:var(--mute); font-style:italic}
+  .hintt[hidden]{display:none}
+
+  .fb{margin:10px 0 0; padding:10px 14px; border-left:3px solid var(--rule); font-size:16.5px; line-height:1.55; color:var(--mute)}
+  .fb[hidden]{display:none}
+  .fb .res{font-weight:700}
+  .fb .res.ok{color:var(--ok)}
+  .fb .res.bad{color:var(--bad)}
+  .sum{margin:18px 0 0; padding:14px 18px; border-radius:8px; background:var(--bg); border:1px solid var(--rule); font-size:18px}
+  .sum[hidden]{display:none}
+  .sum b{color:var(--accent)}
+
+  footer{margin-top:60px; padding-top:22px; border-top:1px solid var(--rule); font-size:15.5px; color:var(--faint)}
+
+  /* Wide screens: video on the left, questions on the right. */
+  @media (min-width:1100px){
+    .wrap.wide{max-width:1320px}
+    .wrap.wide > header, .wrap.wide > footer{max-width:820px}
+    .split{display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start}
+    .player{top:16px; padding:0}
+    .qs{margin-top:0}
+  }
+  @media (max-width:600px){
+    .wrap{padding:40px 16px 80px}
+    h1{font-size:33px}
+    .psg > summary{padding:16px 18px}
+    .body{padding:0 14px 20px}
+    .psg h2{font-size:21px}
+    .score .lbl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+    .ptip{font-size:13.5px}
+  }
+  @media print{ body{display:none!important} }
+</style>
+<script src="../assets/no-copy.js?v=20261124"></script>
+</head>
+<body>
+<div class="wrap wide">
+
+  <header>
+    <a class="back" href="./">&larr; Back to Sophomore English (I), class 44201</a>
+    <p class="course">Sophomore English (I), class 44201 (F26) &nbsp;&middot;&nbsp; Listening quiz</p>
+    <h1 tabindex="-1">Listening Quiz, Week 13</h1>
+    <p class="lead">Watch the video and answer ten questions. The video stays on screen, so you can replay it as often as you need. When you have answered every question, press <b>Submit</b>.</p>
+  </header>
+
+  <details class="psg" id="passage-1" data-p="1">
+    <summary>
+      <span class="ttl"><span class="pn">Week 13</span><h2>Let sleeping dogs lie</h2><span class="meta">Questions 1&ndash;10 &middot; 20 minutes</span></span>
+      <span class="score" aria-live="polite"><span class="lbl">Score</span> <b>&ndash; / 10</b></span>
+    </summary>
+    <div class="body">
+      <div class="bar"><span class="clock" aria-live="off">20:00</span><button type="button" class="ctl timer">Start timer</button></div>
+      <div class="split">
+        <div class="player">
+          <div class="vid">
+            <iframe src="https://www.youtube-nocookie.com/embed/6gZwHm72cek?rel=0&amp;fs=0&amp;playsinline=1&amp;modestbranding=1"
+                    title="Let sleeping dogs lie (video)" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <p class="ptip">Use the player&rsquo;s controls to pause, rewind or replay. Stay on this page: do not open the video on YouTube.</p>
+        </div>
+        <div class="qs"></div>
+      </div>
+      <div class="bar"><button type="button" class="ctl main submit">Submit</button><button type="button" class="ctl reset" hidden>Try again</button></div>
+      <p class="sum" hidden></p>
+    </div>
+  </details>
+
+  <footer>Questions adapted for classroom use. Video: <i>Let sleeping dogs lie</i>, embedded from YouTube.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var QS = [
+    { q:"In the video’s dialogue, why is Anna’s friend Rick upset with her?",
+      o:["She defeated him by a wide margin in a game of pool.","She canceled their plans to play pool at the last minute.","She criticized his pool technique in front of their friends.","She forgot to bring the equipment needed for their pool match."],
+      a:"A", h:"Recall what Anna tells Dan happened during her recent game with Rick.",
+      ex:"Anna beat Rick at pool by a lot, and Rick hates losing." },
+    { q:"Why does Dan advise Anna not to offer Rick pool lessons?",
+      o:["Anna does not have enough free time in her schedule to teach him.","Offering lessons will remind Rick of his loss and make him feel worse.","Rick already plays pool professionally and does not need help.","Dan plans to give Rick private pool lessons himself later that week."],
+      a:"B", h:"Think about how someone who hates losing would react to being offered help by the winner.",
+      ex:"Help from the person who beat him would only remind Rick that he lost." },
+    { q:"According to the host’s explanation, what does it mean to “let sleeping dogs lie”?",
+      o:["Avoid interfering in a situation so you do not make an existing problem worse.","Pretend a serious conflict never happened so you can avoid responsibility.","Wait until everyone is calm before confronting a friend about a mistake.","Give tired people plenty of rest before asking them for a favor."],
+      a:"A", h:"Focus on the host’s summary of how inaction affects a sensitive problem.",
+      ex:"The idiom means: do not disturb a situation, because doing something could make the problem worse." },
+    { q:"What general advice does the host give about dealing with certain problems?",
+      o:["Do nothing at all so the issue settles on its own.","Offer practical advice to show that you care about their improvement.","Apologize repeatedly until the other person admits they overreacted.","Bring in a neutral third party to mediate the disagreement immediately."],
+      a:"A", h:"Remember the host’s exact words about the best way to handle some problems.",
+      ex:"The host says the best way to handle some problems is to do nothing." },
+    { q:"Which scenario best illustrates someone deciding to “let sleeping dogs lie”?",
+      o:["A manager brings up a resolved argument from last year during a team celebration.","A roommate notices a minor misunderstanding has faded and chooses not to mention it again.","A neighbor knocks on doors late at night to complain about a party that ended hours ago.","A student asks a professor to regrade an exam after already receiving full credit."],
+      a:"B", h:"Look for the example where someone intentionally avoids reopening a quiet or fading issue.",
+      ex:"The roommate leaves a faded issue alone. The other people all reopen something that was already over." },
+    { q:"In the expression “let sleeping dogs lie,” what is the grammatical function and meaning of “lie”?",
+      o:["A noun referring to the position of a ball on a playing surface.","An intransitive verb meaning to tell an untruth to avoid trouble.","An intransitive verb meaning to remain resting or undisturbed.","A transitive verb meaning to place or set something down carefully."],
+      a:"C", h:"Consider the difference between ‘lie’ and ‘lay’ as well as the literal image of a resting dog.",
+      ex:"Here <i>lie</i> means to stay resting, like a dog lying asleep. It takes no object, so it is intransitive. <i>Lay</i> (D) needs an object." },
+    { q:"Which sentence uses the idiom “let sleeping dogs lie” naturally and accurately?",
+      o:["The loud thunderstorm made it impossible for the family to let sleeping dogs lie.","He tried to let sleeping dogs lie by explaining every detail of his error to the committee.","We need to let sleeping dogs lie early tomorrow morning so we catch our flight.","She decided to let sleeping dogs lie rather than reopen the sensitive budget debate."],
+      a:"D", h:"Identify the sentence where someone refrains from bringing up a touchy subject.",
+      ex:"She chooses not to reopen a sensitive subject. That is exactly what the idiom describes." },
+    { q:"How does “let sleeping dogs lie” differ in meaning from “sweep something under the rug”?",
+      o:["Letting sleeping dogs lie encourages immediate action, whereas sweeping something under the rug delays decisions permanently.","Letting sleeping dogs lie requires formal apologies, whereas sweeping something under the rug demands direct confrontation.","Letting sleeping dogs lie applies only to workplace disputes, whereas sweeping something under the rug applies only to family matters.","Letting sleeping dogs lie avoids reigniting settled or sensitive trouble, whereas sweeping something under the rug hides an active problem without fixing it."],
+      a:"D", h:"Compare the positive or neutral pragmatism of leaving a sore subject alone with the negative connotation of hiding a flaw.",
+      ex:"<i>Let sleeping dogs lie</i> is usually sensible advice. <i>Sweep something under the rug</i> is negative: a real problem is hidden, not solved." },
+    { q:"In which situation would “letting sleeping dogs lie” be inappropriate advice?",
+      o:["Two siblings have quietly moved past a minor argument over a board game.","A friend is still slightly embarrassed about tripping on stage a week ago.","A leaking gas pipe in an apartment building poses an ongoing safety hazard.","A coworker has finally stopped complaining about last month’s office seating change."],
+      a:"C", h:"Think about when doing nothing causes serious harm instead of allowing a problem to fade.",
+      ex:"A gas leak is a danger that gets worse if nobody acts, so doing nothing would be wrong." },
+    { q:"How is the expression “let sleeping dogs lie” typically used in English?",
+      o:["As a conversational proverb advising caution and restraint in delicate situations.","As a formal legal principle cited in courtrooms to dismiss outdated evidence.","As a celebratory exclamation used when a difficult project is finally finished.","As a technical veterinary guideline for monitoring canine sleep cycles."],
+      a:"A", h:"Consider Dan’s tone when he gives Anna advice in the video.",
+      ex:"It is an everyday saying used to give advice, as Dan does with Anna." }
+  ];
+
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  var box = document.getElementById('passage-1'), qsWrap = box.querySelector('.qs');
+  QS.forEach(function(qd, i){
+    qd.n = i + 1;
+    var d = el('div','q'); d.qd = qd; d.dataset.n = String(qd.n);
+    var lab = el('p','qt','<span class="qn">' + qd.n + '</span>' + qd.q); lab.id = 'q' + qd.n;
+    d.appendChild(lab);
+    var g = el('div','opts'); g.setAttribute('role','group'); g.setAttribute('aria-labelledby', lab.id);
+    qd.o.forEach(function(t, j){
+      var k = 'ABCD'[j], b = el('button','opt','<span class="k">' + k + '</span> <span class="t">' + t + '</span>');
+      b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-pressed','false');
+      g.appendChild(b);
+    });
+    d.appendChild(g);
+    var hb = el('button','ctl sm hbtn','Show hint'); hb.type = 'button'; d.appendChild(hb);
+    var ht = el('p','hintt','Hint: ' + qd.h); ht.hidden = true; d.appendChild(ht);
+    d.appendChild(el('p','fb')).hidden = true;
+    qsWrap.appendChild(d);
+  });
+
+  var total = QS.length, done = false;
+  var scoreB = box.querySelector('.score b'), sum = box.querySelector('.sum');
+  var subBtn = box.querySelector('.submit'), resetBtn = box.querySelector('.reset');
+
+  qsWrap.addEventListener('click', function(e){
+    var hb = e.target.closest('.hbtn');
+    if (hb){ var ht = hb.nextElementSibling; ht.hidden = !ht.hidden; hb.textContent = ht.hidden ? 'Show hint' : 'Hide hint'; return; }
+    var b = e.target.closest('.opt');
+    if (!b || done) return;
+    var q = b.closest('.q');
+    q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); o.setAttribute('aria-pressed','false'); });
+    b.classList.add('sel'); b.setAttribute('aria-pressed','true');
+  });
+
+  function submit(){
+    if (done) return;
+    var unanswered = qsWrap.querySelectorAll('.q').length - qsWrap.querySelectorAll('.opt.sel').length;
+    if (unanswered && !confirm(unanswered + (unanswered === 1 ? ' question is' : ' questions are') + ' still unanswered. Submit anyway?')) return;
+    done = true; stopTimer();
+    var got = 0;
+    qsWrap.querySelectorAll('.q').forEach(function(q){
+      var qd = q.qd, fb = q.querySelector('.fb'), pick = q.querySelector('.opt.sel');
+      var ok = !!pick && pick.dataset.k === qd.a;
+      q.querySelectorAll('.opt').forEach(function(b){ b.disabled = true; b.classList.remove('sel'); if (b.dataset.k === qd.a) b.classList.add('ok'); });
+      if (pick && !ok) pick.classList.add('bad');
+      fb.innerHTML = '<span class="res ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Correct.' : (pick ? '✗ Incorrect.' : '✗ No answer.') + ' Answer: ' + qd.a + '.') + '</span> ' + qd.ex;
+      fb.hidden = false;
+      if (ok) got++;
+    });
+    scoreB.textContent = got + ' / ' + total;
+    sum.innerHTML = 'You scored <b>' + got + ' / ' + total + '</b>. Read the explanation under each question, then watch the video again to hear the key parts.';
+    sum.hidden = false; subBtn.hidden = true; resetBtn.hidden = false;
+    sum.setAttribute('tabindex','-1'); sum.focus();
+  }
+  function reset(){
+    done = false;
+    qsWrap.querySelectorAll('.opt').forEach(function(b){ b.disabled = false; b.classList.remove('sel','ok','bad'); b.setAttribute('aria-pressed','false'); });
+    qsWrap.querySelectorAll('.fb').forEach(function(fb){ fb.hidden = true; fb.innerHTML = ''; });
+    scoreB.textContent = '– / ' + total;
+    sum.hidden = true; subBtn.hidden = false; resetBtn.hidden = true;
+    resetTimer();
+  }
+
+  // 20-minute countdown; it only warns, it never locks the answers.
+  var clock = box.querySelector('.clock'), tBtn = box.querySelector('.timer'), left = 1200, tick = null;
+  function show(){
+    var m = Math.floor(Math.abs(left) / 60), s = Math.abs(left) % 60;
+    clock.textContent = (left < 0 ? '+' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    clock.classList.toggle('up', left <= 0);
+  }
+  function stopTimer(){ if (tick){ clearInterval(tick); tick = null; tBtn.textContent = 'Resume timer'; } }
+  function resetTimer(){ stopTimer(); left = 1200; show(); tBtn.textContent = 'Start timer'; }
+  tBtn.addEventListener('click', function(){
+    if (tick){ stopTimer(); return; }
+    tBtn.textContent = 'Pause timer';
+    tick = setInterval(function(){ left--; show(); }, 1000);
+  });
+  subBtn.addEventListener('click', submit);
+  resetBtn.addEventListener('click', reset);
+  show();
+
+  // Clicking the video moves keyboard focus into it, and the page then cannot see a later
+  // switch to another window. Take focus straight back so exam mode keeps watching.
+  var h1 = document.querySelector('h1');
+  window.addEventListener('blur', function(){
+    setTimeout(function(){
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME') { a.blur(); h1.focus({ preventScroll:true }); }
+    }, 250);
+  });
+
+  box.open = true;
+})();
+</script>
+<script src="../89154/exam-mode.js?v=20261202"></script>
+</body>
+</html>

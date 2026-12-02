@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Quiz, Week 13: Dead Giveaway</title>
+<meta name="description" content="A listening quiz on the idiom 'dead giveaway' for class 19203, with the video pinned on screen.">
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#0d0d0d; --mute:#3f3e3b; --faint:#67655f;
+    --rule:#ddd9d3; --accent:#6b1723; --card:#ffffff;
+    --ok:#1e7a3c; --okbg:rgba(30,122,60,.08); --bad:#b42318; --badbg:rgba(180,35,24,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --ink:#f5f3f0; --mute:#c8c6c2; --faint:#a09e9a;
+           --rule:#343434; --accent:#eb9ba5; --card:#1c1c1c;
+           --ok:#7ed49b; --okbg:rgba(126,212,155,.12); --bad:#f28b82; --badbg:rgba(242,139,130,.12); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:21px/1.66 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans TC",sans-serif;
+    -webkit-font-smoothing:antialiased; -webkit-user-select:none; user-select:none;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:64px 30px 100px}
+  a{color:var(--accent)}
+  .back{display:inline-block; font-size:17px; font-weight:600; text-decoration:none;
+        border-bottom:1px solid currentColor; margin-bottom:26px}
+  .back:hover{opacity:.7}
+  header{padding-bottom:30px; border-bottom:1px solid var(--rule)}
+  .course{margin:0 0 8px; font-size:15px; color:var(--faint); letter-spacing:.05em; text-transform:uppercase; font-weight:600}
+  h1{margin:0 0 14px; font-size:42px; line-height:1.16; font-weight:650; letter-spacing:-.018em}
+  h1:focus{outline:none}
+  .lead{color:var(--mute); font-size:19.5px; margin:0}
+
+  .psg{margin-top:26px; background:var(--card); border:1px solid var(--rule); border-radius:10px}
+  .psg > summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:14px; padding:20px 26px}
+  .psg > summary::-webkit-details-marker{display:none}
+  .psg .ttl{flex:1 1 auto; min-width:0}
+  .psg .pn{display:block; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .psg h2{margin:2px 0 0; font-size:25px; font-weight:650; letter-spacing:-.01em; line-height:1.3}
+  .psg .meta{display:block; font-size:16px; color:var(--faint); margin-top:2px}
+  .score{flex:0 0 auto; white-space:nowrap; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:700}
+  .score b{color:var(--accent); font-size:18px; letter-spacing:0; margin-left:6px}
+  .body{padding:0 26px 26px; border-top:1px solid var(--rule)}
+
+  .bar{display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:18px 0}
+  .clock{font:600 22px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink); min-width:76px}
+  .clock.up{color:var(--bad)}
+  .ctl{font:inherit; font-size:16px; font-weight:600; padding:9px 18px; border-radius:7px; cursor:pointer;
+       background:var(--bg); color:var(--ink); border:1.5px solid var(--rule); -webkit-appearance:none; appearance:none; touch-action:manipulation}
+  .ctl:hover{opacity:.8}
+  .ctl:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .ctl.main{background:var(--accent); color:#fff; border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .ctl.main{color:#141414} }
+  .ctl[hidden]{display:none}
+  .ctl.sm{font-size:14px; padding:4px 11px; margin-top:8px}
+
+  /* The video stays on screen while the questions scroll. */
+  .player{position:sticky; top:0; z-index:5; background:var(--card); padding:10px 0}
+  .vid{position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden}
+  .vid iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .ptip{margin:8px 0 0; font-size:15px; color:var(--faint); line-height:1.4}
+  .split{display:block}
+  .qs{margin-top:14px}
+
+  .q{padding:14px 0; border-bottom:1px solid var(--rule)}
+  .q:last-child{border-bottom:0}
+  .qt{margin:0 0 10px; font-size:18px; font-weight:500; line-height:1.5}
+  .qn{font-size:14px; letter-spacing:.06em; color:var(--accent); font-weight:700; margin-right:8px}
+  .opts{display:grid; gap:7px}
+  .opt{display:flex; align-items:flex-start; gap:12px; width:100%; margin:0; text-align:left;
+       font:inherit; font-size:17px; line-height:1.45; color:var(--ink); background:var(--bg);
+       border:1.5px solid var(--rule); border-radius:7px; padding:9px 13px; cursor:pointer;
+       -webkit-appearance:none; appearance:none; touch-action:manipulation}
+  .opt:hover:not(:disabled){border-color:var(--faint)}
+  .opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .opt:disabled{cursor:default}
+  .opt .k{flex:0 0 auto; width:25px; height:25px; margin-top:1px; border-radius:50%; border:1.5px solid var(--faint);
+          color:var(--mute); font-size:13.5px; font-weight:700; display:inline-flex; align-items:center; justify-content:center}
+  .opt .t{flex:1 1 0; min-width:0}
+  .opt.sel{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+  .opt.sel .k{background:var(--accent); border-color:var(--accent); color:var(--card)}
+  .opt.ok{border-color:var(--ok); background:var(--okbg); box-shadow:none}
+  .opt.ok .k{border-color:var(--ok); background:transparent; color:var(--ok)}
+  .opt.bad{border-color:var(--bad); background:var(--badbg); box-shadow:none}
+  .opt.bad .k{border-color:var(--bad); background:transparent; color:var(--bad)}
+  .hintt{margin:8px 0 0; font-size:15.5px; color:var(--mute); font-style:italic}
+  .hintt[hidden]{display:none}
+
+  .fb{margin:10px 0 0; padding:10px 14px; border-left:3px solid var(--rule); font-size:16.5px; line-height:1.55; color:var(--mute)}
+  .fb[hidden]{display:none}
+  .fb .res{font-weight:700}
+  .fb .res.ok{color:var(--ok)}
+  .fb .res.bad{color:var(--bad)}
+  .sum{margin:18px 0 0; padding:14px 18px; border-radius:8px; background:var(--bg); border:1px solid var(--rule); font-size:18px}
+  .sum[hidden]{display:none}
+  .sum b{color:var(--accent)}
+
+  footer{margin-top:60px; padding-top:22px; border-top:1px solid var(--rule); font-size:15.5px; color:var(--faint)}
+
+  /* Wide screens: video on the left, questions on the right. */
+  @media (min-width:1100px){
+    .wrap.wide{max-width:1320px}
+    .wrap.wide > header, .wrap.wide > footer{max-width:820px}
+    .split{display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start}
+    .player{top:16px; padding:0}
+    .qs{margin-top:0}
+  }
+  @media (max-width:600px){
+    .wrap{padding:40px 16px 80px}
+    h1{font-size:33px}
+    .psg > summary{padding:16px 18px}
+    .body{padding:0 14px 20px}
+    .psg h2{font-size:21px}
+    .score .lbl{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+    .ptip{font-size:13.5px}
+  }
+
+  /* Question groups, TRUE / FALSE buttons and the word box (class 19203 version). */
+  .grp{padding:6px 0 4px}
+  .grp + .grp{margin-top:10px; border-top:2px solid var(--ink); padding-top:16px}
+  .grp h4{margin:0 0 4px; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .grp .ins{margin:0 0 8px; font-size:17px; color:var(--mute); line-height:1.5}
+  .guide{margin:0 0 6px; padding:10px 14px; background:var(--bg); border:1px solid var(--rule); border-radius:8px; font-size:16px; color:var(--mute)}
+  .guide p{margin:0}
+  .guide p + p{margin-top:4px}
+  .guide b{color:var(--ink)}
+  .opts.row{grid-template-columns:1fr 1fr}
+  .opts.row .opt{justify-content:center; font-weight:650; letter-spacing:.03em}
+  .wbox{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 6px; padding:10px 14px; border:1.5px dashed var(--faint); border-radius:8px}
+  .wbox .wl{font-size:13.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; color:var(--faint); margin-right:4px}
+  .wbox .w{font-size:16.5px; font-weight:600; padding:2px 10px; border-radius:6px; background:var(--bg); border:1px solid var(--rule)}
+  .field{font:inherit; font-size:17px; padding:5px 8px; border:1.5px solid var(--rule); border-radius:7px; background:var(--bg); color:var(--ink); max-width:100%}
+  .field:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+  .field.ok{border-color:var(--ok); background:var(--okbg)}
+  .field.bad{border-color:var(--bad); background:var(--badbg)}
+  @media print{ body{display:none!important} }
+</style>
+<script src="../assets/no-copy.js?v=20261124"></script>
+</head>
+<body>
+<div class="wrap wide">
+
+  <header>
+    <a class="back" id="back" href="./">&larr; Back to Sophomore English (I), class 19203</a>
+    <p class="course" id="course">Sophomore English (I), class 19203 (F26) &nbsp;&middot;&nbsp; Listening quiz</p>
+    <h1 tabindex="-1">Listening Quiz, Week 13</h1>
+    <p class="lead">Watch the video and answer ten questions: two multiple-choice questions, four TRUE or FALSE questions and four blanks to fill in from a word box. The video stays on screen, so you can play it again as often as you need. Then press <b>Submit</b>.</p>
+  </header>
+
+  <details class="psg" id="passage-1" data-p="1">
+    <summary>
+      <span class="ttl"><span class="pn">Week 13</span><h2>Dead giveaway</h2><span class="meta">Questions 1&ndash;10 &middot; 10 minutes</span></span>
+      <span class="score" aria-live="polite"><span class="lbl">Score</span> <b>&ndash; / 10</b></span>
+    </summary>
+    <div class="body">
+      <div class="bar"><span class="clock" aria-live="off">10:00</span><button type="button" class="ctl timer">Start timer</button></div>
+      <div class="split">
+        <div class="player">
+          <div class="vid">
+            <iframe src="https://www.youtube-nocookie.com/embed/TnE5Ke9OwP0?rel=0&amp;fs=0&amp;playsinline=1&amp;modestbranding=1&amp;enablejsapi=1"
+                    title="Dead giveaway (video)" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <p class="ptip">Use the player&rsquo;s controls to pause, rewind or replay. Stay on this page: do not open the video on YouTube.</p>
+        </div>
+        <div class="qs"></div>
+      </div>
+      <div class="bar"><button type="button" class="ctl main submit">Submit</button><button type="button" class="ctl reset" hidden>Try again</button></div>
+      <p class="sum" hidden></p>
+    </div>
+  </details>
+
+  <footer>Questions adapted for classroom use. Video: <i>English in a Minute: Dead Giveaway</i>, VOA Learning English, embedded from YouTube.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = {
+ "groups": [
+  {
+   "h": "Questions 1–2",
+   "ins": "Choose the correct answer: A, B, C or D.",
+   "qs": [
+    {
+     "n": 1,
+     "t": "mcq",
+     "q": "What does “a dead giveaway” mean?",
+     "o": [
+      "A free gift from a shop",
+      "A piece of sad news",
+      "Something that clearly shows the truth",
+      "A secret that nobody knows"
+     ],
+     "a": "C",
+     "ex": "A dead giveaway is something that clearly shows the truth about something."
+    },
+    {
+     "n": 2,
+     "t": "mcq",
+     "q": "Which one is a dead giveaway?",
+     "o": [
+      "A boy says, “I didn’t eat the chocolate,” but he has chocolate on his face.",
+      "A girl eats lunch at twelve o’clock.",
+      "A man reads a book on the train.",
+      "A woman is late because of heavy traffic."
+     ],
+     "a": "A",
+     "ex": "The chocolate on his face clearly shows the truth: he ate it."
+    }
+   ]
+  },
+  {
+   "h": "Questions 3–6",
+   "ins": "Choose <b>TRUE</b> or <b>FALSE</b>.",
+   "guide": "<p><b>TRUE</b> = the video says the same thing.</p><p><b>FALSE</b> = the video says something different.</p>",
+   "qs": [
+    {
+     "n": 3,
+     "t": "tf",
+     "q": "Bob usually wears a suit to work.",
+     "a": "FALSE",
+     "ex": "Bob usually wears shorts and sneakers. That is why his suit today is a surprise."
+    },
+    {
+     "n": 4,
+     "t": "tf",
+     "q": "In “dead giveaway”, the word “dead” means “totally” or “completely”.",
+     "a": "TRUE",
+     "ex": "Here <i>dead</i> has nothing to do with dying. It means <i>totally</i> or <i>completely</i>."
+    },
+    {
+     "n": 5,
+     "t": "tf",
+     "q": "A dead giveaway hides the truth.",
+     "a": "FALSE",
+     "ex": "It does the opposite: it clearly <i>shows</i> the truth."
+    },
+    {
+     "n": 6,
+     "t": "tf",
+     "q": "We say “dead giveaway” when one clue makes a secret easy to see.",
+     "a": "TRUE",
+     "ex": "One clue, Bob’s suit, makes his secret easy to see: he has a job interview."
+    }
+   ]
+  },
+  {
+   "h": "Questions 7–10",
+   "ins": "Fill in each blank with a word from the word box. You will not use every word.",
+   "words": [
+    "accounting",
+    "boots",
+    "interview",
+    "meeting",
+    "sneakers",
+    "suit"
+   ],
+   "qs": [
+    {
+     "n": 7,
+     "t": "gap",
+     "pre": "Bob works in the",
+     "post": "department.",
+     "a": "accounting",
+     "ex": "Bob is from accounting."
+    },
+    {
+     "n": 8,
+     "t": "gap",
+     "pre": "Bob usually wears shorts and",
+     "post": ".",
+     "a": "sneakers",
+     "ex": "His usual clothes are shorts and sneakers."
+    },
+    {
+     "n": 9,
+     "t": "gap",
+     "pre": "Today, Bob is wearing a",
+     "post": ".",
+     "a": "suit",
+     "ex": "Today he is wearing a suit, which is very different from his usual clothes."
+    },
+    {
+     "n": 10,
+     "t": "gap",
+     "pre": "Bob’s clothes show that he has a job",
+     "post": ".",
+     "a": "interview",
+     "ex": "The suit is a dead giveaway: Bob has a job interview."
+    }
+   ]
+  }
+ ]
+};
+
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var box = document.getElementById('passage-1'), qsWrap = box.querySelector('.qs');
+
+  DATA.groups.forEach(function(g){
+    var gr = el('div','grp');
+    gr.appendChild(el('h4', null, g.h));
+    gr.appendChild(el('p','ins', g.ins));
+    if (g.guide) gr.appendChild(el('div','guide', g.guide));
+    if (g.words) gr.appendChild(el('div','wbox', '<span class="wl">Word box</span>' + g.words.map(function(w){ return '<span class="w">' + w + '</span>'; }).join('')));
+    g.qs.forEach(function(qd){
+      var d = el('div','q'); d.qd = qd; d.dataset.n = String(qd.n);
+      if (qd.t === 'gap'){
+        var p = el('p','qt','<span class="qn">' + qd.n + '</span>' + qd.pre + ' ');
+        var s = document.createElement('select');
+        s.className = 'field'; s.setAttribute('aria-label', 'Answer ' + qd.n);
+        s.appendChild(new Option('choose…', ''));
+        g.words.forEach(function(w){ s.appendChild(new Option(w, w)); });
+        p.appendChild(s); p.appendChild(document.createTextNode(' ' + qd.post));
+        d.appendChild(p);
+      } else {
+        var lab = el('p','qt','<span class="qn">' + qd.n + '</span>' + qd.q); lab.id = 'q' + qd.n;
+        d.appendChild(lab);
+        var tf = qd.t === 'tf', keys = tf ? ['TRUE','FALSE'] : qd.o.map(function(_, j){ return 'ABCD'[j]; });
+        var o = el('div','opts' + (tf ? ' row' : '')); o.setAttribute('role','group'); o.setAttribute('aria-labelledby', lab.id);
+        keys.forEach(function(k, j){
+          var b = el('button','opt', tf ? k : '<span class="k">' + k + '</span> <span class="t">' + qd.o[j] + '</span>');
+          b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-pressed','false');
+          o.appendChild(b);
+        });
+        d.appendChild(o);
+      }
+      d.appendChild(el('p','fb')).hidden = true;
+      gr.appendChild(d);
+    });
+    qsWrap.appendChild(gr);
+  });
+
+  var total = qsWrap.querySelectorAll('.q').length, done = false;
+  var scoreB = box.querySelector('.score b'), sum = box.querySelector('.sum');
+  var subBtn = box.querySelector('.submit'), resetBtn = box.querySelector('.reset');
+
+  qsWrap.addEventListener('click', function(e){
+    var b = e.target.closest('.opt');
+    if (!b || done) return;
+    b.closest('.q').querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); o.setAttribute('aria-pressed','false'); });
+    b.classList.add('sel'); b.setAttribute('aria-pressed','true');
+  });
+
+  function answered(q){ return q.qd.t === 'gap' ? !!q.querySelector('select').value : !!q.querySelector('.opt.sel'); }
+  function submit(){
+    if (done) return;
+    var unanswered = 0;
+    qsWrap.querySelectorAll('.q').forEach(function(q){ if (!answered(q)) unanswered++; });
+    if (unanswered && !confirm(unanswered + (unanswered === 1 ? ' question is' : ' questions are') + ' still unanswered. Submit anyway?')) return;
+    done = true; stopTimer();
+    var got = 0;
+    qsWrap.querySelectorAll('.q').forEach(function(q){
+      var qd = q.qd, fb = q.querySelector('.fb'), ok, mine;
+      if (qd.t === 'gap'){
+        var s = q.querySelector('select'); mine = s.value;
+        ok = mine === qd.a; s.disabled = true; s.classList.add(ok ? 'ok' : 'bad');
+      } else {
+        var pick = q.querySelector('.opt.sel'); mine = pick && pick.dataset.k;
+        ok = mine === qd.a;
+        q.querySelectorAll('.opt').forEach(function(b){ b.disabled = true; b.classList.remove('sel'); if (b.dataset.k === qd.a) b.classList.add('ok'); });
+        if (pick && !ok) pick.classList.add('bad');
+      }
+      fb.innerHTML = '<span class="res ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ Correct.' : (mine ? '✗ Incorrect.' : '✗ No answer.') + ' Answer: ' + qd.a + '.') + '</span> ' + qd.ex;
+      fb.hidden = false;
+      if (ok) got++;
+    });
+    scoreB.textContent = got + ' / ' + total;
+    sum.innerHTML = 'You scored <b>' + got + ' / ' + total + '</b>. Read the explanation under each question, then watch the video again to hear the key parts.';
+    sum.hidden = false; subBtn.hidden = true; resetBtn.hidden = false;
+    sum.setAttribute('tabindex','-1'); sum.focus();
+  }
+  function reset(){
+    done = false;
+    qsWrap.querySelectorAll('.opt').forEach(function(b){ b.disabled = false; b.classList.remove('sel','ok','bad'); b.setAttribute('aria-pressed','false'); });
+    qsWrap.querySelectorAll('select').forEach(function(s){ s.disabled = false; s.value = ''; s.classList.remove('ok','bad'); });
+    qsWrap.querySelectorAll('.fb').forEach(function(fb){ fb.hidden = true; fb.innerHTML = ''; });
+    scoreB.textContent = '– / ' + total;
+    sum.hidden = true; subBtn.hidden = false; resetBtn.hidden = true;
+    resetTimer();
+  }
+
+  // 10-minute countdown; it only warns, it never locks the answers.
+  var clock = box.querySelector('.clock'), tBtn = box.querySelector('.timer'), left = 600, tick = null;
+  function show(){
+    var m = Math.floor(Math.abs(left) / 60), s = Math.abs(left) % 60;
+    clock.textContent = (left < 0 ? '+' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    clock.classList.toggle('up', left <= 0);
+  }
+  function stopTimer(){ if (tick){ clearInterval(tick); tick = null; tBtn.textContent = 'Resume timer'; } }
+  function resetTimer(){ stopTimer(); left = 600; show(); tBtn.textContent = 'Start timer'; }
+  tBtn.addEventListener('click', function(){
+    if (tick){ stopTimer(); return; }
+    tBtn.textContent = 'Pause timer';
+    tick = setInterval(function(){ left--; show(); }, 1000);
+  });
+  subBtn.addEventListener('click', submit);
+  resetBtn.addEventListener('click', reset);
+  show();
+
+  // Clicking the video moves keyboard focus into it, and the page then cannot see a later
+  // switch to another window. Take focus straight back so exam mode keeps watching.
+  var h1 = document.querySelector('h1');
+  window.addEventListener('blur', function(){
+    setTimeout(function(){
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME') { a.blur(); h1.focus({ preventScroll:true }); }
+    }, 250);
+  });
+
+  box.open = true;
+})();
+</script>
+<script src="../89154/exam-mode.js?v=20261202b"></script>
+<script src="../assets/next-quiz.js?v=20261203"></script>
+<script src="../assets/one-video.js?v=20261202"></script>
+</body>
+</html>

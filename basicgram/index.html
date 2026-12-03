@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngữ pháp tiếng Anh lớp 6 – Học bằng hình</title>
+<meta name="description" content="27 bài ngữ pháp tiếng Anh cơ bản cho học sinh lớp 6, giải thích bằng tiếng Việt đơn giản, có hình minh họa, so sánh với tiếng Việt và bài tập có đáp án.">
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --bg:#fff9ef; --ink:#1f2328; --mute:#4b5160; --rule:#e7dfd1; --card:#ffffff;
+    --ok:#15803d; --okl:#dcfce7; --no:#b91c1c; --nol:#fee2e2;
+    --c:#2563eb; --cl:#e8f0ff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:16px}
+  body{margin:0; background:var(--bg); color:var(--ink);
+       font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+  .wrap{max-width:900px; margin:0 auto; padding:24px 18px 90px}
+  a{color:#1d4ed8}
+  h1,h2,h3{line-height:1.25}
+  .en{font-weight:650}
+  mark{background:#fff1a8; color:inherit; padding:0 3px; border-radius:4px}
+  u{text-decoration-color:#f59e0b; text-decoration-thickness:3px; text-underline-offset:3px}
+
+  /* ===== Header ===== */
+  .hero{background:linear-gradient(135deg,#2563eb,#7c3aed 55%,#db2777); color:#fff;
+        border-radius:24px; padding:30px 26px 26px; position:relative; overflow:hidden}
+  .hero h1{margin:0 0 6px; font-size:36px; font-weight:800; letter-spacing:-.01em}
+  .hero p{margin:0 0 12px; font-size:19px; opacity:.96}
+  .hero .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .hero .tags span{background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.35);
+        border-radius:999px; padding:4px 12px; font-size:15px; font-weight:600}
+  .hero .big{position:absolute; right:18px; top:10px; font-size:64px; opacity:.25; user-select:none}
+
+  .how{background:var(--card); border:2px dashed #f59e0b; border-radius:18px; padding:16px 20px; margin:18px 0}
+  .how h2{margin:0 0 8px; font-size:22px}
+  .how ol{margin:0; padding-left:22px}
+  .how li{margin:4px 0}
+
+  .progress{position:sticky; top:0; z-index:20; background:rgba(255,249,239,.95);
+            backdrop-filter:blur(6px); padding:8px 0; margin:0 -4px; border-bottom:1px solid var(--rule)}
+  .progress .row{display:flex; align-items:center; gap:10px; font-size:15px; font-weight:650; padding:0 4px}
+  .bar{flex:1; height:12px; background:#eee3d0; border-radius:999px; overflow:hidden}
+  .bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,#22c55e,#16a34a); transition:width .4s}
+  .progress a{font-size:15px; text-decoration:none; background:#1f2328; color:#fff; padding:4px 10px; border-radius:999px; white-space:nowrap}
+
+  /* ===== Table of contents ===== */
+  .toc{margin:24px 0}
+  .toc h2{font-size:26px; margin:0 0 6px}
+  .toc .part{margin:16px 0 6px; font-weight:800; font-size:16px; letter-spacing:.02em}
+  .chips{display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:8px}
+  .chip{display:flex; gap:8px; align-items:center; background:var(--card); border:2px solid var(--rule);
+        border-left:6px solid var(--c); border-radius:12px; padding:8px 10px; text-decoration:none; color:var(--ink);
+        font-size:16px; line-height:1.3}
+  .chip:hover{border-color:var(--c)}
+  .chip b{display:inline-grid; place-items:center; min-width:28px; height:28px; border-radius:8px;
+          background:var(--c); color:#fff; font-size:14px}
+  .chip .st{margin-left:auto; font-size:18px}
+
+  /* ===== Part colours ===== */
+  .p1{--c:#2563eb; --cl:#e8f0ff}
+  .p2{--c:#059669; --cl:#e0f7ee}
+  .p3{--c:#d97706; --cl:#fff1d6}
+  .p4{--c:#7c3aed; --cl:#f0e9ff}
+  .p5{--c:#0891b2; --cl:#e0f6fb}
+  .p6{--c:#db2777; --cl:#fde7f1}
+  .p7{--c:#dc2626; --cl:#fde8e8}
+  .p8{--c:#ea580c; --cl:#ffeddf}
+  .p9{--c:#4f46e5; --cl:#e9e9ff}
+  .part.p1,.part.p2,.part.p3,.part.p4,.part.p5,.part.p6,.part.p7,.part.p8,.part.p9{color:var(--c)}
+
+  /* ===== Differences ===== */
+  .diff{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px}
+  .diff div{background:var(--card); border:1px solid var(--rule); border-radius:14px; padding:12px 14px; font-size:16.5px}
+  .diff div b.n{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%;
+               background:#1f2328; color:#fff; font-size:13px; margin-right:6px}
+  .diff .vi-x{color:var(--mute)}
+  .diff a{font-size:14px; font-weight:650}
+
+  /* ===== Part banner & lessons ===== */
+  .banner{margin:46px 0 10px; padding:14px 18px; border-radius:16px; background:var(--c); color:#fff}
+  .banner small{display:block; opacity:.9; font-weight:600; letter-spacing:.05em; text-transform:uppercase; font-size:13px}
+  .banner h2{margin:2px 0 0; font-size:25px}
+  .lesson{background:var(--card); border:1px solid var(--rule); border-top:6px solid var(--c);
+          border-radius:20px; padding:20px 20px 22px; margin:18px 0; box-shadow:0 2px 0 rgba(0,0,0,.03)}
+  .lhead{display:flex; gap:12px; align-items:flex-start}
+  .lnum{flex:none; background:var(--c); color:#fff; border-radius:12px; padding:6px 10px; font-weight:800; font-size:15px; margin-top:3px}
+  .lhead h2{margin:0; font-size:26px}
+  .lhead h2 small{display:block; font-size:17px; color:var(--mute); font-weight:600; margin-top:2px}
+  .lhead .done{margin-left:auto; font-size:26px}
+  .lesson h3{font-size:19px; margin:20px 0 8px; color:var(--c)}
+  .lesson p{margin:8px 0}
+  .key{background:var(--cl); border-radius:14px; padding:12px 16px; margin:14px 0; font-size:18px}
+  .key b:first-child{color:var(--c)}
+
+  .visual{background:#fbfbfd; border:1px solid #eceef3; border-radius:16px; padding:12px; margin:14px 0; text-align:center}
+  .visual svg{max-width:100%; height:auto; display:block; margin:0 auto}
+  .visual .cap{font-size:15px; color:var(--mute); margin-top:6px}
+
+  .tw{overflow-x:auto; margin:10px 0}
+  table{border-collapse:collapse; width:100%; font-size:16.5px; background:#fff}
+  th,td{border:1px solid #e5e7eb; padding:7px 9px; text-align:left; vertical-align:top}
+  th{background:var(--cl); color:#111; font-weight:750}
+  td .en,td.en{color:#111}
+
+  .formula{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-weight:700; margin:6px 0}
+  .formula span{background:#fff; border:2px solid var(--c); border-radius:10px; padding:3px 10px}
+  .formula span.v{background:var(--c); color:#fff}
+  .formula i{font-style:normal; color:var(--mute); font-weight:800}
+
+  .vs{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin:12px 0}
+  .vs > div{border-radius:14px; padding:10px 14px}
+  .vs .vi{background:#fff4e5; border:2px solid #fdba74}
+  .vs .eng{background:#eaf2ff; border:2px solid #93c5fd}
+  .vs .ar{display:grid; place-items:center; font-size:26px; color:var(--mute); padding:0}
+  .vs .tag{display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+           border-radius:6px; padding:1px 8px; margin-bottom:4px; color:#fff}
+  .vs .vi .tag{background:#ea580c}
+  .vs .eng .tag{background:#2563eb}
+  .vs p{margin:3px 0; font-size:18px}
+  .vsnote{font-size:16px; color:var(--mute); margin:-2px 0 10px}
+
+  .exs{list-style:none; padding:0; margin:8px 0}
+  .exs li{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; padding:6px 0; border-bottom:1px dashed #e5e7eb}
+  .exs li:last-child{border-bottom:0}
+  .exs .vi{color:var(--mute); font-size:16.5px}
+  .say{border:0; background:var(--cl); border-radius:8px; cursor:pointer; font-size:15px; padding:2px 7px; line-height:1.4}
+  .say:hover{background:var(--c)}
+
+  .mist{background:#fff; border:2px solid #fecaca; border-radius:14px; padding:10px 14px; margin:14px 0}
+  .mist b.t{color:var(--no)}
+  .mist ul{list-style:none; padding:0; margin:6px 0 0}
+  .mist li{margin:4px 0}
+  .x{color:var(--no); text-decoration:line-through; text-decoration-thickness:2px}
+  .x::before{content:"✗ "; text-decoration:none; display:inline-block; margin-right:2px}
+  .o{color:var(--ok); font-weight:650}
+  .o::before{content:"✓ "}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .card{background:#fff; border:2px solid var(--rule); border-radius:14px; padding:10px 12px}
+  .card h4{margin:0 0 4px; font-size:18px}
+  .emo{font-size:30px; line-height:1.2}
+
+  .doors{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .door{border-radius:16px 16px 6px 6px; padding:12px 10px; text-align:center; color:#fff}
+  .door .w{font-size:30px; font-weight:900}
+  .door .who{background:rgba(255,255,255,.92); color:#111; border-radius:10px; padding:6px; margin-top:6px; font-weight:650; font-size:16px}
+
+  .pp{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+  .pp figure{margin:0; background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:6px}
+  .pp figcaption{font-weight:800; font-size:16px}
+  .pp figcaption span{display:block; font-weight:500; color:var(--mute); font-size:14px}
+
+  .qw{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px}
+  .qw div{background:#fff; border:2px solid var(--rule); border-radius:12px; padding:8px 10px}
+  .qw b{color:var(--c); font-size:19px}
+  .qw span{display:block; font-size:15px; color:var(--mute)}
+
+  .signs{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; text-align:center}
+  .sign{width:98px; height:98px; margin:0 auto 6px; border-radius:50%; display:grid; place-items:center; font-size:42px; position:relative}
+  .sign.must{background:#1d4ed8; border:6px solid #1e3a8a}
+  .sign.mustnt{background:#fff; border:9px solid #dc2626}
+  .sign.mustnt::after{content:""; position:absolute; width:92%; height:9px; background:#dc2626; transform:rotate(-45deg); border-radius:4px}
+  .sign.should{background:#fde047; border:6px solid #ca8a04; border-radius:18px; transform:rotate(45deg)}
+  .sign.should span{transform:rotate(-45deg)}
+
+  .meter{position:relative; height:26px; border-radius:999px; background:linear-gradient(90deg,#ef4444,#f59e0b 50%,#22c55e); margin:52px 8px 46px}
+  .meter .m{position:absolute; top:-46px; transform:translateX(-50%); text-align:center; font-weight:800; font-size:16px; white-space:nowrap}
+  .meter .m::after{content:"▼"; display:block; color:#111; font-size:14px}
+  .meter .lo,.meter .hi{position:absolute; top:32px; font-size:14px; color:var(--mute); font-weight:600}
+  .meter .lo{left:0} .meter .hi{right:0}
+
+  .flow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center}
+  .flow .b{border-radius:14px; padding:10px 14px; font-weight:650; text-align:center}
+  .flow .b small{display:block; font-weight:600; font-size:13.5px; opacity:.85}
+  .flow .ar{font-size:28px; font-weight:900; color:var(--mute)}
+
+  .conj{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px}
+  .conj div{background:#fff; border:2px solid var(--rule); border-radius:14px; padding:10px; text-align:center}
+  .conj .sym{font-size:30px; font-weight:900; color:var(--c)}
+  .conj b{font-size:22px}
+  .conj span{display:block; font-size:15px; color:var(--mute)}
+
+  /* ===== Quiz ===== */
+  .quiz{margin-top:18px; background:#fffdf6; border:2px solid #fde68a; border-radius:16px; padding:12px 14px}
+  .quiz > h3{margin:2px 0 6px !important; color:#92400e !important}
+  .qi{padding:8px 0; border-top:1px dashed #f3e3b0}
+  .qi:first-of-type{border-top:0}
+  .qi .qt{font-weight:650}
+  .qi .src{font-size:13px; color:var(--mute); font-weight:600; margin-left:4px}
+  .opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+  .opts button{font:inherit; font-size:17px; border:2px solid #d6d3cc; background:#fff; border-radius:12px;
+               padding:6px 14px; cursor:pointer; color:var(--ink)}
+  .opts button:hover:not(:disabled){border-color:var(--c); background:var(--cl)}
+  .opts button.right{background:var(--okl); border-color:var(--ok); color:#064e3b; font-weight:700}
+  .opts button.wrong{background:var(--nol); border-color:var(--no); color:#7f1d1d; text-decoration:line-through}
+  .opts button:disabled{cursor:default}
+  .fb{font-size:16px; margin-top:6px; display:none}
+  .fb.show{display:block}
+  .fb.good{color:var(--ok)}
+  .fb.bad{color:var(--no)}
+  .qscore{font-weight:700; margin-top:8px; font-size:16px}
+
+  .btn{font:inherit; font-weight:700; border:0; border-radius:12px; padding:10px 18px; cursor:pointer; background:#1f2328; color:#fff}
+  .btn.light{background:#e7e5e4; color:#1f2328}
+
+  footer{margin-top:50px; text-align:center; color:var(--mute); font-size:15px}
+  .totop{position:fixed; right:14px; bottom:14px; z-index:30; background:#1f2328; color:#fff; text-decoration:none;
+         border-radius:999px; padding:10px 14px; font-weight:700; font-size:15px; box-shadow:0 4px 12px rgba(0,0,0,.2)}
+
+  @media (max-width:640px){
+    body{font-size:17px}
+    .hero h1{font-size:28px}
+    .hero .big{display:none}
+    .lhead h2{font-size:22px}
+    .lesson{padding:16px 14px 18px; border-radius:16px}
+    .vs{grid-template-columns:1fr}
+    .vs .ar{transform:rotate(90deg); font-size:22px}
+    .grid2,.grid3,.doors,.signs{grid-template-columns:1fr}
+    .doors{gap:8px}
+  }
+  @media print{
+    .progress,.totop,.quiz,.say{display:none !important}
+    .lesson{break-inside:avoid-page}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="big" aria-hidden="true">📘✏️</div>
+  <h1>Ngữ pháp tiếng Anh lớp 6</h1>
+  <p>Học bằng hình – so sánh với tiếng Việt – luyện tập ngay.</p>
+  <p style="font-size:17px">Dành cho học sinh lớp 6. Mỗi bài ngắn, có hình minh họa, ví dụ để nghe và bài tập có đáp án.</p>
+  <div class="tags"><span>27 bài</span><span>9 chặng</span><span>Hơn 120 câu hỏi</span><span>Bấm 🔊 để nghe</span></div>
+</header>
+
+<div class="how">
+  <h2>🧭 Em học thế nào?</h2>
+  <ol>
+    <li>Mỗi ngày học <b>1–2 bài</b>. Đi theo thứ tự từ Bài 1.</li>
+    <li>Đọc ô <b>💡 Nhớ nhanh</b> trước, rồi xem <b>hình</b>.</li>
+    <li>Đọc ví dụ và bấm <b>🔊</b> để nghe cách đọc.</li>
+    <li>Xem ô <b>⚠️ Lỗi hay gặp</b> để không sai giống các bạn khác.</li>
+    <li>Làm <b>bài tập</b>. Làm đúng hết các câu sẽ được <b>⭐</b>. Cuối trang có <b>bài kiểm tra tổng hợp</b>.</li>
+  </ol>
+</div>
+
+<div class="progress" id="progress">
+  <div class="row">
+    <span>⭐ <span id="pcount">0</span>/27 bài</span>
+    <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
+    <a href="#toc">☰ Mục lục</a>
+  </div>
+</div>
+
+<!-- ================= DIFFERENCES ================= -->
+<section style="margin-top:28px">
+  <h2 style="font-size:26px; margin:0 0 6px">🔍 Tiếng Việt và tiếng Anh khác nhau ở đâu?</h2>
+  <p style="color:var(--mute); margin-top:0">Hiểu 10 điểm khác nhau này, em sẽ tránh được phần lớn lỗi sai.</p>
+  <div class="diff">
+    <div><b class="n">1</b><b>Động từ đổi theo người.</b><br><span class="vi-x">Tôi đi / Lan đi (giống nhau)</span><br>I <mark>go</mark> / Lan <mark>goes</mark> <a href="#b11">→ Bài 11</a></div>
+    <div><b class="n">2</b><b>Danh từ có số nhiều.</b><br><span class="vi-x">một quyển sách / ba quyển sách</span><br>one book / three book<mark>s</mark> <a href="#b3">→ Bài 3</a></div>
+    <div><b class="n">3</b><b>Phải có "be" trước tính từ.</b><br><span class="vi-x">Tôi vui.</span><br>I <mark>am</mark> happy. <a href="#b2">→ Bài 2</a></div>
+    <div><b class="n">4</b><b>Tính từ đứng TRƯỚC danh từ.</b><br><span class="vi-x">con mèo đen</span><br>a <mark>black</mark> cat <a href="#b9">→ Bài 9</a></div>
+    <div><b class="n">5</b><b>"Của tôi" đứng TRƯỚC.</b><br><span class="vi-x">cái cặp của tôi</span><br><mark>my</mark> bag <a href="#b6">→ Bài 6</a></div>
+    <div><b class="n">6</b><b>Có mạo từ a / an / the.</b><br><span class="vi-x">Cô ấy là giáo viên.</span><br>She is <mark>a</mark> teacher. <a href="#b4">→ Bài 4</a></div>
+    <div><b class="n">7</b><b>Động từ đổi hình theo thời gian.</b><br><span class="vi-x">đã đi / đang đi / sẽ đi</span><br><mark>went</mark> / <mark>am going</mark> / <mark>will go</mark> <a href="#b24">→ Bài 24</a></div>
+    <div><b class="n">8</b><b>Từ để hỏi đứng ĐẦU câu.</b><br><span class="vi-x">Bạn sống ở đâu?</span><br><mark>Where</mark> do you live? <a href="#b15">→ Bài 15</a></div>
+    <div><b class="n">9</b><b>"Có" có 2 cách nói.</b><br><span class="vi-x">Tôi có mèo. / Trong phòng có mèo.</span><br>I <mark>have</mark> a cat. / <mark>There is</mark> a cat. <a href="#b7">→ Bài 7</a></div>
+    <div><b class="n">10</b><b>Đại từ đổi dạng.</b><br><span class="vi-x">Tôi yêu mẹ. / Mẹ yêu tôi.</span><br><mark>I</mark> love Mom. / Mom loves <mark>me</mark>. <a href="#b1">→ Bài 1</a></div>
+  </div>
+</section>
+
+<!-- ================= TOC ================= -->
+<section class="toc" id="toc">
+  <h2>☰ Mục lục</h2>
+  <div class="part p1">Chặng 1 · Những viên gạch đầu tiên</div>
+  <div class="chips p1">
+    <a class="chip" href="#b1" data-l="b1"><b>1</b>Đại từ: I, me, he, him…<span class="st"></span></a>
+    <a class="chip" href="#b2" data-l="b2"><b>2</b>Động từ to be: am/is/are<span class="st"></span></a>
+    <a class="chip" href="#b3" data-l="b3"><b>3</b>Danh từ số nhiều<span class="st"></span></a>
+    <a class="chip" href="#b4" data-l="b4"><b>4</b>Mạo từ a / an / the<span class="st"></span></a>
+    <a class="chip" href="#b5" data-l="b5"><b>5</b>this / that / these / those<span class="st"></span></a>
+    <a class="chip" href="#b6" data-l="b6"><b>6</b>Sở hữu: my, mine, Mai's<span class="st"></span></a>
+  </div>
+  <div class="part p2">Chặng 2 · Miêu tả người và đồ vật</div>
+  <div class="chips p2">
+    <a class="chip" href="#b7" data-l="b7"><b>7</b>There is / There are<span class="st"></span></a>
+    <a class="chip" href="#b8" data-l="b8"><b>8</b>Giới từ chỉ nơi chốn<span class="st"></span></a>
+    <a class="chip" href="#b9" data-l="b9"><b>9</b>Tính từ và vị trí<span class="st"></span></a>
+    <a class="chip" href="#b10" data-l="b10"><b>10</b>have / has<span class="st"></span></a>
+  </div>
+  <div class="part p3">Chặng 3 · Thì hiện tại</div>
+  <div class="chips p3">
+    <a class="chip" href="#b11" data-l="b11"><b>11</b>Hiện tại đơn<span class="st"></span></a>
+    <a class="chip" href="#b12" data-l="b12"><b>12</b>Trạng từ tần suất<span class="st"></span></a>
+    <a class="chip" href="#b13" data-l="b13"><b>13</b>Hiện tại tiếp diễn<span class="st"></span></a>
+    <a class="chip" href="#b14" data-l="b14"><b>14</b>So sánh 2 thì hiện tại<span class="st"></span></a>
+  </div>
+  <div class="part p4">Chặng 4 · Hỏi và nói về thời gian</div>
+  <div class="chips p4">
+    <a class="chip" href="#b15" data-l="b15"><b>15</b>Từ để hỏi Wh-<span class="st"></span></a>
+    <a class="chip" href="#b16" data-l="b16"><b>16</b>in / on / at (thời gian)<span class="st"></span></a>
+  </div>
+  <div class="part p5">Chặng 5 · Số lượng</div>
+  <div class="chips p5">
+    <a class="chip" href="#b17" data-l="b17"><b>17</b>Đếm được – không đếm được<span class="st"></span></a>
+  </div>
+  <div class="part p6">Chặng 6 · So sánh</div>
+  <div class="chips p6">
+    <a class="chip" href="#b18" data-l="b18"><b>18</b>So sánh hơn<span class="st"></span></a>
+    <a class="chip" href="#b19" data-l="b19"><b>19</b>So sánh nhất<span class="st"></span></a>
+  </div>
+  <div class="part p7">Chặng 7 · Khả năng, luật lệ, lời khuyên</div>
+  <div class="chips p7">
+    <a class="chip" href="#b20" data-l="b20"><b>20</b>can / could<span class="st"></span></a>
+    <a class="chip" href="#b21" data-l="b21"><b>21</b>must / should<span class="st"></span></a>
+    <a class="chip" href="#b22" data-l="b22"><b>22</b>Câu mệnh lệnh<span class="st"></span></a>
+  </div>
+  <div class="part p8">Chặng 8 · Quá khứ và tương lai</div>
+  <div class="chips p8">
+    <a class="chip" href="#b23" data-l="b23"><b>23</b>was / were<span class="st"></span></a>
+    <a class="chip" href="#b24" data-l="b24"><b>24</b>Quá khứ đơn<span class="st"></span></a>
+    <a class="chip" href="#b25" data-l="b25"><b>25</b>will / might<span class="st"></span></a>
+    <a class="chip" href="#b26" data-l="b26"><b>26</b>Câu điều kiện loại 1<span class="st"></span></a>
+  </div>
+  <div class="part p9">Chặng 9 · Nối câu</div>
+  <div class="chips p9">
+    <a class="chip" href="#b27" data-l="b27"><b>27</b>and / but / so / because<span class="st"></span></a>
+    <a class="chip" href="#tongket" style="--c:#111"><b>★</b>Tổng kết các thì</a>
+    <a class="chip" href="#kiemtra" style="--c:#111"><b>✍</b>Bài kiểm tra tổng hợp</a>
+  </div>
+</section>
+
+<!-- =========================================================
+     CHẶNG 1
+     ========================================================= -->
+<div class="p1">
+<div class="banner"><small>Chặng 1</small><h2>Những viên gạch đầu tiên</h2></div>
+
+<!-- Bài 1 -->
+<section class="lesson" id="b1">
+  <div class="lhead"><span class="lnum">Bài 1</span><h2>Đại từ nhân xưng<small>I – me, he – him, she – her…</small></h2><span class="done" data-l="b1"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Trong tiếng Anh, "tôi" có <b>2 dạng</b>: đứng <b>đầu câu</b> (làm việc) là <span class="en">I</span>; đứng <b>sau động từ</b> (bị tác động) là <span class="en">me</span>. Các từ khác cũng vậy.</div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p><u>Tôi</u> yêu mẹ.</p><p>Mẹ yêu <u>tôi</u>.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p><mark>I</mark> love Mom.</p><p>Mom loves <mark>me</mark>.</p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt dùng "tôi" ở cả hai chỗ. Tiếng Anh phải đổi: <b>I</b> (đầu câu) → <b>me</b> (sau động từ).</p>
+
+  <div class="visual">
+    <div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">
+      <div class="card"><div class="emo">🙋</div><b class="en">I → me</b><br><small>tôi, mình, em</small></div>
+      <div class="card"><div class="emo">👉</div><b class="en">you → you</b><br><small>bạn, các bạn</small></div>
+      <div class="card"><div class="emo">👦</div><b class="en">he → him</b><br><small>anh ấy, cậu ấy (con trai)</small></div>
+      <div class="card"><div class="emo">👧</div><b class="en">she → her</b><br><small>cô ấy, bạn ấy (con gái)</small></div>
+      <div class="card"><div class="emo">🐶</div><b class="en">it → it</b><br><small>nó (con vật, đồ vật)</small></div>
+      <div class="card"><div class="emo">👨‍👩‍👧</div><b class="en">we → us</b><br><small>chúng tôi, chúng ta</small></div>
+      <div class="card"><div class="emo">👥</div><b class="en">they → them</b><br><small>họ, chúng nó</small></div>
+    </div>
+    <div class="cap">Bên trái mũi tên: đứng đầu câu (chủ ngữ). Bên phải: đứng sau động từ hoặc giới từ (tân ngữ).</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>Đứng đầu câu (chủ ngữ)</th><th>Đứng sau động từ (tân ngữ)</th><th>Nghĩa</th></tr>
+    <tr><td class="en">I</td><td class="en">me</td><td>tôi, mình, em</td></tr>
+    <tr><td class="en">you</td><td class="en">you</td><td>bạn, các bạn</td></tr>
+    <tr><td class="en">he</td><td class="en">him</td><td>anh ấy, ông ấy (nam)</td></tr>
+    <tr><td class="en">she</td><td class="en">her</td><td>cô ấy, bà ấy (nữ)</td></tr>
+    <tr><td class="en">it</td><td class="en">it</td><td>nó (con vật, đồ vật)</td></tr>
+    <tr><td class="en">we</td><td class="en">us</td><td>chúng tôi, chúng ta</td></tr>
+    <tr><td class="en">they</td><td class="en">them</td><td>họ, chúng nó, những cái đó</td></tr>
+  </table></div>
+
+  <h3>Ví dụ</h3>
+  <ul class="exs">
+    <li><span class="en">She is my best friend. I like her very much.</span><span class="vi">Bạn ấy là bạn thân nhất của mình. Mình rất quý bạn ấy.</span></li>
+    <li><span class="en">My dog is small. I walk it every day.</span><span class="vi">Con chó của tôi nhỏ. Tôi dắt nó đi dạo mỗi ngày.</span></li>
+    <li><span class="en">Can you help us?</span><span class="vi">Bạn giúp chúng tôi được không?</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">Me am a student.</span> → <span class="o">I am a student.</span></li>
+    <li><span class="x">Mom loves I.</span> → <span class="o">Mom loves me.</span></li>
+    <li><span class="x">My sister… He is 10.</span> → <span class="o">My sister… She is 10.</span> (con gái dùng <b>she</b>)</li>
+  </ul></div>
+  <div class="quiz" data-q="b1"></div>
+</section>
+
+<!-- Bài 2 -->
+<section class="lesson" id="b2">
+  <div class="lhead"><span class="lnum">Bài 2</span><h2>Động từ "to be"<small>am / is / are = là, thì, ở</small></h2><span class="done" data-l="b2"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <span class="en">I</span> đi với <span class="en">am</span>. Một người / một vật đi với <span class="en">is</span>. <span class="en">You</span> và nhiều người / nhiều vật đi với <span class="en">are</span>.</div>
+
+  <div class="visual">
+    <div class="doors">
+      <div class="door" style="background:#ef4444"><div class="w">AM</div><div class="who">I</div></div>
+      <div class="door" style="background:#2563eb"><div class="w">IS</div><div class="who">he, she, it<br>Mai, my cat</div></div>
+      <div class="door" style="background:#16a34a"><div class="w">ARE</div><div class="who">you, we, they<br>Nam and Lan</div></div>
+    </div>
+    <div class="cap">Ba "cánh cửa": mỗi chủ ngữ chỉ được đi vào đúng một cửa.</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th></th><th>Khẳng định (+)</th><th>Phủ định (–)</th><th>Câu hỏi (?)</th><th>Trả lời ngắn</th></tr>
+    <tr><td class="en">I</td><td class="en">I am (I'm)</td><td class="en">I am not (I'm not)</td><td class="en">Am I…?</td><td class="en">Yes, you are. / No, you aren't.</td></tr>
+    <tr><td class="en">he / she / it</td><td class="en">She is (She's)</td><td class="en">She is not (isn't)</td><td class="en">Is she…?</td><td class="en">Yes, she is. / No, she isn't.</td></tr>
+    <tr><td class="en">you / we / they</td><td class="en">They are (They're)</td><td class="en">They are not (aren't)</td><td class="en">Are they…?</td><td class="en">Yes, they are. / No, they aren't.</td></tr>
+  </table></div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Tôi vui.</p><p>Tôi ở nhà.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>I <mark>am</mark> happy.</p><p>I <mark>am</mark> at home.</p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt không cần chữ "là" trước tính từ. Tiếng Anh <b>bắt buộc</b> phải có am/is/are.</p>
+
+  <h3>Ví dụ</h3>
+  <ul class="exs">
+    <li><span class="en">I am eleven years old.</span><span class="vi">Em 11 tuổi. (tiếng Anh dùng "am", không dùng "have")</span></li>
+    <li><span class="en">My school is big and beautiful.</span><span class="vi">Trường em to và đẹp.</span></li>
+    <li><span class="en">Are you in class 6A? – Yes, I am.</span><span class="vi">Bạn học lớp 6A à? – Ừ, đúng rồi.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">I happy.</span> → <span class="o">I am happy.</span></li>
+    <li><span class="x">She are my sister.</span> → <span class="o">She is my sister.</span></li>
+    <li><span class="x">I have 11 years old.</span> → <span class="o">I am 11 years old.</span></li>
+    <li><span class="x">Yes, I'm.</span> → <span class="o">Yes, I am.</span> (trả lời "Yes" thì không viết tắt)</li>
+  </ul></div>
+  <div class="quiz" data-q="b2"></div>
+</section>
+
+<!-- Bài 3 -->
+<section class="lesson" id="b3">
+  <div class="lhead"><span class="lnum">Bài 3</span><h2>Danh từ số nhiều<small>book → books, box → boxes, child → children</small></h2><span class="done" data-l="b3"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Từ <b>2 trở lên</b>, danh từ tiếng Anh phải đổi: thường là thêm <b>-s</b> hoặc <b>-es</b>.</div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>một quả táo → ba quả <u>táo</u></p><p>(chữ "táo" không đổi)</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>one apple → three apple<mark>s</mark></p><p>(phải thêm -s)</p></div>
+  </div>
+
+  <div class="visual">
+    <div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+      <div class="card"><div class="emo">🍎 → 🍎🍎🍎</div><b class="en">apple → apples</b><br><small>+ s</small></div>
+      <div class="card"><div class="emo">📦 → 📦📦</div><b class="en">box → boxes</b><br><small>+ es</small></div>
+      <div class="card"><div class="emo">👶 → 👶👶</div><b class="en">baby → babies</b><br><small>y → ies</small></div>
+      <div class="card"><div class="emo">🍂 → 🍂🍂</div><b class="en">leaf → leaves</b><br><small>f → ves</small></div>
+      <div class="card"><div class="emo">🧒 → 🧒🧒</div><b class="en">child → children</b><br><small>đặc biệt</small></div>
+      <div class="card"><div class="emo">🐟 → 🐟🐟</div><b class="en">fish → fish</b><br><small>không đổi</small></div>
+    </div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>Quy tắc</th><th>Ví dụ</th></tr>
+    <tr><td>Hầu hết danh từ: <b>+ s</b></td><td class="en">book → books, pen → pens, day → days, boy → boys</td></tr>
+    <tr><td>Tận cùng <b>s, ss, sh, ch, x, o</b>: <b>+ es</b></td><td><span class="en">bus → buses, class → classes, dish → dishes, watch → watches, box → boxes, tomato → tomatoes</span><br><small>Ngoại lệ: photo → photos, piano → pianos</small></td></tr>
+    <tr><td><b>phụ âm + y</b> → bỏ y, <b>+ ies</b></td><td class="en">baby → babies, city → cities, family → families</td></tr>
+    <tr><td><b>nguyên âm + y</b> → chỉ <b>+ s</b></td><td class="en">boy → boys, key → keys, toy → toys</td></tr>
+    <tr><td>Tận cùng <b>f / fe</b> → <b>ves</b></td><td><span class="en">leaf → leaves, knife → knives, wife → wives</span><br><small>Ngoại lệ: roof → roofs</small></td></tr>
+    <tr><td><b>Đặc biệt</b> (phải học thuộc)</td><td class="en">man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth, mouse → mice</td></tr>
+    <tr><td><b>Không đổi</b></td><td class="en">fish → fish, sheep → sheep</td></tr>
+  </table></div>
+
+  <h3>🔊 Cách đọc đuôi -s / -es (dựa vào ÂM cuối, không phải chữ cuối)</h3>
+  <div class="tw"><table>
+    <tr><th>Đọc là</th><th>Khi âm cuối là</th><th>Ví dụ</th></tr>
+    <tr><td><b>/s/</b></td><td>/p/, /t/, /k/, /f/, /θ/<br><small>Mẹo: "<b>Th</b>ảo <b>p</b>hải <b>k</b>hao <b>ph</b>ở <b>T</b>uấn"</small></td><td class="en">maps, cats, books, laughs, months</td></tr>
+    <tr><td><b>/ɪz/</b></td><td>/s/, /z/, /ʃ/, /tʃ/, /dʒ/ <small>(thường là chữ s, x, z, sh, ch, ce, ge)</small></td><td class="en">buses, boxes, dishes, watches, oranges</td></tr>
+    <tr><td><b>/z/</b></td><td>Các âm còn lại</td><td class="en">pens, dogs, boys, trees</td></tr>
+  </table></div>
+
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">three book</span> → <span class="o">three books</span></li>
+    <li><span class="x">childs / childrens</span> → <span class="o">children</span></li>
+    <li><span class="x">two mans</span> → <span class="o">two men</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b3"></div>
+</section>
+
+<!-- Bài 4 -->
+<section class="lesson" id="b4">
+  <div class="lhead"><span class="lnum">Bài 4</span><h2>Mạo từ a / an / the<small>a cat, an apple, the sun</small></h2><span class="done" data-l="b4"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <span class="en">a / an</span> = "một" (vật bất kỳ, nói lần đầu). <span class="en">the</span> = "cái đó" (người nghe <b>đã biết</b> là cái nào, hoặc chỉ có <b>một</b> trên đời).</div>
+
+  <div class="grid2">
+    <div class="card" style="border-color:#93c5fd"><h4>a + âm PHỤ ÂM</h4>
+      <span class="en">a book, a cat, a dog, a pen</span><br>
+      <span class="en">a <mark>u</mark>niversity, a <mark>u</mark>niform</span><br><small>(u đọc là /juː/ – âm "giu" → dùng <b>a</b>)</small></div>
+    <div class="card" style="border-color:#fca5a5"><h4>an + âm NGUYÊN ÂM (u, e, o, a, i)</h4>
+      <span class="en">an apple, an egg, an orange</span><br>
+      <span class="en">an umbrella, an <mark>h</mark>our</span><br><small>(chữ h trong "hour" câm → đọc như "auơ" → dùng <b>an</b>)</small></div>
+  </div>
+  <p class="vsnote" style="margin-top:8px">👂 Quan trọng là <b>ÂM đọc đầu tiên</b>, không phải chữ cái đầu tiên.</p>
+
+  <div class="visual">
+    <svg viewBox="0 0 620 170" role="img" aria-label="Lần đầu nói: a cat. Lần sau nói: the cat.">
+      <rect x="10" y="10" width="290" height="150" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+      <rect x="320" y="10" width="290" height="150" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+      <text x="155" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">① Nói lần đầu</text>
+      <text x="465" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#991b1b">② Nói lần sau</text>
+      <g transform="translate(45,58)"><ellipse cx="40" cy="52" rx="34" ry="22" fill="#374151"/><circle cx="40" cy="22" r="20" fill="#374151"/><polygon points="24,10 28,-8 36,6" fill="#374151"/><polygon points="44,6 52,-8 56,10" fill="#374151"/><circle cx="33" cy="22" r="3" fill="#fde047"/><circle cx="47" cy="22" r="3" fill="#fde047"/></g>
+      <text x="200" y="100" text-anchor="middle" font-size="18" fill="#111">I have <tspan font-weight="800" fill="#2563eb">a</tspan> cat.</text>
+      <g transform="translate(355,58)"><ellipse cx="40" cy="52" rx="34" ry="22" fill="#374151"/><circle cx="40" cy="22" r="20" fill="#374151"/><polygon points="24,10 28,-8 36,6" fill="#374151"/><polygon points="44,6 52,-8 56,10" fill="#374151"/><circle cx="33" cy="22" r="3" fill="#fde047"/><circle cx="47" cy="22" r="3" fill="#fde047"/></g>
+      <text x="515" y="100" text-anchor="middle" font-size="18" fill="#111"><tspan font-weight="800" fill="#dc2626">The</tspan> cat is</text>
+      <text x="515" y="124" text-anchor="middle" font-size="18" fill="#111">black.</text>
+      <path d="M300 85 L318 85" stroke="#6b7280" stroke-width="3" marker-end="url(#ah)"/>
+      <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+    </svg>
+    <div class="cap">Lần đầu nhắc đến: <b>a</b> cat. Lần sau, ai cũng biết là con mèo nào rồi: <b>the</b> cat.</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>Dùng "the"</th><th>KHÔNG dùng mạo từ</th></tr>
+    <tr><td>Vật duy nhất: <span class="en">the sun, the moon, the sky, the world</span></td><td>Môn thể thao: <span class="en">play football, play badminton</span></td></tr>
+    <tr><td>Nhạc cụ: <span class="en">play the piano, play the guitar</span></td><td>Bữa ăn: <span class="en">have breakfast, have lunch</span></td></tr>
+    <tr><td>Người nghe đã biết: <span class="en">Close the door, please.</span></td><td>Môn học: <span class="en">I like English.</span></td></tr>
+  </table></div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Cô ấy là giáo viên.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>She is <mark>a</mark> teacher.</p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt không có mạo từ. Tiếng Anh: danh từ số ít đếm được thường cần <b>a / an / the</b> (hoặc my, this…).</p>
+
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">She is teacher.</span> → <span class="o">She is a teacher.</span></li>
+    <li><span class="x">an university</span> → <span class="o">a university</span></li>
+    <li><span class="x">a hour</span> → <span class="o">an hour</span></li>
+    <li><span class="x">play the football</span> → <span class="o">play football</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b4"></div>
+</section>
+
+<!-- Bài 5 -->
+<section class="lesson" id="b5">
+  <div class="lhead"><span class="lnum">Bài 5</span><h2>this / that / these / those<small>cái này, cái kia, những cái này, những cái kia</small></h2><span class="done" data-l="b5"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Hỏi 2 câu: <b>Gần hay xa?</b> – <b>Một hay nhiều?</b></div>
+
+  <div class="visual">
+    <div class="grid2">
+      <figure style="margin:0">
+        <svg viewBox="0 0 240 110" role="img" aria-label="this: một vật ở gần">
+          <line x1="5" y1="100" x2="235" y2="100" stroke="#cbd5e1" stroke-width="3"/>
+          <circle cx="30" cy="28" r="12" fill="none" stroke="#111" stroke-width="3"/><line x1="30" y1="40" x2="30" y2="75" stroke="#111" stroke-width="3"/><line x1="30" y1="75" x2="20" y2="99" stroke="#111" stroke-width="3"/><line x1="30" y1="75" x2="40" y2="99" stroke="#111" stroke-width="3"/><line x1="30" y1="52" x2="60" y2="62" stroke="#111" stroke-width="3"/>
+          <circle cx="78" cy="87" r="12" fill="#f97316"/>
+        </svg>
+        <figcaption><b class="en" style="font-size:22px">this</b> – 1 vật, ở GẦN<br><span class="en">This is my pen.</span></figcaption>
+      </figure>
+      <figure style="margin:0">
+        <svg viewBox="0 0 240 110" role="img" aria-label="that: một vật ở xa">
+          <line x1="5" y1="100" x2="235" y2="100" stroke="#cbd5e1" stroke-width="3"/>
+          <circle cx="30" cy="28" r="12" fill="none" stroke="#111" stroke-width="3"/><line x1="30" y1="40" x2="30" y2="75" stroke="#111" stroke-width="3"/><line x1="30" y1="75" x2="20" y2="99" stroke="#111" stroke-width="3"/><line x1="30" y1="75" x2="40" y2="99" stroke="#111" stroke-width="3"/><line x1="30" y1="52" x2="60" y2="50" stroke="#111" stroke-width="3"/>
+          <line x1="64" y1="50" x2="196" y2="84" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="210" cy="91" r="9" fill="#f97316"/>
+        </svg>
+        <figcaption><b class="en" style="font-size:22px">that</b> – 1 vật, ở XA<br><span class="en">That is our school.</span></figcaption>
+      </figure>
+      <figure style="margin:0">
+        <svg viewBox="0 0 240 110" role="img" aria-label="these: nhiều vật ở gần">
+          <line x1="5" y1="100" x2="235" y2="100" stroke="#cbd5e1" stroke-width="3"/>
+          <circle cx="30" cy="28" r="12" fill="none" stroke="#111" stroke-width="3"/><line x1="30" y1="40" x2="30" y2="75" stroke="#111" stroke-width="3"/><line x1="30" y1="75" x2="20" y2="99" stroke="#111" stroke-width="3"/><line x1="30" y1="75" x2="40" y2="99" stroke="#111" stroke-width="3"/><line x1="30" y1="52" x2="60" y2="62" stroke="#111" stroke-width="3"/>
+          <circle cx="72" cy="88" r="11" fill="#22c55e"/><circle cx="97" cy="88" r="11" fill="#22c55e"/><circle cx="84" cy="68" r="11" fill="#22c55e"/>
+        </svg>
+        <figcaption><b class="en" style="font-size:22px">these</b> – NHIỀU vật, ở GẦN<br><span class="en">These are my books.</span></figcaption>
+      </figure>
+      <figure style="margin:0">
+        <svg viewBox="0 0 240 110" role="img" aria-label="those: nhiều vật ở xa">
+          <line x1="5" y1="100" x2="235" y2="100" stroke="#cbd5e1" stroke-width="3"/>
+          <circle cx="30" cy="28" r="12" fill="none" stroke="#111" stroke-width="3"/><line x1="30" y1="40" x2="30" y2="75" stroke="#111" stroke-width="3"/><line x1="30" y1="75" x2="20" y2="99" stroke="#111" stroke-width="3"/><line x1="30" y1="75" x2="40" y2="99" stroke="#111" stroke-width="3"/><line x1="30" y1="52" x2="60" y2="50" stroke="#111" stroke-width="3"/>
+          <line x1="64" y1="50" x2="176" y2="84" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="188" cy="92" r="8" fill="#22c55e"/><circle cx="206" cy="92" r="8" fill="#22c55e"/><circle cx="224" cy="92" r="8" fill="#22c55e"/>
+        </svg>
+        <figcaption><b class="en" style="font-size:22px">those</b> – NHIỀU vật, ở XA<br><span class="en">Those are kites.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th></th><th>Ở GẦN 👇</th><th>Ở XA 👉</th></tr>
+    <tr><th>MỘT (số ít)</th><td><b class="en">this</b> + is<br><small>cái này</small></td><td><b class="en">that</b> + is<br><small>cái kia, cái đó</small></td></tr>
+    <tr><th>NHIỀU (số nhiều)</th><td><b class="en">these</b> + are<br><small>những cái này</small></td><td><b class="en">those</b> + are<br><small>những cái kia</small></td></tr>
+  </table></div>
+  <ul class="exs">
+    <li><span class="en">What's this? – It's a ruler.</span><span class="vi">Đây là cái gì? – Đó là cái thước.</span></li>
+    <li><span class="en">What are those? – They're birds.</span><span class="vi">Kia là những con gì? – Chúng là những con chim.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">This are my friends.</span> → <span class="o">These are my friends.</span></li>
+    <li><span class="x">What are these? – It's pens.</span> → <span class="o">They're pens.</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b5"></div>
+</section>
+
+<!-- Bài 6 -->
+<section class="lesson" id="b6">
+  <div class="lhead"><span class="lnum">Bài 6</span><h2>Sở hữu: "của ai?"<small>my – mine – Mai's</small></h2><span class="done" data-l="b6"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <span class="en">my</span> + danh từ (<span class="en">my bag</span>). <span class="en">mine</span> đứng một mình (<span class="en">The bag is mine.</span>). Tên người + <span class="en">'s</span> (<span class="en">Mai's bag</span>).</div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>cái cặp <u>của tôi</u></p><p>cái cặp <u>của Mai</u></p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p><mark>my</mark> bag</p><p><mark>Mai's</mark> bag</p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt: "của ai" đứng <b>sau</b>. Tiếng Anh: đứng <b>trước</b> danh từ.</p>
+
+  <div class="tw"><table>
+    <tr><th>Đại từ</th><th>Tính từ sở hữu<br><small>(+ danh từ)</small></th><th>Đại từ sở hữu<br><small>(đứng một mình)</small></th><th>Ví dụ</th></tr>
+    <tr><td class="en">I</td><td class="en">my</td><td class="en">mine</td><td class="en">It's my pen. It's mine.</td></tr>
+    <tr><td class="en">you</td><td class="en">your</td><td class="en">yours</td><td class="en">Is this your hat? Is it yours?</td></tr>
+    <tr><td class="en">he</td><td class="en">his</td><td class="en">his</td><td class="en">That's his bike. It's his.</td></tr>
+    <tr><td class="en">she</td><td class="en">her</td><td class="en">hers</td><td class="en">It's her book. It's hers.</td></tr>
+    <tr><td class="en">it</td><td class="en">its</td><td>—</td><td class="en">The cat is eating its food.</td></tr>
+    <tr><td class="en">we</td><td class="en">our</td><td class="en">ours</td><td class="en">This is our class. It's ours.</td></tr>
+    <tr><td class="en">they</td><td class="en">their</td><td class="en">theirs</td><td class="en">Those are their toys. They're theirs.</td></tr>
+  </table></div>
+
+  <h3>Sở hữu cách 's</h3>
+  <div class="tw"><table>
+    <tr><th>Trường hợp</th><th>Cách viết</th><th>Ví dụ</th></tr>
+    <tr><td>Danh từ số ít</td><td>+ <b>'s</b></td><td class="en">Mai's bag, my mother's car, the cat's tail</td></tr>
+    <tr><td>Số nhiều đã có đuôi -s</td><td>chỉ + <b>'</b></td><td class="en">my parents' room, the students' books</td></tr>
+    <tr><td>Số nhiều đặc biệt (không có -s)</td><td>+ <b>'s</b></td><td class="en">the children's toys, women's clothes</td></tr>
+  </table></div>
+
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">This is mine bag.</span> → <span class="o">This is my bag.</span> / <span class="o">This bag is mine.</span></li>
+    <li><span class="x">the bag of Mai</span> (không tự nhiên) → <span class="o">Mai's bag</span></li>
+    <li><span class="x">The dog wags it's tail.</span> → <span class="o">its tail</span> (<b>it's</b> = it is)</li>
+  </ul></div>
+  <div class="quiz" data-q="b6"></div>
+</section>
+</div>
+
+<!-- =========================================================
+     CHẶNG 2
+     ========================================================= -->
+<div class="p2">
+<div class="banner"><small>Chặng 2</small><h2>Miêu tả người và đồ vật</h2></div>
+
+<!-- Bài 7 -->
+<section class="lesson" id="b7">
+  <div class="lhead"><span class="lnum">Bài 7</span><h2>There is / There are<small>Có… (ở đâu đó)</small></h2><span class="done" data-l="b7"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Muốn nói "<b>ở đâu đó có cái gì</b>", dùng <span class="en">There is</span> + 1 vật, <span class="en">There are</span> + nhiều vật.</div>
+
+  <div class="visual">
+    <div class="grid2">
+      <div class="card"><div class="emo">🛏️</div><b class="en">There is a bed.</b><br><small>Có <b>một</b> cái giường.</small></div>
+      <div class="card"><div class="emo">📚📚📚</div><b class="en">There are three books.</b><br><small>Có <b>ba</b> quyển sách.</small></div>
+    </div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th></th><th>Số ít / không đếm được</th><th>Số nhiều</th></tr>
+    <tr><td>(+)</td><td class="en">There is a sofa.<br>There is some milk.</td><td class="en">There are two chairs.</td></tr>
+    <tr><td>(–)</td><td class="en">There isn't a TV.</td><td class="en">There aren't any pictures.</td></tr>
+    <tr><td>(?)</td><td class="en">Is there a lamp? – Yes, there is. / No, there isn't.</td><td class="en">Are there any cats? – Yes, there are. / No, there aren't.</td></tr>
+  </table></div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Tôi <u>có</u> một con mèo.</p><p>Trong phòng <u>có</u> một con mèo.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>I <mark>have</mark> a cat. <small>(sở hữu)</small></p><p><mark>There is</mark> a cat in the room. <small>(tồn tại)</small></p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt dùng chữ "có" cho cả hai. Tiếng Anh: <b>có của ai đó</b> → have/has; <b>có ở đâu đó</b> → there is/are.</p>
+
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">In my room has a bed.</span> → <span class="o">There is a bed in my room.</span> / <span class="o">My room has a bed.</span></li>
+    <li><span class="x">There is two windows.</span> → <span class="o">There are two windows.</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b7"></div>
+</section>
+
+<!-- Bài 8 -->
+<section class="lesson" id="b8">
+  <div class="lhead"><span class="lnum">Bài 8</span><h2>Giới từ chỉ nơi chốn<small>in, on, under, next to, behind, in front of, between</small></h2><span class="done" data-l="b8"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Nhìn quả bóng 🟠 và cái hộp 🟫 bên dưới. Mỗi hình là một vị trí.</div>
+
+  <div class="visual">
+    <div class="pp">
+      <figure><svg viewBox="0 0 160 120" role="img" aria-label="in: ở trong">
+        <line x1="5" y1="110" x2="155" y2="110" stroke="#cbd5e1" stroke-width="3"/>
+        <path d="M48 52 L48 110 L112 110 L112 52" fill="#f6dfc1" stroke="#8a5a2b" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="80" cy="92" r="14" fill="#ff6b4a"/><circle cx="75" cy="87" r="4" fill="#fff" opacity=".7"/>
+      </svg><figcaption>in<span>ở trong – in the box</span></figcaption></figure>
+      <figure><svg viewBox="0 0 160 120" role="img" aria-label="on: ở trên (chạm mặt)">
+        <line x1="5" y1="110" x2="155" y2="110" stroke="#cbd5e1" stroke-width="3"/>
+        <rect x="50" y="62" width="60" height="48" fill="#d9a066" stroke="#8a5a2b" stroke-width="4"/>
+        <circle cx="80" cy="46" r="14" fill="#ff6b4a"/><circle cx="75" cy="41" r="4" fill="#fff" opacity=".7"/>
+      </svg><figcaption>on<span>ở trên (chạm mặt) – on the box</span></figcaption></figure>
+      <figure><svg viewBox="0 0 160 120" role="img" aria-label="under: ở dưới">
+        <line x1="5" y1="110" x2="155" y2="110" stroke="#cbd5e1" stroke-width="3"/>
+        <rect x="28" y="44" width="104" height="11" rx="3" fill="#b7793f"/>
+        <rect x="35" y="55" width="8" height="55" fill="#b7793f"/><rect x="117" y="55" width="8" height="55" fill="#b7793f"/>
+        <circle cx="80" cy="95" r="14" fill="#ff6b4a"/><circle cx="75" cy="90" r="4" fill="#fff" opacity=".7"/>
+      </svg><figcaption>under<span>ở dưới – under the table</span></figcaption></figure>
+      <figure><svg viewBox="0 0 160 120" role="img" aria-label="next to: bên cạnh">
+        <line x1="5" y1="110" x2="155" y2="110" stroke="#cbd5e1" stroke-width="3"/>
+        <rect x="36" y="62" width="60" height="48" fill="#d9a066" stroke="#8a5a2b" stroke-width="4"/>
+        <circle cx="114" cy="96" r="14" fill="#ff6b4a"/><circle cx="109" cy="91" r="4" fill="#fff" opacity=".7"/>
+      </svg><figcaption>next to<span>bên cạnh (sát) – next to the box</span></figcaption></figure>
+      <figure><svg viewBox="0 0 160 120" role="img" aria-label="behind: phía sau">
+        <line x1="5" y1="110" x2="155" y2="110" stroke="#cbd5e1" stroke-width="3"/>
+        <circle cx="96" cy="58" r="15" fill="#ff6b4a"/><circle cx="91" cy="52" r="4" fill="#fff" opacity=".7"/>
+        <rect x="46" y="62" width="64" height="48" fill="#d9a066" stroke="#8a5a2b" stroke-width="4"/>
+      </svg><figcaption>behind<span>phía sau – behind the box</span></figcaption></figure>
+      <figure><svg viewBox="0 0 160 120" role="img" aria-label="in front of: phía trước">
+        <line x1="5" y1="110" x2="155" y2="110" stroke="#cbd5e1" stroke-width="3"/>
+        <rect x="50" y="50" width="60" height="48" fill="#d9a066" stroke="#8a5a2b" stroke-width="4"/>
+        <circle cx="80" cy="100" r="15" fill="#ff6b4a"/><circle cx="75" cy="94" r="4" fill="#fff" opacity=".7"/>
+      </svg><figcaption>in front of<span>phía trước – in front of the box</span></figcaption></figure>
+      <figure><svg viewBox="0 0 160 120" role="img" aria-label="between: ở giữa">
+        <line x1="5" y1="110" x2="155" y2="110" stroke="#cbd5e1" stroke-width="3"/>
+        <rect x="10" y="66" width="44" height="44" fill="#d9a066" stroke="#8a5a2b" stroke-width="4"/>
+        <rect x="106" y="66" width="44" height="44" fill="#d9a066" stroke="#8a5a2b" stroke-width="4"/>
+        <circle cx="80" cy="96" r="14" fill="#ff6b4a"/><circle cx="75" cy="91" r="4" fill="#fff" opacity=".7"/>
+      </svg><figcaption>between<span>ở giữa (2 vật) – between the boxes</span></figcaption></figure>
+    </div>
+    <div class="cap"><b>between A and B</b>: ở giữa A và B. Ví dụ: <span class="en">The bank is between the school and the park.</span></div>
+  </div>
+
+  <h3>Ví dụ</h3>
+  <ul class="exs">
+    <li><span class="en">The cat is under the table.</span><span class="vi">Con mèo ở dưới gầm bàn.</span></li>
+    <li><span class="en">There is a picture on the wall.</span><span class="vi">Có một bức tranh trên tường.</span></li>
+    <li><span class="en">My house is next to a big park.</span><span class="vi">Nhà em ở cạnh một công viên lớn.</span></li>
+    <li><span class="en">The car is in front of the house.</span><span class="vi">Chiếc ô tô ở trước nhà.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">next the box</span> → <span class="o">next to the box</span></li>
+    <li><span class="x">in front the house</span> → <span class="o">in front of the house</span></li>
+    <li><span class="x">The picture is in the wall.</span> → <span class="o">on the wall</span> (treo trên mặt tường)</li>
+  </ul></div>
+  <div class="quiz" data-q="b8"></div>
+</section>
+
+<!-- Bài 9 -->
+<section class="lesson" id="b9">
+  <div class="lhead"><span class="lnum">Bài 9</span><h2>Tính từ và vị trí của tính từ<small>a black cat – The cat is black.</small></h2><span class="done" data-l="b9"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Tính từ (từ miêu tả) đứng <b>TRƯỚC danh từ</b> hoặc đứng <b>SAU am/is/are</b>. Tính từ <b>không bao giờ thêm -s</b>.</div>
+
+  <div class="visual">
+    <svg viewBox="0 0 560 150" role="img" aria-label="Con mèo đen thành a black cat: tính từ đổi chỗ lên trước danh từ">
+      <text x="20" y="40" font-size="16" font-weight="800" fill="#ea580c">TIẾNG VIỆT</text>
+      <rect x="150" y="16" width="120" height="38" rx="10" fill="#fff4e5" stroke="#fdba74" stroke-width="2"/><text x="210" y="41" text-anchor="middle" font-size="19">con mèo</text>
+      <rect x="290" y="16" width="90" height="38" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="335" y="41" text-anchor="middle" font-size="19" font-weight="700">đen</text>
+      <text x="20" y="128" font-size="16" font-weight="800" fill="#2563eb">ENGLISH</text>
+      <rect x="150" y="100" width="50" height="38" rx="10" fill="#eef2ff" stroke="#93c5fd" stroke-width="2"/><text x="175" y="125" text-anchor="middle" font-size="19">a</text>
+      <rect x="210" y="100" width="90" height="38" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/><text x="255" y="125" text-anchor="middle" font-size="19" font-weight="700">black</text>
+      <rect x="310" y="100" width="70" height="38" rx="10" fill="#eef2ff" stroke="#93c5fd" stroke-width="2"/><text x="345" y="125" text-anchor="middle" font-size="19">cat</text>
+      <path d="M335 56 C 335 80, 255 78, 255 98" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#ag)"/>
+      <path d="M210 56 C 210 80, 345 78, 345 98" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+      <defs>
+        <marker id="ag" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#16a34a"/></marker>
+        <marker id="agr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#9ca3af"/></marker>
+      </defs>
+      <text x="400" y="70" font-size="15" fill="#166534">Tính từ "nhảy"</text>
+      <text x="400" y="90" font-size="15" fill="#166534">lên trước!</text>
+    </svg>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h4>① Trước danh từ</h4><span class="en">a <mark>tall</mark> boy</span><br><span class="en">two <mark>red</mark> pens</span> <small>(không phải "reds")</small></div>
+    <div class="card"><h4>② Sau am / is / are</h4><span class="en">The boy is <mark>tall</mark>.</span><br><span class="en">My friends are <mark>kind</mark>.</span></div>
+  </div>
+
+  <h3>Các cặp tính từ trái nghĩa hay dùng</h3>
+  <div class="tw"><table>
+    <tr><td class="en">big ↔ small</td><td class="en">tall ↔ short</td><td class="en">old ↔ new / young</td></tr>
+    <tr><td class="en">hot ↔ cold</td><td class="en">fast ↔ slow</td><td class="en">long ↔ short</td></tr>
+    <tr><td class="en">noisy ↔ quiet</td><td class="en">clean ↔ dirty</td><td class="en">cheap ↔ expensive</td></tr>
+    <tr><td class="en">kind, friendly</td><td class="en">clever, creative</td><td class="en">funny, active</td></tr>
+  </table></div>
+  <ul class="exs">
+    <li><span class="en">She has long black hair.</span><span class="vi">Bạn ấy có mái tóc đen dài.</span></li>
+    <li><span class="en">My neighbourhood is quiet and clean.</span><span class="vi">Khu phố em yên tĩnh và sạch sẽ.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">a cat black</span> → <span class="o">a black cat</span></li>
+    <li><span class="x">They are kinds.</span> → <span class="o">They are kind.</span></li>
+    <li><span class="x">She very nice.</span> → <span class="o">She is very nice.</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b9"></div>
+</section>
+
+<!-- Bài 10 -->
+<section class="lesson" id="b10">
+  <div class="lhead"><span class="lnum">Bài 10</span><h2>have / has<small>có (sở hữu), miêu tả ngoại hình</small></h2><span class="done" data-l="b10"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <span class="en">he / she / it</span> (và 1 người) → <span class="en">has</span>. Còn lại → <span class="en">have</span>.</div>
+  <div class="visual">
+    <div class="doors" style="grid-template-columns:1fr 1fr">
+      <div class="door" style="background:#059669"><div class="w">HAVE</div><div class="who">I, you, we, they<br>my parents</div></div>
+      <div class="door" style="background:#7c3aed"><div class="w">HAS</div><div class="who">he, she, it<br>Lan, my brother</div></div>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>
+    <tr><td>(+)</td><td class="en">I have a bike.</td><td class="en">She has a bike.</td></tr>
+    <tr><td>(–)</td><td class="en">I don't have a bike.</td><td class="en">She doesn't have a bike.</td></tr>
+    <tr><td>(?)</td><td class="en">Do you have a bike?<br>– Yes, I do. / No, I don't.</td><td class="en">Does she have a bike?<br>– Yes, she does. / No, she doesn't.</td></tr>
+  </table></div>
+  <ul class="exs">
+    <li><span class="en">He has short hair and big eyes.</span><span class="vi">Cậu ấy có tóc ngắn và mắt to.</span></li>
+    <li><span class="en">We have English on Monday and Thursday.</span><span class="vi">Chúng em có tiết tiếng Anh vào thứ Hai và thứ Năm.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">She have a cat.</span> → <span class="o">She has a cat.</span></li>
+    <li><span class="x">He doesn't has a pen.</span> → <span class="o">He doesn't have a pen.</span> (sau doesn't luôn là <b>have</b>)</li>
+  </ul></div>
+  <div class="quiz" data-q="b10"></div>
+</section>
+</div>
+
+<!-- =========================================================
+     CHẶNG 3
+     ========================================================= -->
+<div class="p3">
+<div class="banner"><small>Chặng 3</small><h2>Thì hiện tại</h2></div>
+
+<!-- Bài 11 -->
+<section class="lesson" id="b11">
+  <div class="lhead"><span class="lnum">Bài 11</span><h2>Thì hiện tại đơn<small>Present simple – thói quen, sự thật</small></h2><span class="done" data-l="b11"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Dùng cho việc <b>lặp đi lặp lại</b> (thói quen, lịch học) và <b>sự thật</b>. Với <span class="en">he / she / it</span>, động từ phải <b>thêm -s / -es</b>.</div>
+
+  <div class="visual">
+    <svg viewBox="0 0 600 125" role="img" aria-label="Trục thời gian: hành động lặp lại nhiều lần">
+      <line x1="20" y1="70" x2="572" y2="70" stroke="#6b7280" stroke-width="3"/><polygon points="572,62 590,70 572,78" fill="#6b7280"/>
+      <line x1="330" y1="34" x2="330" y2="100" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <text x="330" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">bây giờ</text>
+      <g fill="#d97706"><circle cx="70" cy="70" r="9"/><circle cx="140" cy="70" r="9"/><circle cx="210" cy="70" r="9"/><circle cx="280" cy="70" r="9"/><circle cx="380" cy="70" r="9"/><circle cx="450" cy="70" r="9"/><circle cx="520" cy="70" r="9"/></g>
+      <text x="80" y="112" font-size="14" fill="#6b7280">quá khứ</text><text x="505" y="112" font-size="14" fill="#6b7280">tương lai</text>
+      <text x="300" y="112" font-size="15" text-anchor="middle" font-weight="700" fill="#92400e">I walk to school every day.</text>
+    </svg>
+    <div class="cap">Mỗi chấm là một lần làm. Việc này xảy ra <b>đều đặn</b>: hôm qua, hôm nay, ngày mai…</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th></th><th>I / you / we / they</th><th>he / she / it</th></tr>
+    <tr><td>(+)</td><td><div class="formula"><span>S</span><i>+</i><span class="v">V</span></div><span class="en">They play football.</span></td><td><div class="formula"><span>S</span><i>+</i><span class="v">V-s/es</span></div><span class="en">He plays football.</span></td></tr>
+    <tr><td>(–)</td><td><div class="formula"><span>S</span><i>+</i><span>don't</span><i>+</i><span class="v">V</span></div><span class="en">They don't play.</span></td><td><div class="formula"><span>S</span><i>+</i><span>doesn't</span><i>+</i><span class="v">V</span></div><span class="en">He doesn't play.</span></td></tr>
+    <tr><td>(?)</td><td><div class="formula"><span>Do</span><i>+</i><span>S</span><i>+</i><span class="v">V</span><i>?</i></div><span class="en">Do they play? – Yes, they do.</span></td><td><div class="formula"><span>Does</span><i>+</i><span>S</span><i>+</i><span class="v">V</span><i>?</i></div><span class="en">Does he play? – No, he doesn't.</span></td></tr>
+  </table></div>
+
+  <h3>Thêm -s hay -es? (với he / she / it)</h3>
+  <div class="tw"><table>
+    <tr><th>Quy tắc</th><th>Ví dụ</th></tr>
+    <tr><td>Hầu hết: <b>+ s</b></td><td class="en">read → reads, play → plays, live → lives</td></tr>
+    <tr><td>Tận cùng <b>o, s, ss, sh, ch, x, z</b>: <b>+ es</b></td><td class="en">go → goes, do → does, miss → misses, wash → washes, watch → watches, fix → fixes</td></tr>
+    <tr><td><b>phụ âm + y</b> → <b>ies</b></td><td class="en">study → studies, fly → flies, cry → cries</td></tr>
+    <tr><td><b>nguyên âm + y</b> → <b>+ s</b></td><td class="en">play → plays, buy → buys</td></tr>
+    <tr><td>Đặc biệt</td><td class="en">have → has</td></tr>
+  </table></div>
+  <p class="vsnote">Cách đọc đuôi -s / -es của động từ giống hệt danh từ (xem <a href="#b3">Bài 3</a>): <span class="en">works /s/, watches /ɪz/, plays /z/</span>.</p>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Tôi <u>đi</u> học.</p><p>Lan <u>đi</u> học.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>I <mark>go</mark> to school.</p><p>Lan <mark>goes</mark> to school.</p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt: động từ không đổi. Tiếng Anh: động từ đổi theo người làm.</p>
+
+  <p><b>Dấu hiệu nhận biết:</b> <span class="en">every day, every week, on Mondays, at the weekend, once a week, always, usually, often, sometimes, never</span></p>
+  <ul class="exs">
+    <li><span class="en">My mother gets up at 5:30 every morning.</span><span class="vi">Mẹ em dậy lúc 5 giờ 30 mỗi sáng.</span></li>
+    <li><span class="en">The sun rises in the east.</span><span class="vi">Mặt trời mọc ở hướng đông. (sự thật)</span></li>
+    <li><span class="en">Does your brother like music? – Yes, he does.</span><span class="vi">Anh trai bạn có thích âm nhạc không? – Có.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">She go to school by bus.</span> → <span class="o">She goes to school by bus.</span></li>
+    <li><span class="x">He doesn't likes fish.</span> → <span class="o">He doesn't like fish.</span></li>
+    <li><span class="x">Does she plays tennis?</span> → <span class="o">Does she play tennis?</span></li>
+  </ul>
+  <p style="margin:6px 0 0; font-size:16px">👉 Đã có <b>does / doesn't</b> thì động từ chính <b>trở về nguyên mẫu</b> (bỏ -s).</p></div>
+  <div class="quiz" data-q="b11"></div>
+</section>
+
+<!-- Bài 12 -->
+<section class="lesson" id="b12">
+  <div class="lhead"><span class="lnum">Bài 12</span><h2>Trạng từ tần suất<small>always, usually, often, sometimes, rarely, never</small></h2><span class="done" data-l="b12"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Những từ này cho biết <b>bao lâu làm một lần</b>. Chúng đứng <b>TRƯỚC động từ thường</b> nhưng <b>SAU am/is/are</b>.</div>
+
+  <div class="visual">
+    <svg viewBox="0 0 640 150" role="img" aria-label="Thang tần suất từ never 0% đến always 100%">
+      <defs><linearGradient id="fq" x1="0" x2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs>
+      <rect x="30" y="62" width="580" height="24" rx="12" fill="url(#fq)"/>
+      <g font-size="17" font-weight="800" fill="#111">
+        <text x="30" y="44">never</text>
+        <text x="320" y="44" text-anchor="middle">sometimes</text>
+        <text x="552" y="44" text-anchor="middle">usually</text>
+        <text x="88" y="118" text-anchor="middle">rarely</text>
+        <text x="436" y="118" text-anchor="middle">often</text>
+        <text x="610" y="118" text-anchor="end">always</text>
+      </g>
+      <g font-size="13.5" fill="#4b5160">
+        <text x="30" y="138">0%</text><text x="88" y="138" text-anchor="middle">~10%</text><text x="320" y="20" text-anchor="middle">~50%</text>
+        <text x="436" y="138" text-anchor="middle">~70%</text><text x="552" y="20" text-anchor="middle">~90%</text><text x="610" y="138" text-anchor="end">100%</text>
+      </g>
+      <g fill="#111"><circle cx="36" cy="74" r="6"/><circle cx="88" cy="74" r="6"/><circle cx="320" cy="74" r="6"/><circle cx="436" cy="74" r="6"/><circle cx="552" cy="74" r="6"/><circle cx="604" cy="74" r="6"/></g>
+    </svg>
+    <div class="cap">Phần trăm chỉ là <b>khoảng</b>, giúp em so sánh: never (không bao giờ) &lt; rarely (hiếm khi) &lt; sometimes (thỉnh thoảng) &lt; often (thường) &lt; usually (thường xuyên) &lt; always (luôn luôn).</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h4>Trước động từ thường</h4><span class="en">I <mark>always</mark> brush my teeth.</span><br><span class="en">She <mark>never</mark> drinks coffee.</span></div>
+    <div class="card"><h4>Sau am / is / are</h4><span class="en">He is <mark>often</mark> late.</span><br><span class="en">We are <mark>usually</mark> happy.</span></div>
+  </div>
+  <h3>Hỏi "Bao lâu một lần?"</h3>
+  <ul class="exs">
+    <li><span class="en">How often do you play badminton? – Twice a week.</span><span class="vi">Bạn chơi cầu lông bao lâu một lần? – Hai lần một tuần.</span></li>
+  </ul>
+  <p class="vsnote"><span class="en">once</span> = 1 lần, <span class="en">twice</span> = 2 lần, <span class="en">three times</span> = 3 lần… + <span class="en">a day / a week / a month</span>.</p>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">I get usually up at 6.</span> → <span class="o">I usually get up at 6.</span></li>
+    <li><span class="x">She always kind.</span> → <span class="o">She is always kind.</span> (vẫn phải có is)</li>
+    <li><span class="x">I don't never eat fish.</span> → <span class="o">I never eat fish.</span> (never đã là phủ định)</li>
+  </ul></div>
+  <div class="quiz" data-q="b12"></div>
+</section>
+
+<!-- Bài 13 -->
+<section class="lesson" id="b13">
+  <div class="lhead"><span class="lnum">Bài 13</span><h2>Thì hiện tại tiếp diễn<small>Present continuous – đang làm</small></h2><span class="done" data-l="b13"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> "<b>đang</b>" = <span class="en">am / is / are</span> + <span class="en">V-ing</span>. Cần <b>cả hai phần</b>!</div>
+
+  <div class="visual">
+    <svg viewBox="0 0 600 125" role="img" aria-label="Trục thời gian: hành động đang diễn ra quanh thời điểm bây giờ">
+      <line x1="20" y1="70" x2="572" y2="70" stroke="#6b7280" stroke-width="3"/><polygon points="572,62 590,70 572,78" fill="#6b7280"/>
+      <rect x="268" y="50" width="124" height="40" rx="12" fill="#fde68a" opacity=".8"/>
+      <path d="M276 70 q8 -14 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#d97706" stroke-width="3.5"/>
+      <line x1="330" y1="34" x2="330" y2="100" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <text x="330" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">bây giờ</text>
+      <text x="80" y="112" font-size="14" fill="#6b7280">quá khứ</text><text x="505" y="112" font-size="14" fill="#6b7280">tương lai</text>
+      <text x="330" y="118" font-size="15" text-anchor="middle" font-weight="700" fill="#92400e">I am reading now.</text>
+    </svg>
+    <div class="cap">Việc đang xảy ra <b>ngay lúc nói</b> – bắt đầu trước, chưa kết thúc.</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>(+)</th><td><div class="formula"><span>S</span><i>+</i><span>am/is/are</span><i>+</i><span class="v">V-ing</span></div><span class="en">She is cooking.</span></td></tr>
+    <tr><th>(–)</th><td><div class="formula"><span>S</span><i>+</i><span>am/is/are + not</span><i>+</i><span class="v">V-ing</span></div><span class="en">They aren't sleeping.</span></td></tr>
+    <tr><th>(?)</th><td><div class="formula"><span>Am/Is/Are</span><i>+</i><span>S</span><i>+</i><span class="v">V-ing</span><i>?</i></div><span class="en">Are you listening? – Yes, I am.</span></td></tr>
+  </table></div>
+
+  <h3>Cách thêm -ing</h3>
+  <div class="tw"><table>
+    <tr><th>Quy tắc</th><th>Ví dụ</th></tr>
+    <tr><td>Hầu hết: <b>+ ing</b></td><td class="en">read → reading, play → playing, see → seeing</td></tr>
+    <tr><td>Tận cùng <b>e câm</b>: bỏ e, + ing</td><td class="en">write → writing, dance → dancing, make → making</td></tr>
+    <tr><td>Từ 1 âm tiết, <b>1 nguyên âm + 1 phụ âm</b> cuối: <b>gấp đôi</b> phụ âm</td><td class="en">swim → swimming, run → running, sit → sitting, get → getting</td></tr>
+    <tr><td>Tận cùng <b>ie</b> → <b>ying</b></td><td class="en">lie → lying, die → dying</td></tr>
+  </table></div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Tôi <u>đang</u> đọc sách.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>I <mark>am</mark> read<mark>ing</mark> a book.</p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt chỉ cần thêm "đang". Tiếng Anh cần <b>2 phần</b>: am/is/are <b>và</b> đuôi -ing.</p>
+
+  <p><b>Dấu hiệu nhận biết:</b> <span class="en">now, right now, at the moment, at present, Look!, Listen!, Be quiet!</span></p>
+  <ul class="exs">
+    <li><span class="en">Look! The children are playing in the yard.</span><span class="vi">Nhìn kìa! Bọn trẻ đang chơi ngoài sân.</span></li>
+    <li><span class="en">I'm visiting my grandparents this Sunday.</span><span class="vi">Chủ nhật này mình sẽ đi thăm ông bà. (kế hoạch đã sắp xếp)</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">I reading.</span> / <span class="x">I am read.</span> → <span class="o">I am reading.</span></li>
+    <li><span class="x">swiming, writeing</span> → <span class="o">swimming, writing</span></li>
+    <li><span class="x">I am liking ice cream.</span> → <span class="o">I like ice cream.</span></li>
+  </ul>
+  <p style="margin:6px 0 0; font-size:16px">👉 Các động từ chỉ <b>cảm xúc, suy nghĩ</b> như <span class="en">like, love, want, know, need, understand</span> thường <b>không</b> dùng -ing.</p></div>
+  <div class="quiz" data-q="b13"></div>
+</section>
+
+<!-- Bài 14 -->
+<section class="lesson" id="b14">
+  <div class="lhead"><span class="lnum">Bài 14</span><h2>So sánh: Hiện tại đơn ↔ Hiện tại tiếp diễn<small>thường làm ↔ đang làm</small></h2><span class="done" data-l="b14"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <b>Thường làm, hay làm</b> → hiện tại đơn. <b>Đang làm ngay lúc này</b> → hiện tại tiếp diễn.</div>
+  <div class="tw"><table>
+    <tr><th></th><th>🔁 Hiện tại đơn</th><th>⏳ Hiện tại tiếp diễn</th></tr>
+    <tr><th>Dùng khi</th><td>Thói quen, việc lặp lại, sự thật</td><td>Việc đang xảy ra lúc nói; kế hoạch gần</td></tr>
+    <tr><th>Công thức</th><td class="en">S + V(s/es)</td><td class="en">S + am/is/are + V-ing</td></tr>
+    <tr><th>Dấu hiệu</th><td class="en">every day, usually, often, on Mondays…</td><td class="en">now, at the moment, Look!, Listen!…</td></tr>
+    <tr><th>Ví dụ</th><td class="en">He plays football every Sunday.</td><td class="en">He is playing football now.</td></tr>
+  </table></div>
+  <div class="visual">
+    <div class="grid2">
+      <div class="card"><div class="emo">🚶‍♀️📅</div><span class="en">Lan <mark>usually walks</mark> to school.</span><br><small>Thường ngày: đi bộ</small></div>
+      <div class="card"><div class="emo">🚲⏳</div><span class="en">But today she <mark>is riding</mark> her bike.</span><br><small>Hôm nay (đang): đạp xe</small></div>
+    </div>
+    <div class="cap">Cùng một người – hai thì khác nhau vì <b>thời gian</b> khác nhau.</div>
+  </div>
+  <ul class="exs">
+    <li><span class="en">I usually wear a uniform, but today I am wearing a T-shirt.</span><span class="vi">Em thường mặc đồng phục, nhưng hôm nay em đang mặc áo phông.</span></li>
+    <li><span class="en">Listen! My sister is singing. She sings very well.</span><span class="vi">Nghe kìa! Chị em đang hát. Chị ấy hát rất hay.</span></li>
+  </ul>
+  <div class="quiz" data-q="b14"></div>
+</section>
+</div>
+
+<!-- =========================================================
+     CHẶNG 4
+     ========================================================= -->
+<div class="p4">
+<div class="banner"><small>Chặng 4</small><h2>Hỏi và nói về thời gian</h2></div>
+
+<!-- Bài 15 -->
+<section class="lesson" id="b15">
+  <div class="lhead"><span class="lnum">Bài 15</span><h2>Từ để hỏi (Wh- questions)<small>What, Where, When, Who, Why, How…</small></h2><span class="done" data-l="b15"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Trong tiếng Anh, từ để hỏi luôn đứng <b>ĐẦU câu</b>.</div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Bạn sống <u>ở đâu</u>?</p><p>Bạn <u>bao nhiêu tuổi</u>?</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p><mark>Where</mark> do you live?</p><p><mark>How old</mark> are you?</p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt: từ hỏi thường ở <b>cuối</b> câu. Tiếng Anh: chuyển lên <b>đầu</b> câu.</p>
+
+  <div class="visual">
+    <div class="qw">
+      <div><b>What</b> ❓<span>cái gì</span></div>
+      <div><b>Where</b> 📍<span>ở đâu</span></div>
+      <div><b>When</b> 📅<span>khi nào</span></div>
+      <div><b>What time</b> ⏰<span>mấy giờ</span></div>
+      <div><b>Who</b> 🧑<span>ai</span></div>
+      <div><b>Why</b> 🤔<span>tại sao → trả lời: Because…</span></div>
+      <div><b>How</b> 🚲<span>như thế nào, bằng cách nào</span></div>
+      <div><b>How old</b> 🎂<span>bao nhiêu tuổi</span></div>
+      <div><b>How many</b> 🍎🍎<span>bao nhiêu (đếm được)</span></div>
+      <div><b>How much</b> 💧💰<span>bao nhiêu (không đếm được), giá bao nhiêu</span></div>
+      <div><b>How often</b> 🔁<span>bao lâu một lần</span></div>
+      <div><b>Which</b> 👈👉<span>cái nào (chọn trong số đã cho)</span></div>
+      <div><b>Whose</b> 🎒<span>của ai</span></div>
+    </div>
+  </div>
+
+  <h3>Thứ tự trong câu hỏi</h3>
+  <div class="formula"><span class="v">Wh-</span><i>+</i><span>am/is/are</span><i>+</i><span>S</span><i>…?</i></div>
+  <div class="formula"><span class="v">Wh-</span><i>+</i><span>do/does</span><i>+</i><span>S</span><i>+</i><span>V</span><i>…?</i></div>
+  <ul class="exs">
+    <li><span class="en">What is your name? – My name is Minh.</span><span class="vi">Bạn tên là gì? – Mình tên là Minh.</span></li>
+    <li><span class="en">When is your birthday? – It's in May.</span><span class="vi">Sinh nhật bạn khi nào? – Vào tháng Năm.</span></li>
+    <li><span class="en">How do you go to school? – By bike.</span><span class="vi">Bạn đi học bằng gì? – Bằng xe đạp.</span></li>
+    <li><span class="en">Why do you like English? – Because it is fun.</span><span class="vi">Sao bạn thích tiếng Anh? – Vì nó vui.</span></li>
+    <li><span class="en">Whose bag is this? – It's Nam's.</span><span class="vi">Cái cặp này của ai? – Của Nam.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">You live where?</span> → <span class="o">Where do you live?</span></li>
+    <li><span class="x">Where you live?</span> → <span class="o">Where do you live?</span> (nhớ thêm do/does)</li>
+    <li><span class="x">What does she likes?</span> → <span class="o">What does she like?</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b15"></div>
+</section>
+
+<!-- Bài 16 -->
+<section class="lesson" id="b16">
+  <div class="lhead"><span class="lnum">Bài 16</span><h2>Giới từ chỉ thời gian: in / on / at<small>in May, on Monday, at 7 o'clock</small></h2><span class="done" data-l="b16"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Thời gian <b>lớn, dài</b> → <span class="en">in</span>. <b>Một ngày</b> → <span class="en">on</span>. <b>Một điểm giờ</b> → <span class="en">at</span>.</div>
+
+  <div class="visual">
+    <svg viewBox="0 0 600 270" role="img" aria-label="Kim tự tháp ngược: IN cho tháng năm mùa buổi; ON cho thứ ngày; AT cho giờ">
+      <polygon points="20,10 580,10 490,90 110,90" fill="#7c3aed"/>
+      <polygon points="110,90 490,90 401,170 199,170" fill="#a78bfa"/>
+      <polygon points="199,170 401,170 300,260" fill="#ddd6fe"/>
+      <text x="300" y="46" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">IN</text>
+      <text x="300" y="74" text-anchor="middle" font-size="16" fill="#fff">tháng • năm • mùa • buổi trong ngày</text>
+      <text x="300" y="124" text-anchor="middle" font-size="26" font-weight="900" fill="#2e1065">ON</text>
+      <text x="300" y="152" text-anchor="middle" font-size="15" fill="#2e1065">thứ • ngày tháng • ngày đặc biệt</text>
+      <text x="300" y="200" text-anchor="middle" font-size="24" font-weight="900" fill="#2e1065">AT</text>
+      <text x="300" y="224" text-anchor="middle" font-size="14" fill="#2e1065">giờ</text>
+    </svg>
+    <div class="cap">Càng xuống dưới, thời gian càng <b>nhỏ và cụ thể</b>.</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>IN</th><th>ON</th><th>AT</th></tr>
+    <tr>
+      <td class="en">in May<br>in 2026<br>in summer<br>in the morning / afternoon / evening</td>
+      <td class="en">on Monday<br>on 2nd September<br>on my birthday<br>on Sunday morning</td>
+      <td class="en">at 7 o'clock<br>at noon<br>at night<br>at the weekend<br>at Tet / at Christmas</td>
+    </tr>
+  </table></div>
+  <p class="vsnote">Lưu ý: <span class="en">in the morning</span> nhưng <span class="en">on Sunday morning</span> (buổi sáng của <b>một ngày cụ thể</b> → on). <span class="en">at the weekend</span> là tiếng Anh–Anh; tiếng Anh–Mỹ nói <span class="en">on the weekend</span>.</p>
+  <ul class="exs">
+    <li><span class="en">We have a holiday on 2nd September.</span><span class="vi">Chúng em được nghỉ vào ngày 2 tháng 9.</span></li>
+    <li><span class="en">I go to bed at 10 o'clock at night.</span><span class="vi">Em đi ngủ lúc 10 giờ tối.</span></li>
+    <li><span class="en">It is very hot in summer.</span><span class="vi">Mùa hè trời rất nóng.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">in Monday</span> → <span class="o">on Monday</span></li>
+    <li><span class="x">in night</span> → <span class="o">at night</span></li>
+    <li><span class="x">on 2010</span> → <span class="o">in 2010</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b16"></div>
+</section>
+</div>
+
+<!-- =========================================================
+     CHẶNG 5
+     ========================================================= -->
+<div class="p5">
+<div class="banner"><small>Chặng 5</small><h2>Số lượng</h2></div>
+
+<!-- Bài 17 -->
+<section class="lesson" id="b17">
+  <div class="lhead"><span class="lnum">Bài 17</span><h2>Danh từ đếm được – không đếm được<small>some / any, many / much, How many / How much</small></h2><span class="done" data-l="b17"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Đếm được từng cái (1, 2, 3…) → <b>đếm được</b>. Không đếm từng cái được (nước, sữa, gạo…) → <b>không đếm được</b>, không thêm -s, không dùng a/an.</div>
+
+  <div class="visual">
+    <div class="grid2">
+      <div class="card" style="border-color:#67e8f9"><h4>✅ Đếm được</h4><div class="emo">🍎 🥚 🍌 🪑 ✏️</div>
+        <span class="en">an apple → two apples</span><br><span class="en">an egg → three eggs</span></div>
+      <div class="card" style="border-color:#fdba74"><h4>🚫 Không đếm được</h4><div class="emo">🥛 💧 🍚 🍞 🧈</div>
+        <span class="en">milk, water, rice, bread, butter</span><br><small>Đếm bằng đơn vị: <span class="en">a glass of milk, a bottle of water, a bowl of rice, a loaf of bread, a kilo of meat</span></small></div>
+    </div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th></th><th>Đếm được (số nhiều)</th><th>Không đếm được</th></tr>
+    <tr><td><b>some</b><br><small>câu khẳng định, lời mời</small></td><td class="en">There are some apples.</td><td class="en">There is some milk.<br>Would you like some tea?</td></tr>
+    <tr><td><b>any</b><br><small>câu phủ định, câu hỏi</small></td><td class="en">There aren't any apples.<br>Are there any eggs?</td><td class="en">There isn't any milk.<br>Is there any rice?</td></tr>
+    <tr><td><b>many / much</b><br><small>nhiều (hay dùng trong câu phủ định, câu hỏi)</small></td><td class="en">many students</td><td class="en">much water</td></tr>
+    <tr><td><b>a lot of / lots of</b></td><td colspan="2">Dùng được cho cả hai: <span class="en">a lot of books, a lot of water</span></td></tr>
+    <tr><td><b>Hỏi số lượng</b></td><td class="en">How many students are there?</td><td class="en">How much water do you drink?</td></tr>
+  </table></div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p><u>nhiều</u> bạn – <u>nhiều</u> nước</p><p><u>bao nhiêu</u> quả trứng – <u>bao nhiêu</u> sữa</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p><mark>many</mark> friends – <mark>much</mark> water</p><p><mark>How many</mark> eggs – <mark>How much</mark> milk</p></div>
+  </div>
+  <p class="vsnote">Tiếng Việt chỉ có một chữ "nhiều". Tiếng Anh phải nhìn danh từ phía sau để chọn many hay much.</p>
+
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">two breads</span> → <span class="o">two loaves of bread</span></li>
+    <li><span class="x">How many water…?</span> → <span class="o">How much water…?</span></li>
+    <li><span class="x">I'd like a milk.</span> → <span class="o">I'd like a glass of milk.</span> / <span class="o">some milk</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b17"></div>
+</section>
+</div>
+
+<!-- =========================================================
+     CHẶNG 6
+     ========================================================= -->
+<div class="p6">
+<div class="banner"><small>Chặng 6</small><h2>So sánh</h2></div>
+
+<!-- Bài 18 -->
+<section class="lesson" id="b18">
+  <div class="lhead"><span class="lnum">Bài 18</span><h2>So sánh hơn<small>taller than, more beautiful than</small></h2><span class="done" data-l="b18"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> So sánh <b>2</b> người / vật. Tính từ <b>ngắn</b> → thêm <b>-er</b>. Tính từ <b>dài</b> → thêm <b>more</b> phía trước. Luôn có <span class="en">than</span> (= hơn).</div>
+
+  <div class="visual">
+    <svg viewBox="0 0 420 230" role="img" aria-label="Minh tall, Nam taller than Minh">
+      <line x1="10" y1="210" x2="410" y2="210" stroke="#cbd5e1" stroke-width="3"/>
+      <circle cx="120" cy="110" r="18" fill="#fbcfe8"/><rect x="100" y="130" width="40" height="80" rx="14" fill="#db2777"/>
+      <circle cx="290" cy="62" r="18" fill="#fbcfe8"/><rect x="270" y="82" width="40" height="128" rx="14" fill="#9d174d"/>
+      <text x="120" y="80" text-anchor="middle" font-size="17" font-weight="700">Minh</text>
+      <text x="290" y="34" text-anchor="middle" font-size="17" font-weight="700">Nam</text>
+      <text x="120" y="228" text-anchor="middle" font-size="16" fill="#4b5160">tall</text>
+      <text x="290" y="228" text-anchor="middle" font-size="16" font-weight="800" fill="#9d174d">taller</text>
+      <line x1="150" y1="62" x2="262" y2="62" stroke="#9ca3af" stroke-dasharray="4 4"/>
+      <line x1="150" y1="92" x2="262" y2="92" stroke="#9ca3af" stroke-dasharray="4 4"/>
+    </svg>
+    <div class="cap"><span class="en"><b>Nam is taller than Minh.</b></span> – Nam cao hơn Minh.</div>
+  </div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Nam cao <u>hơn</u> Minh.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>Nam <mark>is</mark> tall<mark>er than</mark> Minh.</p></div>
+  </div>
+  <p class="vsnote">Nhớ thêm <b>is</b> (Bài 2) và <b>than</b>.</p>
+
+  <div class="tw"><table>
+    <tr><th>Loại tính từ</th><th>Cách làm</th><th>Ví dụ</th></tr>
+    <tr><td>Ngắn (1 âm tiết)</td><td>+ <b>er</b></td><td class="en">tall → taller, small → smaller, cheap → cheaper</td></tr>
+    <tr><td>Tận cùng <b>e</b></td><td>+ <b>r</b></td><td class="en">large → larger, nice → nicer</td></tr>
+    <tr><td>1 nguyên âm + 1 phụ âm cuối</td><td><b>gấp đôi</b> + er</td><td class="en">big → bigger, hot → hotter, thin → thinner</td></tr>
+    <tr><td>Tận cùng <b>y</b> (2 âm tiết)</td><td>y → <b>ier</b></td><td class="en">happy → happier, busy → busier, noisy → noisier, easy → easier</td></tr>
+    <tr><td>Dài (2–3 âm tiết trở lên)</td><td><b>more</b> + tính từ</td><td class="en">beautiful → more beautiful, interesting → more interesting, expensive → more expensive, modern → more modern</td></tr>
+    <tr><td><b>Đặc biệt</b></td><td>học thuộc</td><td class="en">good → better, bad → worse, far → farther / further</td></tr>
+  </table></div>
+  <ul class="exs">
+    <li><span class="en">The city is noisier than the countryside.</span><span class="vi">Thành phố ồn ào hơn nông thôn.</span></li>
+    <li><span class="en">This book is more interesting than that one.</span><span class="vi">Quyển sách này thú vị hơn quyển kia.</span></li>
+    <li><span class="en">My handwriting is better than my brother's.</span><span class="vi">Chữ viết của em đẹp hơn chữ của anh trai.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">more taller</span> → <span class="o">taller</span> (không dùng cả more và -er)</li>
+    <li><span class="x">gooder</span> → <span class="o">better</span></li>
+    <li><span class="x">beautifuler</span> → <span class="o">more beautiful</span></li>
+    <li><span class="x">Nam is taller Minh.</span> → <span class="o">Nam is taller than Minh.</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b18"></div>
+</section>
+
+<!-- Bài 19 -->
+<section class="lesson" id="b19">
+  <div class="lhead"><span class="lnum">Bài 19</span><h2>So sánh nhất<small>the tallest, the most beautiful</small></h2><span class="done" data-l="b19"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> So sánh <b>từ 3</b> người / vật trở lên, chọn ra <b>nhất</b>. Luôn có <span class="en">the</span>. Ngắn → <span class="en">the …-est</span>. Dài → <span class="en">the most …</span>.</div>
+
+  <div class="visual">
+    <svg viewBox="0 0 460 240" role="img" aria-label="Minh tall, Nam taller, Huy the tallest">
+      <line x1="10" y1="210" x2="450" y2="210" stroke="#cbd5e1" stroke-width="3"/>
+      <circle cx="80" cy="120" r="17" fill="#fbcfe8"/><rect x="61" y="139" width="38" height="71" rx="13" fill="#f472b6"/>
+      <circle cx="230" cy="88" r="17" fill="#fbcfe8"/><rect x="211" y="107" width="38" height="103" rx="13" fill="#db2777"/>
+      <circle cx="380" cy="52" r="17" fill="#fbcfe8"/><rect x="361" y="71" width="38" height="139" rx="13" fill="#831843"/>
+      <text x="380" y="22" text-anchor="middle" font-size="22">👑</text>
+      <text x="80" y="96" text-anchor="middle" font-size="16" font-weight="700">Minh</text>
+      <text x="230" y="64" text-anchor="middle" font-size="16" font-weight="700">Nam</text>
+      <text x="430" y="58" text-anchor="middle" font-size="16" font-weight="700">Huy</text>
+      <text x="80" y="230" text-anchor="middle" font-size="16" fill="#4b5160">tall</text>
+      <text x="230" y="230" text-anchor="middle" font-size="16" fill="#9d174d" font-weight="700">taller</text>
+      <text x="380" y="230" text-anchor="middle" font-size="16" fill="#831843" font-weight="900">the tallest</text>
+    </svg>
+    <div class="cap"><span class="en"><b>Huy is the tallest in the group.</b></span> – Huy cao nhất nhóm.</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>Tính từ</th><th>So sánh hơn (2 vật)</th><th>So sánh nhất (3+ vật)</th></tr>
+    <tr><td class="en">tall</td><td class="en">taller than</td><td class="en">the tallest</td></tr>
+    <tr><td class="en">large</td><td class="en">larger than</td><td class="en">the largest</td></tr>
+    <tr><td class="en">big</td><td class="en">bigger than</td><td class="en">the biggest</td></tr>
+    <tr><td class="en">happy</td><td class="en">happier than</td><td class="en">the happiest</td></tr>
+    <tr><td class="en">beautiful</td><td class="en">more beautiful than</td><td class="en">the most beautiful</td></tr>
+    <tr><td class="en">good</td><td class="en">better than</td><td class="en">the best</td></tr>
+    <tr><td class="en">bad</td><td class="en">worse than</td><td class="en">the worst</td></tr>
+    <tr><td class="en">far</td><td class="en">farther / further than</td><td class="en">the farthest / furthest</td></tr>
+  </table></div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Đây là ngọn núi cao <u>nhất</u> Việt Nam.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>This is <mark>the</mark> high<mark>est</mark> mountain <mark>in</mark> Viet Nam.</p></div>
+  </div>
+  <p class="vsnote">Sau so sánh nhất thường có <span class="en">in</span> + nơi chốn / nhóm (<span class="en">in my class, in the world</span>).</p>
+  <ul class="exs">
+    <li><span class="en">Fansipan is the highest mountain in Viet Nam.</span><span class="vi">Phan-xi-păng là ngọn núi cao nhất Việt Nam.</span></li>
+    <li><span class="en">Maths is the most difficult subject for me.</span><span class="vi">Toán là môn khó nhất đối với em.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">She is tallest girl.</span> → <span class="o">She is the tallest girl.</span></li>
+    <li><span class="x">the most tallest</span> → <span class="o">the tallest</span></li>
+    <li><span class="x">the goodest</span> → <span class="o">the best</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b19"></div>
+</section>
+</div>
+
+<!-- =========================================================
+     CHẶNG 7
+     ========================================================= -->
+<div class="p7">
+<div class="banner"><small>Chặng 7</small><h2>Khả năng, luật lệ, lời khuyên</h2></div>
+
+<!-- Bài 20 -->
+<section class="lesson" id="b20">
+  <div class="lhead"><span class="lnum">Bài 20</span><h2>can / could<small>có thể, biết làm</small></h2><span class="done" data-l="b20"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <span class="en">can</span> + V nguyên mẫu = <b>bây giờ</b> có thể / biết làm. <span class="en">could</span> + V = <b>ngày xưa</b> có thể / biết làm. <b>Không đổi theo người</b>, không thêm -s.</div>
+  <div class="visual">
+    <svg viewBox="0 0 600 130" role="img" aria-label="Quá khứ: could swim. Bây giờ: can swim.">
+      <line x1="20" y1="70" x2="572" y2="70" stroke="#6b7280" stroke-width="3"/><polygon points="572,62 590,70 572,78" fill="#6b7280"/>
+      <line x1="400" y1="34" x2="400" y2="100" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <text x="400" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">bây giờ</text>
+      <circle cx="150" cy="70" r="11" fill="#dc2626"/>
+      <text x="150" y="44" text-anchor="middle" font-size="16" font-weight="800">could</text>
+      <text x="150" y="104" text-anchor="middle" font-size="14">When I was 5, I could swim.</text>
+      <circle cx="400" cy="70" r="11" fill="#dc2626"/>
+      <text x="460" y="58" text-anchor="middle" font-size="16" font-weight="800">can</text>
+      <text x="420" y="122" text-anchor="middle" font-size="14">Now I can swim very fast.</text>
+    </svg>
+  </div>
+  <div class="tw"><table>
+    <tr><th></th><th>Hiện tại</th><th>Quá khứ</th></tr>
+    <tr><td>(+)</td><td class="en">She can dance.</td><td class="en">She could dance.</td></tr>
+    <tr><td>(–)</td><td class="en">She can't (cannot) dance.</td><td class="en">She couldn't dance.</td></tr>
+    <tr><td>(?)</td><td class="en">Can she dance? – Yes, she can.</td><td class="en">Could she dance? – No, she couldn't.</td></tr>
+  </table></div>
+  <p><b>Can</b> còn dùng để <b>xin phép</b> và <b>nhờ</b>; <b>Could</b> lịch sự hơn:</p>
+  <ul class="exs">
+    <li><span class="en">Can I go out, please?</span><span class="vi">Em có thể ra ngoài được không ạ?</span></li>
+    <li><span class="en">Could you open the window, please?</span><span class="vi">Bạn làm ơn mở cửa sổ giúp mình nhé?</span></li>
+    <li><span class="en">Robots can do the housework, but they can't feel sad.</span><span class="vi">Rô-bốt có thể làm việc nhà, nhưng không thể cảm thấy buồn.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">She cans swim.</span> / <span class="x">She can swims.</span> → <span class="o">She can swim.</span></li>
+    <li><span class="x">I can to sing.</span> → <span class="o">I can sing.</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b20"></div>
+</section>
+
+<!-- Bài 21 -->
+<section class="lesson" id="b21">
+  <div class="lhead"><span class="lnum">Bài 21</span><h2>must / mustn't – should / shouldn't<small>phải, cấm, nên, không nên</small></h2><span class="done" data-l="b21"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <span class="en">must</span> = phải (luật). <span class="en">mustn't</span> = cấm. <span class="en">should</span> = nên (lời khuyên). Sau chúng là <b>V nguyên mẫu</b>.</div>
+  <div class="visual">
+    <div class="signs">
+      <div><div class="sign must"><span>⛑️</span></div><b class="en">must</b><br><small>bắt buộc phải</small><br><span class="en">You must wear a helmet.</span></div>
+      <div><div class="sign mustnt"><span>🏃</span></div><b class="en">mustn't</b><br><small>cấm, không được</small><br><span class="en">You mustn't run in class.</span></div>
+      <div><div class="sign should"><span>💡</span></div><b class="en">should</b><br><small>nên (lời khuyên)</small><br><span class="en">You should drink more water.</span></div>
+    </div>
+    <div class="cap">Giống biển báo: <b style="color:#1d4ed8">xanh tròn</b> = bắt buộc, <b style="color:#dc2626">đỏ gạch chéo</b> = cấm, <b style="color:#a16207">vàng</b> = lời khuyên.</div>
+  </div>
+  <div class="meter" aria-hidden="true" style="background:linear-gradient(90deg,#fde047,#1d4ed8)">
+    <div class="m" style="left:22%">should 💡</div>
+    <div class="m" style="left:82%">must ⛑️</div>
+    <div class="lo">nhẹ: lời khuyên</div><div class="hi">mạnh: bắt buộc</div>
+  </div>
+  <ul class="exs">
+    <li><span class="en">We must listen to the teacher.</span><span class="vi">Chúng ta phải nghe lời thầy cô.</span></li>
+    <li><span class="en">You mustn't use your phone in the exam.</span><span class="vi">Em không được dùng điện thoại trong giờ thi.</span></li>
+    <li><span class="en">You have a cold. You should stay at home.</span><span class="vi">Bạn bị cảm. Bạn nên ở nhà.</span></li>
+    <li><span class="en">You shouldn't eat too much candy.</span><span class="vi">Bạn không nên ăn quá nhiều kẹo.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">He musts go.</span> / <span class="x">He must goes.</span> → <span class="o">He must go.</span></li>
+    <li><span class="x">You should to rest.</span> → <span class="o">You should rest.</span></li>
+  </ul>
+  <p style="margin:6px 0 0; font-size:16px">👉 <span class="en">mustn't</span> (cấm) <b>khác</b> <span class="en">don't have to</span> (không cần, không bắt buộc).</p></div>
+  <div class="quiz" data-q="b21"></div>
+</section>
+
+<!-- Bài 22 -->
+<section class="lesson" id="b22">
+  <div class="lhead"><span class="lnum">Bài 22</span><h2>Câu mệnh lệnh<small>Open your book. Don't run! Let's go!</small></h2><span class="done" data-l="b22"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Bắt đầu bằng <b>V nguyên mẫu</b>, <b>không có chủ ngữ</b>. Muốn cấm: <span class="en">Don't + V</span>. Muốn rủ: <span class="en">Let's + V</span>.</div>
+  <div class="visual">
+    <div class="grid3">
+      <div class="card" style="border-color:#86efac"><div class="emo">📖</div><b class="en">Open your book.</b><br><small>Mở sách ra.</small></div>
+      <div class="card" style="border-color:#fca5a5"><div class="emo">🚫🏃</div><b class="en">Don't run!</b><br><small>Đừng chạy!</small></div>
+      <div class="card" style="border-color:#93c5fd"><div class="emo">🙌</div><b class="en">Let's play!</b><br><small>Chúng mình cùng chơi nào!</small></div>
+    </div>
+  </div>
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p><u>Đừng</u> nói chuyện!</p><p>Chúng ta <u>hãy</u> đi thôi!</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p><mark>Don't</mark> talk!</p><p><mark>Let's</mark> go!</p></div>
+  </div>
+  <ul class="exs">
+    <li><span class="en">Please sit down.</span><span class="vi">Mời em ngồi xuống.</span></li>
+    <li><span class="en">Don't throw rubbish on the street.</span><span class="vi">Đừng vứt rác ra đường.</span></li>
+    <li><span class="en">Let's recycle bottles and paper.</span><span class="vi">Chúng ta hãy tái chế chai lọ và giấy.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">Not talk!</span> / <span class="x">Doesn't talk!</span> → <span class="o">Don't talk!</span></li>
+    <li><span class="x">Let's to go.</span> / <span class="x">Let's going.</span> → <span class="o">Let's go.</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b22"></div>
+</section>
+</div>
+
+<!-- =========================================================
+     CHẶNG 8
+     ========================================================= -->
+<div class="p8">
+<div class="banner"><small>Chặng 8</small><h2>Quá khứ và tương lai</h2></div>
+
+<!-- Bài 23 -->
+<section class="lesson" id="b23">
+  <div class="lhead"><span class="lnum">Bài 23</span><h2>Quá khứ của "to be": was / were<small>đã là, đã ở</small></h2><span class="done" data-l="b23"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <span class="en">am / is</span> → <span class="en">was</span>. <span class="en">are</span> → <span class="en">were</span>.</div>
+  <div class="visual">
+    <div class="flow">
+      <div class="b" style="background:#ffedd5"><small>HÔM QUA</small><span class="en">I <mark>was</mark> at home.</span></div>
+      <div class="ar">⟵</div>
+      <div class="b" style="background:#fee2e2"><small>BÂY GIỜ</small><span class="en">I <mark>am</mark> at school.</span></div>
+    </div>
+    <div class="doors" style="grid-template-columns:1fr 1fr; margin-top:12px">
+      <div class="door" style="background:#ea580c"><div class="w">WAS</div><div class="who">I, he, she, it<br>(1 người / 1 vật)</div></div>
+      <div class="door" style="background:#9a3412"><div class="w">WERE</div><div class="who">you, we, they<br>(nhiều người / vật)</div></div>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>(+)</th><td class="en">He was tired. / They were happy.</td></tr>
+    <tr><th>(–)</th><td class="en">He wasn't (was not) tired. / They weren't (were not) happy.</td></tr>
+    <tr><th>(?)</th><td class="en">Was he tired? – Yes, he was. / Were they happy? – No, they weren't.</td></tr>
+  </table></div>
+  <p><b>Dấu hiệu:</b> <span class="en">yesterday, last night, last week, last year, two days ago, in 2020, when I was young</span></p>
+  <ul class="exs">
+    <li><span class="en">Where were you yesterday? – I was at my grandma's house.</span><span class="vi">Hôm qua bạn ở đâu? – Mình ở nhà bà.</span></li>
+    <li><span class="en">The film was very funny.</span><span class="vi">Bộ phim (đã) rất hài hước.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">They was at school.</span> → <span class="o">They were at school.</span></li>
+    <li><span class="x">I didn't be at home.</span> → <span class="o">I wasn't at home.</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b23"></div>
+</section>
+
+<!-- Bài 24 -->
+<section class="lesson" id="b24">
+  <div class="lhead"><span class="lnum">Bài 24</span><h2>Thì quá khứ đơn<small>Past simple – đã làm, đã xong</small></h2><span class="done" data-l="b24"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Việc <b>đã xảy ra và kết thúc</b> trong quá khứ. Động từ có quy tắc thêm <b>-ed</b>; động từ bất quy tắc phải <b>học thuộc</b>.</div>
+  <div class="visual">
+    <svg viewBox="0 0 600 125" role="img" aria-label="Trục thời gian: một chấm ở quá khứ">
+      <line x1="20" y1="70" x2="572" y2="70" stroke="#6b7280" stroke-width="3"/><polygon points="572,62 590,70 572,78" fill="#6b7280"/>
+      <line x1="400" y1="34" x2="400" y2="100" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <text x="400" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">bây giờ</text>
+      <circle cx="170" cy="70" r="13" fill="#ea580c"/><text x="170" y="44" text-anchor="middle" font-size="15" font-weight="700">yesterday</text>
+      <text x="170" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#9a3412">I visited the museum.</text>
+    </svg>
+    <div class="cap">Một chấm ở bên trái "bây giờ": đã xong rồi.</div>
+  </div>
+
+  <div class="tw"><table>
+    <tr><th>(+)</th><td><div class="formula"><span>S</span><i>+</i><span class="v">V-ed / V2</span></div><span class="en">I watched TV. / She went to Huế.</span></td></tr>
+    <tr><th>(–)</th><td><div class="formula"><span>S</span><i>+</i><span>didn't</span><i>+</i><span class="v">V</span></div><span class="en">I didn't watch TV. / She didn't go to Huế.</span></td></tr>
+    <tr><th>(?)</th><td><div class="formula"><span>Did</span><i>+</i><span>S</span><i>+</i><span class="v">V</span><i>?</i></div><span class="en">Did you watch TV? – Yes, I did. / No, I didn't.</span></td></tr>
+  </table></div>
+  <p class="vsnote">👉 Giống hiện tại đơn: có <b>did / didn't</b> thì động từ chính <b>trở về nguyên mẫu</b>. Dùng <b>giống nhau cho mọi người</b> (I, he, they… đều là <span class="en">played</span>).</p>
+
+  <h3>Cách thêm -ed</h3>
+  <div class="tw"><table>
+    <tr><td>Hầu hết: <b>+ ed</b></td><td class="en">play → played, watch → watched, visit → visited</td></tr>
+    <tr><td>Tận cùng <b>e</b>: <b>+ d</b></td><td class="en">like → liked, dance → danced</td></tr>
+    <tr><td><b>phụ âm + y</b> → <b>ied</b></td><td class="en">study → studied, cry → cried</td></tr>
+    <tr><td>1 âm tiết, <b>1 nguyên âm + 1 phụ âm</b>: gấp đôi</td><td class="en">stop → stopped, plan → planned</td></tr>
+  </table></div>
+
+  <h3>🔊 Cách đọc đuôi -ed</h3>
+  <div class="tw"><table>
+    <tr><th>Đọc là</th><th>Khi âm cuối là</th><th>Ví dụ</th></tr>
+    <tr><td><b>/ɪd/</b></td><td>/t/, /d/</td><td class="en">wanted, needed, visited</td></tr>
+    <tr><td><b>/t/</b></td><td>/k/, /s/, /ʃ/, /p/, /tʃ/, /θ/, /f/<br><small>Mẹo: "<b>Kh</b>i <b>S</b>ang <b>S</b>ông <b>P</b>hải <b>Ch</b>ờ <b>Th</b>u <b>Ph</b>í"</small></td><td class="en">looked, missed, washed, stopped, watched, laughed</td></tr>
+    <tr><td><b>/d/</b></td><td>Các âm còn lại</td><td class="en">played, cleaned, opened, lived</td></tr>
+  </table></div>
+
+  <h3>Động từ bất quy tắc hay gặp</h3>
+  <div class="tw"><table>
+    <tr><th>V (nguyên mẫu)</th><th>V2 (quá khứ)</th><th>Nghĩa</th><th>V (nguyên mẫu)</th><th>V2 (quá khứ)</th><th>Nghĩa</th></tr>
+    <tr><td class="en">be</td><td class="en">was / were</td><td>thì, là, ở</td><td class="en">make</td><td class="en">made</td><td>làm ra</td></tr>
+    <tr><td class="en">go</td><td class="en">went</td><td>đi</td><td class="en">take</td><td class="en">took</td><td>lấy, cầm, chụp</td></tr>
+    <tr><td class="en">have</td><td class="en">had</td><td>có, ăn</td><td class="en">write</td><td class="en">wrote</td><td>viết</td></tr>
+    <tr><td class="en">do</td><td class="en">did</td><td>làm</td><td class="en">read</td><td class="en">read <small>(đọc /red/)</small></td><td>đọc</td></tr>
+    <tr><td class="en">see</td><td class="en">saw</td><td>nhìn thấy</td><td class="en">swim</td><td class="en">swam</td><td>bơi</td></tr>
+    <tr><td class="en">eat</td><td class="en">ate</td><td>ăn</td><td class="en">drink</td><td class="en">drank</td><td>uống</td></tr>
+    <tr><td class="en">buy</td><td class="en">bought</td><td>mua</td><td class="en">give</td><td class="en">gave</td><td>cho, tặng</td></tr>
+    <tr><td class="en">come</td><td class="en">came</td><td>đến</td><td class="en">meet</td><td class="en">met</td><td>gặp</td></tr>
+    <tr><td class="en">get</td><td class="en">got</td><td>nhận, được</td><td class="en">win</td><td class="en">won</td><td>thắng</td></tr>
+    <tr><td class="en">run</td><td class="en">ran</td><td>chạy</td><td class="en">sing</td><td class="en">sang</td><td>hát</td></tr>
+    <tr><td class="en">sleep</td><td class="en">slept</td><td>ngủ</td><td class="en">think</td><td class="en">thought</td><td>nghĩ</td></tr>
+    <tr><td class="en">teach</td><td class="en">taught</td><td>dạy</td><td class="en">tell</td><td class="en">told</td><td>kể, bảo</td></tr>
+  </table></div>
+
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Hôm qua tôi <u>đi</u> sở thú.</p><p>(không cần chữ "đã")</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>Yesterday I <mark>went</mark> to the zoo.</p><p>(động từ <b>bắt buộc</b> đổi)</p></div>
+  </div>
+
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">Yesterday I go to school.</span> → <span class="o">Yesterday I went to school.</span></li>
+    <li><span class="x">I didn't went.</span> → <span class="o">I didn't go.</span></li>
+    <li><span class="x">Did you saw it?</span> → <span class="o">Did you see it?</span></li>
+    <li><span class="x">goed, buyed</span> → <span class="o">went, bought</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b24"></div>
+</section>
+
+<!-- Bài 25 -->
+<section class="lesson" id="b25">
+  <div class="lhead"><span class="lnum">Bài 25</span><h2>Tương lai: will / might<small>sẽ – có lẽ sẽ</small></h2><span class="done" data-l="b25"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> <span class="en">will</span> + V = <b>sẽ</b> (khá chắc chắn). <span class="en">might</span> + V = <b>có lẽ sẽ, có thể sẽ</b> (không chắc). Phủ định của will là <span class="en">won't</span>.</div>
+  <div class="visual">
+    <div class="meter" aria-hidden="true">
+      <div class="m" style="left:6%">won't</div>
+      <div class="m" style="left:50%">might</div>
+      <div class="m" style="left:94%">will</div>
+      <div class="lo">chắc chắn KHÔNG</div><div class="hi">chắc chắn CÓ</div>
+    </div>
+    <div class="cap">Thước đo "độ chắc chắn" khi nói về tương lai.</div>
+  </div>
+  <div class="tw"><table>
+    <tr><th></th><th>will</th><th>might</th></tr>
+    <tr><td>(+)</td><td class="en">It will rain tomorrow.</td><td class="en">It might rain tomorrow.</td></tr>
+    <tr><td>(–)</td><td class="en">It won't (will not) rain.</td><td class="en">It might not rain.</td></tr>
+    <tr><td>(?)</td><td class="en">Will it rain? – Yes, it will. / No, it won't.</td><td>—</td></tr>
+  </table></div>
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Tôi <u>sẽ</u> giúp bạn.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p>I <mark>will</mark> help you. <small>(I'll help you.)</small></p></div>
+  </div>
+  <p><b>Dấu hiệu:</b> <span class="en">tomorrow, next week, next year, in the future, in 2050, soon, I think…</span></p>
+  <ul class="exs">
+    <li><span class="en">In the future, robots will do the housework.</span><span class="vi">Trong tương lai, rô-bốt sẽ làm việc nhà.</span></li>
+    <li><span class="en">We might live on the Moon one day.</span><span class="vi">Có lẽ một ngày nào đó chúng ta sẽ sống trên Mặt Trăng.</span></li>
+    <li><span class="en">I think she will win the game.</span><span class="vi">Mình nghĩ bạn ấy sẽ thắng trận đấu.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">I will to go.</span> / <span class="x">He will goes.</span> → <span class="o">I will go. / He will go.</span></li>
+    <li><span class="x">willn't</span> → <span class="o">won't</span></li>
+  </ul></div>
+  <div class="quiz" data-q="b25"></div>
+</section>
+
+<!-- Bài 26 -->
+<section class="lesson" id="b26">
+  <div class="lhead"><span class="lnum">Bài 26</span><h2>Câu điều kiện loại 1<small>If it rains, we will stay at home.</small></h2><span class="done" data-l="b26"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Nói về điều <b>có thể xảy ra</b> ở hiện tại / tương lai. Vế <span class="en">If</span> dùng <b>hiện tại đơn</b>; vế kết quả dùng <b>will + V</b>.</div>
+  <div class="visual">
+    <div class="flow">
+      <div class="b" style="background:#ffedd5; border:2px solid #fdba74"><small>ĐIỀU KIỆN (nếu…)</small><span class="en">If + hiện tại đơn</span><br><span class="en">If we plant trees,</span></div>
+      <div class="ar">➜</div>
+      <div class="b" style="background:#dcfce7; border:2px solid #86efac"><small>KẾT QUẢ (thì sẽ…)</small><span class="en">will + V</span><br><span class="en">the air will be cleaner.</span></div>
+    </div>
+    <div class="cap">🌳 ➜ 🌬️ Trồng cây → không khí sạch hơn.</div>
+  </div>
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p>Nếu trời mưa, chúng ta <u>sẽ</u> ở nhà.</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p><mark>If</mark> it <mark>rains</mark>, we <mark>will</mark> stay at home.</p></div>
+  </div>
+  <p class="vsnote">Chữ "sẽ" chỉ xuất hiện ở <b>vế kết quả</b>. Vế If <b>không</b> dùng will.</p>
+  <p>Có thể đảo vế. Khi vế <span class="en">If</span> đứng sau thì <b>không cần dấu phẩy</b>:</p>
+  <ul class="exs">
+    <li><span class="en">If you study hard, you will pass the test.</span><span class="vi">Nếu em học chăm, em sẽ qua bài kiểm tra.</span></li>
+    <li><span class="en">You will pass the test if you study hard.</span><span class="vi">(cùng nghĩa, đảo vế, không có dấu phẩy)</span></li>
+    <li><span class="en">If we recycle, we will save a lot of resources.</span><span class="vi">Nếu chúng ta tái chế, chúng ta sẽ tiết kiệm được nhiều tài nguyên.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">If it will rain, we will stay at home.</span> → <span class="o">If it rains, we will stay at home.</span></li>
+    <li><span class="x">If she come, …</span> → <span class="o">If she comes, …</span> (vẫn phải chia hiện tại đơn)</li>
+  </ul></div>
+  <div class="quiz" data-q="b26"></div>
+</section>
+</div>
+
+<!-- =========================================================
+     CHẶNG 9
+     ========================================================= -->
+<div class="p9">
+<div class="banner"><small>Chặng 9</small><h2>Nối câu</h2></div>
+
+<!-- Bài 27 -->
+<section class="lesson" id="b27">
+  <div class="lhead"><span class="lnum">Bài 27</span><h2>Liên từ: and, but, or, so, because<small>và, nhưng, hoặc, nên, vì</small></h2><span class="done" data-l="b27"></span></div>
+  <div class="key"><b>💡 Nhớ nhanh:</b> Liên từ là "chiếc cầu" nối 2 ý. Mỗi chiếc cầu có một <b>ý nghĩa</b> riêng.</div>
+  <div class="visual">
+    <div class="conj">
+      <div><div class="sym">A ＋ B</div><b class="en">and</b><span>và – thêm ý giống nhau</span><span class="en">I like cats and dogs.</span></div>
+      <div><div class="sym">A ⇄ B</div><b class="en">but</b><span>nhưng – hai ý trái ngược</span><span class="en">It's small but nice.</span></div>
+      <div><div class="sym">A ／ B</div><b class="en">or</b><span>hoặc – chọn một</span><span class="en">Tea or juice?</span></div>
+      <div><div class="sym">A ➜ kết quả</div><b class="en">so</b><span>nên, vì vậy – nói kết quả</span><span class="en">It rained, so I stayed home.</span></div>
+      <div><div class="sym">A ⟵ lý do</div><b class="en">because</b><span>vì, bởi vì – nói lý do</span><span class="en">I stayed home because it rained.</span></div>
+    </div>
+    <div class="cap">Hai câu cuối cùng một nghĩa: <b>so</b> đứng trước <b>kết quả</b>, <b>because</b> đứng trước <b>lý do</b>.</div>
+  </div>
+  <div class="vs">
+    <div class="vi"><span class="tag">Tiếng Việt</span><p><u>Vì</u> trời mưa <u>nên</u> tôi ở nhà.</p><p>(dùng cả "vì" và "nên")</p></div>
+    <div class="ar">→</div>
+    <div class="eng"><span class="tag">English</span><p><mark>Because</mark> it rained, I stayed home.</p><p>It rained, <mark>so</mark> I stayed home.</p></div>
+  </div>
+  <p class="vsnote">Tiếng Anh chỉ chọn <b>MỘT</b>: hoặc <b>because</b>, hoặc <b>so</b> – không dùng cả hai.</p>
+  <ul class="exs">
+    <li><span class="en">My village is small, but it is very beautiful.</span><span class="vi">Làng em nhỏ nhưng rất đẹp.</span></li>
+    <li><span class="en">I was tired, so I went to bed early.</span><span class="vi">Em mệt nên đi ngủ sớm.</span></li>
+    <li><span class="en">I like English because it is fun.</span><span class="vi">Em thích tiếng Anh vì nó vui.</span></li>
+  </ul>
+  <div class="mist"><b class="t">⚠️ Lỗi hay gặp</b><ul>
+    <li><span class="x">Because it rained, so I stayed home.</span> → <span class="o">Because it rained, I stayed home.</span></li>
+    <li><span class="x">Although it was late, but…</span> → bỏ một trong hai từ (chỉ dùng <span class="en">but</span> hoặc <span class="en">although</span>)</li>
+  </ul></div>
+  <div class="quiz" data-q="b27"></div>
+</section>
+</div>
+
+<!-- ================= SUMMARY ================= -->
+<section class="lesson" id="tongket" style="--c:#111; --cl:#f1f5f9">
+  <div class="lhead"><span class="lnum">★</span><h2>Tổng kết: Bản đồ các thì<small>Nhìn một lần, nhớ cả năm</small></h2></div>
+  <div class="visual">
+    <svg viewBox="0 0 720 220" role="img" aria-label="Bản đồ các thì trên trục thời gian">
+      <line x1="20" y1="110" x2="692" y2="110" stroke="#374151" stroke-width="3.5"/><polygon points="692,101 712,110 692,119" fill="#374151"/>
+      <line x1="400" y1="40" x2="400" y2="180" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 5"/>
+      <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#dc2626">BÂY GIỜ</text>
+      <g fill="#d97706" opacity=".55"><circle cx="60" cy="110" r="6"/><circle cx="120" cy="110" r="6"/><circle cx="180" cy="110" r="6"/><circle cx="240" cy="110" r="6"/><circle cx="300" cy="110" r="6"/><circle cx="500" cy="110" r="6"/><circle cx="560" cy="110" r="6"/><circle cx="620" cy="110" r="6"/></g>
+      <circle cx="170" cy="110" r="13" fill="#ea580c"/>
+      <rect x="352" y="94" width="96" height="32" rx="10" fill="#fde68a" opacity=".85"/>
+      <path d="M358 110 q8 -12 14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#d97706" stroke-width="3"/>
+      <circle cx="600" cy="110" r="13" fill="#4f46e5"/>
+      <text x="170" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#9a3412">Quá khứ đơn</text>
+      <text x="170" y="150" text-anchor="middle" font-size="14" fill="#111">I went / I was</text>
+      <text x="170" y="170" text-anchor="middle" font-size="13" fill="#4b5160">yesterday, last…, …ago</text>
+      <text x="400" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">Hiện tại tiếp diễn</text>
+      <text x="400" y="150" text-anchor="middle" font-size="14" fill="#111">I am going</text>
+      <text x="400" y="170" text-anchor="middle" font-size="13" fill="#4b5160">now, at the moment</text>
+      <text x="600" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#3730a3">Tương lai đơn</text>
+      <text x="600" y="150" text-anchor="middle" font-size="14" fill="#111">I will go</text>
+      <text x="600" y="170" text-anchor="middle" font-size="13" fill="#4b5160">tomorrow, next…</text>
+      <text x="360" y="208" text-anchor="middle" font-size="14" fill="#b45309">• • • Hiện tại đơn: I go (every day, usually…) – lặp lại suốt trục thời gian • • •</text>
+    </svg>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Thì</th><th>Công thức (+)</th><th>Phủ định</th><th>Câu hỏi</th><th>Dấu hiệu</th></tr>
+    <tr><td><b>Hiện tại đơn</b><br><small>thói quen, sự thật</small></td><td class="en">I play / She plays</td><td class="en">don't / doesn't + V</td><td class="en">Do / Does + S + V?</td><td class="en">every day, always, usually, often, sometimes, never</td></tr>
+    <tr><td><b>Hiện tại tiếp diễn</b><br><small>đang xảy ra</small></td><td class="en">am / is / are + V-ing</td><td class="en">am / is / are + not + V-ing</td><td class="en">Am / Is / Are + S + V-ing?</td><td class="en">now, right now, at the moment, Look!, Listen!</td></tr>
+    <tr><td><b>Quá khứ đơn</b><br><small>đã xong</small></td><td class="en">V-ed / V2 (was / were)</td><td class="en">didn't + V (wasn't / weren't)</td><td class="en">Did + S + V? (Was / Were…?)</td><td class="en">yesterday, last week, … ago, in 2020</td></tr>
+    <tr><td><b>Tương lai đơn</b><br><small>sẽ</small></td><td class="en">will + V</td><td class="en">won't + V</td><td class="en">Will + S + V?</td><td class="en">tomorrow, next week, in the future, soon</td></tr>
+  </table></div>
+  <div class="key" style="background:#f1f5f9">🔑 <b>Quy tắc vàng:</b> Sau <span class="en">do / does / did / don't / doesn't / didn't / can / could / must / should / will / might / won't</span> → động từ luôn ở <b>dạng nguyên mẫu</b> (không -s, không -ed, không "to").</div>
+</section>
+
+<!-- ================= FINAL TEST ================= -->
+<section class="lesson" id="kiemtra" style="--c:#15803d; --cl:#dcfce7">
+  <div class="lhead"><span class="lnum">✍</span><h2>Bài kiểm tra tổng hợp<small>20 câu ngẫu nhiên từ tất cả các bài</small></h2></div>
+  <p>Mỗi lần bấm "Làm đề mới" sẽ có 20 câu khác. Câu nào sai, em hãy quay lại bài đó (ghi trong ngoặc) để ôn nhé.</p>
+  <div id="test"></div>
+  <div id="testscore" class="qscore"></div>
+  <p style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+    <button class="btn" id="newtest" type="button">🔄 Làm đề mới</button>
+    <button class="btn light" id="reset" type="button">Xóa tiến độ (bỏ hết ⭐)</button>
+  </p>
+</section>
+
+<footer>
+  <p>Ngữ pháp tiếng Anh lớp 6 – học bằng hình · <a href="../">albertcosmo.github.io</a></p>
+  <p style="font-size:13px">Tiến độ ⭐ được lưu trên trình duyệt của em (không gửi đi đâu cả).</p>
+</footer>
+</div>
+
+<script>
+/* ---------- Quiz data: [question, [CORRECT, wrong, wrong...], explanation] ---------- */
+const Q = {
+b1:[
+ ["Mai is my friend. ___ is 11 years old.",["She","He","It"],"Mai là bạn nữ → she."],
+ ["I have a dog. I play with ___ every day.",["it","him","they"],"Con vật → it."],
+ ["Tom and I are classmates. ___ are in class 6A.",["We","They","You"],"Tom và tôi = chúng tôi → we."],
+ ["Can you help ___? (giúp tôi)",["me","I","my"],"Sau động từ / sau help → me."],
+ ["My grandparents are kind. I love ___ very much.",["them","they","their"],"Sau động từ love → them."]
+],
+b2:[
+ ["My parents ___ teachers.",["are","is","am"],"My parents = they (nhiều người) → are."],
+ ["___ your brother tall?",["Is","Are","Am"],"your brother = he → is."],
+ ["I ___ hungry. (Tôi đói)",["am","is","(không cần từ nào)"],"Tiếng Anh bắt buộc có be trước tính từ: I am hungry."],
+ ["\"Are you in class 6B?\" – \"Yes, ___.\"",["I am","I'm","I are"],"Trả lời Yes không viết tắt: Yes, I am."],
+ ["She ___ 12 years old.",["is","has","have"],"Nói tuổi dùng be: She is 12 years old."]
+],
+b3:[
+ ["one child, two ___",["children","childs","childrens"],"child → children (đặc biệt)."],
+ ["one box, three ___",["boxes","boxs","boxies"],"Tận cùng x → + es."],
+ ["one city, many ___",["cities","citys","cityes"],"Phụ âm + y → ies."],
+ ["one toy, two ___",["toys","toies","toyes"],"Nguyên âm + y → chỉ + s."],
+ ["Đuôi -es của từ nào đọc là /ɪz/?",["watches","books","pens"],"watch kết thúc bằng âm /tʃ/ → /ɪz/."],
+ ["one knife, two ___",["knives","knifes","knifs"],"fe → ves."]
+],
+b4:[
+ ["I eat ___ egg every morning.",["an","a","the"],"egg bắt đầu bằng âm nguyên âm /e/ → an."],
+ ["She wants to be ___ doctor.",["a","an","(không cần)"],"Nghề nghiệp số ít cần a/an; doctor bắt đầu bằng phụ âm → a."],
+ ["___ sun is very hot today.",["The","A","An"],"Vật duy nhất → the."],
+ ["He waited for ___ hour.",["an","a","(không cần)"],"h trong hour câm → âm nguyên âm → an."],
+ ["My brother plays ___ football after school.",["(không cần)","the","a"],"Môn thể thao không dùng mạo từ: play football."],
+ ["Mai goes to ___ university in Hà Nội.",["a","an","(không cần)"],"university đọc /juː/ (âm phụ âm) → a."]
+],
+b5:[
+ ["___ is my pencil case. (trong tay em)",["This","These","Those"],"1 vật, ở gần → this."],
+ ["Look at ___ birds in the sky!",["those","this","these"],"Nhiều vật, ở xa → those."],
+ ["___ are my new shoes. (em đang đi)",["These","That","This"],"Nhiều vật, ở gần → these."],
+ ["What are those? – ___ are kites.",["They","It","This"],"Hỏi số nhiều → trả lời They are."]
+],
+b6:[
+ ["This is ___ book. (của tôi)",["my","mine","me"],"Trước danh từ → my."],
+ ["That pen isn't mine. It's ___. (của cô ấy)",["hers","her","she"],"Đứng một mình, không có danh từ sau → hers."],
+ ["This is ___ bike. (của Nam)",["Nam's","Nams'","Nam"],"Tên người số ít + 's."],
+ ["The dog is wagging ___ tail.",["its","it's","it"],"its = của nó; it's = it is."],
+ ["\"Nhà của ông bà tôi\" là:",["my grandparents' house","my grandparents's house","my grandparent house"],"Số nhiều đã có -s → chỉ thêm dấu '."]
+],
+b7:[
+ ["There ___ a sofa in the living room.",["is","are","have"],"1 vật → there is."],
+ ["There ___ two windows in my bedroom.",["are","is","has"],"Nhiều vật → there are."],
+ ["___ any eggs in the fridge?",["Are there","Is there","Have there"],"eggs số nhiều → Are there any…?"],
+ ["\"Trong lớp em có 40 học sinh.\"",["There are 40 students in my class.","In my class has 40 students.","It has 40 students in my class."],"\"Có ở đâu đó\" → There are."]
+],
+b8:[
+ ["The ball is ___ the box. (bóng nằm trong hộp)",["in","on","under"],"Ở trong → in."],
+ ["My school is ___ the post office and the bank.",["between","next","behind"],"Ở giữa A và B → between A and B."],
+ ["The cat is sleeping ___ the bed. (dưới gầm giường)",["under","on","in front"],"Ở dưới → under."],
+ ["There's a picture ___ the wall.",["on","in","under"],"Treo trên mặt tường → on."],
+ ["The garden is ___ the house. (phía sau nhà)",["behind","in front of","between"],"Phía sau → behind."],
+ ["The supermarket is ___ the bookshop. (ngay bên cạnh)",["next to","next","near of"],"Bên cạnh → next to (phải có to)."]
+],
+b9:[
+ ["\"Một chiếc xe đạp mới\" là:",["a new bike","a bike new","an new bike"],"Tính từ đứng trước danh từ; new bắt đầu bằng phụ âm → a."],
+ ["My friends are very ___.",["friendly","friendlys","friendlies"],"Tính từ không bao giờ thêm -s."],
+ ["Chọn câu đúng:",["She has long hair.","She has hair long.","She long hair."],"Tính từ (long) đứng trước danh từ (hair)."],
+ ["Chọn câu đúng:",["The room is clean.","The room clean.","The clean is room."],"Cần is trước tính từ: The room is clean."]
+],
+b10:[
+ ["My sister ___ long hair.",["has","have","is"],"My sister = she → has."],
+ ["___ you have a pet?",["Do","Does","Are"],"you → Do… have?"],
+ ["He doesn't ___ a computer.",["have","has","having"],"Sau doesn't → nguyên mẫu have."],
+ ["We ___ English on Monday.",["have","has","are"],"we → have."]
+],
+b11:[
+ ["My father ___ coffee every morning.",["drinks","drink","drinking"],"My father = he → drinks."],
+ ["She ___ TV in the evening.",["watches","watchs","watch"],"Tận cùng ch → + es."],
+ ["They ___ live in Hà Nội. (phủ định)",["don't","doesn't","aren't"],"they → don't + V."],
+ ["___ your brother play football?",["Does","Do","Is"],"your brother = he → Does… play?"],
+ ["Tom ___ English very hard. (study)",["studies","studys","study"],"Phụ âm + y → ies."],
+ ["He ___ to school by bus. (go)",["goes","gos","go"],"Tận cùng o → + es: goes."]
+],
+b12:[
+ ["Chọn câu đúng:",["I usually get up at 6.","I get usually up at 6.","I get up usually at 6."],"Trạng từ tần suất đứng trước động từ thường."],
+ ["She is ___ late for school. (không bao giờ)",["never","always","often"],"Không bao giờ = never."],
+ ["___ do you play badminton? – Twice a week.",["How often","How much","How many"],"Hỏi bao lâu một lần → How often."],
+ ["Từ nào chỉ khoảng 0%?",["never","sometimes","usually"],"never = không bao giờ."],
+ ["Chọn câu đúng:",["Nam is never late for class.","Nam never late for class.","Nam is late never for class."],"Trạng từ tần suất đứng sau am/is/are; vẫn phải có is."]
+],
+b13:[
+ ["Look! The children ___ in the park.",["are playing","play","is playing"],"Look! → đang xảy ra; children = they → are playing."],
+ ["She ___ a book at the moment.",["is reading","reads","are reading"],"at the moment → hiện tại tiếp diễn; she → is."],
+ ["swim → ?",["swimming","swiming","swimeing"],"1 nguyên âm + 1 phụ âm → gấp đôi m."],
+ ["write → ?",["writing","writeing","writting"],"Tận cùng e câm → bỏ e."],
+ ["I ___ the answer now. (biết)",["know","am knowing","knowing"],"know chỉ suy nghĩ → không dùng -ing."]
+],
+b14:[
+ ["My mom ___ dinner now. (cook)",["is cooking","cooks","cook"],"now → hiện tại tiếp diễn."],
+ ["We ___ swimming every Sunday. (go)",["go","are going","goes"],"every Sunday → thói quen → hiện tại đơn."],
+ ["Listen! Someone ___ . (sing)",["is singing","sings","sing"],"Listen! → đang xảy ra."],
+ ["He usually ___ a uniform, but today he ___ a T-shirt.",["wears / is wearing","is wearing / wears","wear / wearing"],"usually → hiện tại đơn; today (đang) → tiếp diễn."]
+],
+b15:[
+ ["___ do you live? – In Đà Nẵng.",["Where","When","What"],"Hỏi nơi chốn → Where."],
+ ["___ is your birthday? – It's in May.",["When","Where","Who"],"Hỏi thời gian → When."],
+ ["___ is your English teacher? – Ms Hoa.",["Who","What","Whose"],"Hỏi người → Who."],
+ ["___ do you go to school? – By bike.",["How","What","Why"],"Hỏi bằng cách nào → How."],
+ ["\"Bạn thích môn gì?\"",["What subject do you like?","What subject you like?","You like what subject?"],"Từ hỏi đứng đầu + do + S + V."],
+ ["___ bag is this? – It's Nam's.",["Whose","Who","Which"],"Hỏi của ai → Whose."]
+],
+b16:[
+ ["My birthday is ___ June.",["in","on","at"],"Tháng → in."],
+ ["We have Maths ___ Tuesday.",["on","in","at"],"Thứ → on."],
+ ["I get up ___ 6 o'clock.",["at","in","on"],"Giờ → at."],
+ ["I often read books ___ the evening.",["in","at","on"],"in the morning / afternoon / evening."],
+ ["We don't go to school ___ Sunday morning.",["on","in","at"],"Buổi sáng của một ngày cụ thể → on."],
+ ["I sleep ___ night.",["at","in","on"],"at night."]
+],
+b17:[
+ ["There isn't ___ milk in the fridge.",["any","some","many"],"Câu phủ định → any."],
+ ["Would you like ___ tea?",["some","any","many"],"Lời mời → some."],
+ ["How ___ students are there in your class?",["many","much","any"],"students đếm được → How many."],
+ ["How ___ rice do we need?",["much","many","a"],"rice không đếm được → How much."],
+ ["Danh từ nào KHÔNG đếm được?",["water","banana","egg"],"water không đếm từng cái được."],
+ ["I'd like ___ of bread, please.",["a loaf","a","two breads"],"bread không đếm được → a loaf of bread."]
+],
+b18:[
+ ["An elephant is ___ than a horse.",["bigger","biger","more big"],"big → gấp đôi g → bigger."],
+ ["Today I am ___ than yesterday. (happy)",["happier","happyer","happiest"],"y → ier."],
+ ["This book is ___ than that one. (interesting)",["more interesting","interestinger","most interesting"],"Tính từ dài → more + adj."],
+ ["My mark is ___ than yours. (good)",["better","gooder","more good"],"good → better (đặc biệt)."],
+ ["Hà Nội is ___ Huế. (big)",["bigger than","bigger","more bigger than"],"Cần than; không dùng more với -er."]
+],
+b19:[
+ ["Fansipan is ___ mountain in Viet Nam. (high)",["the highest","higher","the most high"],"So sánh nhất tính từ ngắn → the + -est."],
+ ["She is ___ student in my class. (clever)",["the cleverest","cleverer","the most cleverest"],"So sánh nhất cần the; không dùng most cùng -est."],
+ ["Which is ___ subject for you? (difficult)",["the most difficult","the difficultest","more difficult"],"Tính từ dài → the most."],
+ ["good → the ___",["best","goodest","better"],"good → better → the best."],
+ ["This is ___ day of my life! (bad)",["the worst","the baddest","worse"],"bad → worse → the worst."]
+],
+b20:[
+ ["My little brother ___ read. He is only 3.",["can't","can","cans"],"Em mới 3 tuổi → chưa biết đọc → can't."],
+ ["She can ___ the piano very well.",["play","plays","playing"],"Sau can → V nguyên mẫu."],
+ ["When I was 4, I ___ ride a bike.",["could","can","cans"],"Khả năng trong quá khứ → could."],
+ ["___ I borrow your pen, please?",["Can","Do","Am"],"Xin phép → Can I…?"]
+],
+b21:[
+ ["You ___ wear a helmet when you ride a motorbike. (luật)",["must","mustn't","shouldn't"],"Luật bắt buộc → must."],
+ ["You ___ swim here. It's dangerous!",["mustn't","must","should"],"Cấm → mustn't."],
+ ["You have a cold. You ___ stay in bed.",["should","mustn't","shouldn't"],"Lời khuyên → should."],
+ ["She must ___ her homework.",["do","does","to do"],"Sau must → V nguyên mẫu."],
+ ["You ___ eat too many sweets. They're bad for your teeth.",["shouldn't","should","must"],"Lời khuyên không nên → shouldn't."]
+],
+b22:[
+ ["___ the window, please. It's cold.",["Close","Closes","Closing"],"Câu mệnh lệnh bắt đầu bằng V nguyên mẫu."],
+ ["___ talk in the library!",["Don't","Doesn't","Not"],"Cấm → Don't + V."],
+ ["___ go to the cinema tonight! (Chúng mình cùng…)",["Let's","Let","Lets"],"Rủ cùng làm → Let's + V."]
+],
+b23:[
+ ["I ___ at home yesterday.",["was","were","am"],"yesterday + I → was."],
+ ["They ___ in Đà Lạt last summer.",["were","was","are"],"they → were."],
+ ["___ your mother a teacher 10 years ago?",["Was","Were","Is"],"your mother = she → Was."],
+ ["We ___ at school yesterday. It was Sunday.",["weren't","wasn't","didn't"],"we → weren't."]
+],
+b24:[
+ ["Last Sunday, we ___ to the zoo.",["went","go","goes"],"Last Sunday → quá khứ; go → went."],
+ ["She ___ her homework yesterday. (không làm)",["didn't do","didn't did","doesn't do"],"didn't + V nguyên mẫu."],
+ ["___ you watch the match last night?",["Did","Do","Were"],"Câu hỏi quá khứ với động từ thường → Did."],
+ ["stop → ?",["stopped","stoped","stopt"],"1 nguyên âm + 1 phụ âm → gấp đôi p."],
+ ["Đuôi -ed trong \"wanted\" đọc là:",["/ɪd/","/t/","/d/"],"Sau âm /t/ → /ɪd/."],
+ ["Yesterday I ___ a new book. (buy)",["bought","buyed","buy"],"buy → bought (bất quy tắc)."]
+],
+b25:[
+ ["In the future, people ___ live in smart houses.",["will","are","did"],"Dự đoán tương lai → will."],
+ ["I'm not sure. We ___ go camping this weekend.",["might","will","must"],"Không chắc → might."],
+ ["She ___ come to the party. She is ill.",["won't","willn't","doesn't will"],"will not → won't."],
+ ["He will ___ you tomorrow.",["call","calls","to call"],"Sau will → V nguyên mẫu."]
+],
+b26:[
+ ["If it ___ tomorrow, we will stay at home.",["rains","will rain","rained"],"Vế If → hiện tại đơn."],
+ ["If you study hard, you ___ pass the exam.",["will","would","are"],"Vế kết quả → will + V."],
+ ["If we plant more trees, the air ___ cleaner.",["will be","is being","be"],"Vế kết quả → will be."],
+ ["Chọn câu đúng:",["We will be late if we don't hurry.","We will be late if we won't hurry.","We are late if we won't hurry."],"Vế if (dù đứng sau) vẫn dùng hiện tại đơn."]
+],
+b27:[
+ ["I like cats, ___ my sister likes dogs.",["but","so","because"],"Hai ý trái ngược → but."],
+ ["It was cold, ___ I wore a coat.",["so","but","because"],"Kết quả → so."],
+ ["He is tired ___ he worked a lot.",["because","so","or"],"Lý do → because."],
+ ["Do you want tea ___ juice?",["or","but","so"],"Chọn một → or."],
+ ["Chọn câu đúng:",["Because it was late, I went to bed.","Because it was late, so I went to bed.","It was late, because I went to bed."],"Không dùng cả because và so."]
+]
+};
+
+const LS_KEY = "basicgram-done-v1";
+const ALL = Object.keys(Q);
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(LS_KEY) || "[]")); } catch(e) {}
+function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify([...done])); } catch(e) {} }
+
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* Build one question; onSolve(firstTry) is called once when answered correctly */
+function buildQ(item, idx, onSolve, srcLabel){
+  const [q, opts, why] = item;
+  const wrap = document.createElement("div"); wrap.className = "qi";
+  const qt = document.createElement("div"); qt.className = "qt";
+  qt.textContent = (idx+1) + ". " + q;
+  if (srcLabel){ const s=document.createElement("span"); s.className="src"; s.textContent="("+srcLabel+")"; qt.appendChild(s); }
+  const box = document.createElement("div"); box.className = "opts";
+  const fb = document.createElement("div"); fb.className = "fb";
+  let tries = 0, solved = false;
+  shuffle(opts.map((t,i)=>({t, ok:i===0}))).forEach(o=>{
+    const b = document.createElement("button"); b.type="button"; b.textContent = o.t;
+    b.addEventListener("click", ()=>{
+      if (solved) return;
+      tries++;
+      if (o.ok){
+        solved = true; b.classList.add("right");
+        box.querySelectorAll("button").forEach(x=>x.disabled=true);
+        fb.className = "fb show good"; fb.textContent = "✓ Đúng rồi! " + why;
+        onSolve(tries===1);
+      } else {
+        b.classList.add("wrong"); b.disabled = true;
+        fb.className = "fb show bad"; fb.textContent = "✗ Chưa đúng, em thử lại nhé!";
+      }
+    });
+    box.appendChild(b);
+  });
+  wrap.append(qt, box, fb);
+  return wrap;
+}
+
+function markUI(){
+  document.querySelectorAll(".chip[data-l]").forEach(c=>{ c.querySelector(".st").textContent = done.has(c.dataset.l) ? "⭐" : ""; });
+  document.querySelectorAll(".done[data-l]").forEach(d=>{ d.textContent = done.has(d.dataset.l) ? "⭐" : ""; });
+  const n = ALL.filter(k=>done.has(k)).length;
+  document.getElementById("pcount").textContent = n;
+  document.getElementById("pbar").style.width = (n/ALL.length*100) + "%";
+}
+
+/* Lesson quizzes */
+document.querySelectorAll(".quiz[data-q]").forEach(el=>{
+  const key = el.dataset.q, items = Q[key]; if (!items) return;
+  const h = document.createElement("h3"); h.textContent = "✍️ Luyện tập (" + items.length + " câu)";
+  const score = document.createElement("div"); score.className = "qscore";
+  el.appendChild(h);
+  let solvedN = 0, first = 0;
+  items.forEach((it,i)=> el.appendChild(buildQ(it, i, ft=>{
+    solvedN++; if (ft) first++;
+    if (solvedN === items.length){
+      done.add(key); save(); markUI();
+      score.textContent = "🎉 Xong bài! Đúng ngay lần đầu: " + first + "/" + items.length + (first===items.length ? " – Xuất sắc! ⭐" : " – Được ⭐! Đọc lại phần lỗi sai nhé.");
+    }
+  })));
+  el.appendChild(score);
+});
+
+/* Final test */
+function newTest(){
+  const pool = [];
+  ALL.forEach(k=>Q[k].forEach(it=>pool.push({it, k})));
+  const pick = shuffle(pool).slice(0,20);
+  const box = document.getElementById("test"), sc = document.getElementById("testscore");
+  box.innerHTML = ""; sc.textContent = "";
+  let n = 0, first = 0;
+  pick.forEach((p,i)=> box.appendChild(buildQ(p.it, i, ft=>{
+    n++; if (ft) first++;
+    sc.textContent = "Đã làm " + n + "/20 · Đúng ngay lần đầu: " + first;
+    if (n === 20){
+      const pct = first/20;
+      sc.textContent = "🏁 Kết quả: đúng ngay lần đầu " + first + "/20. " +
+        (pct>=0.9 ? "Tuyệt vời! 🏆" : pct>=0.7 ? "Giỏi lắm! 👍 Ôn thêm vài bài nhé." : "Cố lên! 💪 Ôn lại các bài có câu sai rồi làm đề mới.");
+    }
+  }, "Bài " + p.k.slice(1))));
+}
+document.getElementById("newtest").addEventListener("click", ()=>{ newTest(); document.getElementById("kiemtra").scrollIntoView(); });
+document.getElementById("reset").addEventListener("click", ()=>{
+  if (confirm("Xóa hết ⭐ và làm lại từ đầu?")){ done = new Set(); save(); markUI(); }
+});
+newTest();
+markUI();
+
+/* Text-to-speech for English examples */
+if ("speechSynthesis" in window){
+  let voice = null;
+  const pickVoice = ()=>{ const vs = speechSynthesis.getVoices();
+    voice = vs.find(v=>/en[-_]GB/i.test(v.lang)) || vs.find(v=>/en[-_]US/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; };
+  pickVoice(); speechSynthesis.onvoiceschanged = pickVoice;
+  document.querySelectorAll(".exs .en").forEach(el=>{
+    const b = document.createElement("button"); b.type="button"; b.className="say"; b.textContent="🔊";
+    b.setAttribute("aria-label","Nghe câu này");
+    b.addEventListener("click", ()=>{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(el.textContent);
+      u.lang = voice ? voice.lang : "en-GB"; if (voice) u.voice = voice; u.rate = 0.85;
+      speechSynthesis.speak(u);
+    });
+    el.before(b);
+  });
+}
+</script>
+</body>
+</html>

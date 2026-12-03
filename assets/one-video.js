@@ -1,7 +1,8 @@
-/* One video at a time, for the listening quiz pages.
+/* One video or audio at a time, for the listening quiz pages.
  *
- * Each page has one YouTube player. When it starts playing, the player on any other quiz page open on
- * this device (another tab or window) is paused, so only one video can play at a time.
+ * Each page has one player: its own audio (<audio> in .aud) or a YouTube video. When it starts playing,
+ * the player on any other quiz page open on this device (another tab or window) is paused, so only one
+ * recording plays at a time. Audio and video pages share the same channel, so they pause each other too.
  *
  * How: the player's iframe needs ?enablejsapi=1. The page asks the player for its events (YouTube's
  * postMessage protocol, the one its IFrame API uses) and tells other pages through a BroadcastChannel
@@ -10,9 +11,30 @@
  */
 (function () {
   'use strict';
+  var me = Math.random().toString(36).slice(2);
+
+  // Pages with their own audio player (<audio> in .aud): when it plays, tell the other pages;
+  // when another page plays, pause it.
+  var au = document.querySelector('.aud audio');
+  if (au) {
+    var abc = null;
+    try { abc = new BroadcastChannel('quiz-video'); } catch (e) {}
+    au.addEventListener('play', function () {
+      var m = { from: me, at: Date.now() };
+      if (abc) abc.postMessage(m);
+      else { try { localStorage.setItem('quiz-video', JSON.stringify(m)); } catch (e) {} }
+    });
+    var other = function (m) { if (m && m.from !== me && !au.paused) au.pause(); };
+    if (abc) abc.onmessage = function (e) { other(e.data); };
+    else window.addEventListener('storage', function (e) {
+      if (e.key !== 'quiz-video' || !e.newValue) return;
+      try { other(JSON.parse(e.newValue)); } catch (x) {}
+    });
+    return;
+  }
+
   var fr = document.querySelector('.vid iframe');
   if (!fr) return;
-  var me = Math.random().toString(36).slice(2);
   var api = false;      // the player answers, so it can be paused
   var touched = false;  // the student has used this player
 

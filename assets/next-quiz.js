@@ -22,17 +22,26 @@
     '44201': [
       [ { path: '/84202/reading-quiz-12.html',   name: 'the reading quiz' },
         { path: '/44201/listening-quiz-13b.html', name: 'Listening quiz 1: Dead Giveaway' },
-        { path: '/44201/listening-quiz-13.html',  name: 'Listening quiz 2: Let Sleeping Dogs Lie' } ]
+        { path: '/44201/listening-quiz-13.html',  name: 'Listening quiz 2: Let Sleeping Dogs Lie' } ],
+      [ { path: '/84202/reading-quiz-14.html',    name: 'the reading quiz' },
+        { path: '/44201/listening-quiz-14-1.html', name: 'Listening quiz 1: Pull the Plug' },
+        { path: '/44201/listening-quiz-14-2.html', name: 'Listening quiz 2: Paying Lip Service' } ]
     ],
     '19203': [
       [ { path: '/19203/reading-quiz-13.html',    name: 'the reading quiz' },
         { path: '/19203/listening-quiz-13-1.html', name: 'Listening quiz 1: Dead Giveaway' },
-        { path: '/19203/listening-quiz-13-2.html', name: 'Listening quiz 2: Let Sleeping Dogs Lie' } ]
+        { path: '/19203/listening-quiz-13-2.html', name: 'Listening quiz 2: Let Sleeping Dogs Lie' } ],
+      [ { path: '/84202/reading-quiz-14.html',    name: 'the reading quiz' },
+        { path: '/44201/listening-quiz-14-1.html', name: 'Listening quiz 1: Pull the Plug' },
+        { path: '/44201/listening-quiz-14-2.html', name: 'Listening quiz 2: Paying Lip Service' } ]
     ],
     '84202': [
       [ { path: '/84202/reading-quiz-13.html',   name: 'the reading quiz' },
         { path: '/44201/listening-quiz-13b.html', name: 'Listening quiz 1: Dead Giveaway' },
-        { path: '/44201/listening-quiz-13.html',  name: 'Listening quiz 2: Let Sleeping Dogs Lie' } ]
+        { path: '/44201/listening-quiz-13.html',  name: 'Listening quiz 2: Let Sleeping Dogs Lie' } ],
+      [ { path: '/84202/reading-quiz-14.html',    name: 'the reading quiz' },
+        { path: '/44201/listening-quiz-14-1.html', name: 'Listening quiz 1: Pull the Plug' },
+        { path: '/44201/listening-quiz-14-2.html', name: 'Listening quiz 2: Paying Lip Service' } ]
     ]
   };
   // Classes that are given all the passages of a practice test.

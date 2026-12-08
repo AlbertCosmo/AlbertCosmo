@@ -397,7 +397,7 @@
     </div>
     <div class="week">
       <div class="wk">Week 14</div>
-      <div><h3>Mental Health II</h3><p>TED Talk: <i>Why We All Need to Practice Emotional First Aid</i>.</p><p style="margin-top:8px">Reading quiz, 20 minutes, in class: <a href="reading-quiz-14.html?c=84202&amp;exam#passage-1" target="_blank" rel="noopener">start the quiz</a>. Enter your name and student number before you begin.</p><p style="margin-top:8px">Listening quizzes, 10 minutes each, in class: 1. <a href="../44201/listening-quiz-14-1.html?c=84202&amp;exam#passage-1" target="_blank" rel="noopener">Pull the Plug</a> &middot; 2. <a href="../44201/listening-quiz-14-2.html?c=84202&amp;exam#passage-1" target="_blank" rel="noopener">Paying Lip Service</a></p></div>
+      <div><h3>Mental Health II</h3><p>TED Talk: <i>Why We All Need to Practice Emotional First Aid</i>.</p><p style="margin-top:8px">Reading quiz, 20 minutes, in class: <a href="reading-quiz-14.html?c=84202&amp;exam#passage-1" target="_blank" rel="noopener">start the quiz</a>. Enter your name and student number before you begin.</p><p style="margin-top:8px">Listening quizzes, 10 minutes each, in class: 1. <a href="../44201/listening-quiz-14-1.html?c=84202&amp;exam#passage-1" target="_blank" rel="noopener">Pull the Plug</a> &middot; 2. <a href="../44201/listening-quiz-14-2.html?c=84202&amp;exam#passage-1" target="_blank" rel="noopener">Paying Lip Service</a></p><p id="rv14" style="margin-top:8px" hidden>Review: <a href="review-14.html">answers and explanations for all three quizzes</a>, open until midnight tonight.</p></div>
     </div>
     <div class="week">
       <div class="wk">Week 15</div>
@@ -425,5 +425,18 @@
   </footer>
 
 </div>
+<script>
+// Week 14 review link: shown only on Tuesday, 8 December 2026 (Taiwan time), by the server's clock.
+(function(){
+  var p = document.getElementById('rv14');
+  if (!p || !window.fetch) return;
+  fetch(location.pathname + '?rv=' + Date.now(), { method:'HEAD', cache:'no-store' }).then(function(r){
+    return Date.parse(r.headers.get('Date') || '');
+  }, function(){ return NaN; }).then(function(t){
+    if (isNaN(t)) t = Date.now();
+    if (new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10) === '2026-12-08') p.hidden = false;
+  });
+})();
+</script>
 </body>
 </html>

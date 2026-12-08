@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Quiz Answers</title>
+<meta name="description" content="See the answers you gave in a quiz after you submitted it, with the correct answers and explanations.">
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#0d0d0d; --mute:#3f3e3b; --faint:#67655f;
+    --rule:#ddd9d3; --accent:#6b1723; --card:#ffffff; --bad:#b42318;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --ink:#f5f3f0; --mute:#c8c6c2; --faint:#a09e9a;
+           --rule:#343434; --accent:#eb9ba5; --card:#1c1c1c; --bad:#f28b82; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:20px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans TC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:56px 26px 90px}
+  a{color:var(--accent)}
+  .back{display:inline-block; margin-bottom:24px; text-decoration:none; font-size:17px; font-weight:600;
+        border-bottom:1px solid currentColor}
+  .back:hover{opacity:.7}
+  .course{margin:0 0 8px; font-size:15px; color:var(--faint); letter-spacing:.05em; text-transform:uppercase; font-weight:600}
+  h1{margin:0 0 12px; font-size:40px; line-height:1.16; font-weight:650; letter-spacing:-.016em}
+  .lead{margin:0 0 26px; color:var(--mute); font-size:19.5px}
+  h2{margin:0 0 10px; font-size:22px; font-weight:650}
+
+  .how{margin:0 0 24px; padding:20px 24px; border:1px solid var(--rule); border-radius:10px; background:var(--card)}
+  .how ol{margin:0; padding-left:24px; color:var(--mute); font-size:18px}
+  .how li{margin:0 0 8px}
+  .how li:last-child{margin:0}
+  .how b{color:var(--ink)}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:700; letter-spacing:.06em;
+        color:var(--accent); white-space:nowrap}
+
+  form{display:grid; gap:14px; margin:0 0 28px; padding:22px 24px; border:1.5px solid var(--accent); border-radius:10px; background:var(--card)}
+  label{display:grid; gap:5px; font-size:16px; font-weight:650}
+  input{font:inherit; font-size:19px; padding:10px 13px; border:1.5px solid var(--rule); border-radius:8px;
+        background:var(--bg); color:var(--ink); width:100%; max-width:360px}
+  #code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.08em; text-transform:uppercase}
+  input:focus-visible{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+  .err{margin:0; color:var(--bad); font-size:16px; font-weight:650}
+  .err[hidden]{display:none}
+  button{font:inherit; font-size:18px; font-weight:650; padding:11px 22px; border-radius:8px; border:0;
+         background:var(--accent); color:#fff; cursor:pointer; justify-self:start; touch-action:manipulation}
+  button:disabled{opacity:.6; cursor:default}
+  button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  @media (prefers-color-scheme: dark){ button{color:#141414} }
+
+  .msg{margin:0 0 16px; padding:14px 18px; border-left:4px solid var(--accent); background:var(--card);
+       border-radius:0 8px 8px 0; color:var(--mute); font-size:17.5px}
+  .msg b{color:var(--ink)}
+  .who{margin:0 0 12px; color:var(--mute); font-size:17px}
+  .who b{color:var(--ink)}
+  .list{list-style:none; margin:0 0 20px; padding:0; border-top:1px solid var(--rule)}
+  .att{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding:16px 0; border-bottom:1px solid var(--rule)}
+  .att .t{flex:1 1 300px; min-width:0}
+  .att .t b{display:block; font-size:19px; font-weight:650}
+  .att .t span{display:block; font-size:15.5px; color:var(--faint)}
+  .att .sc{flex:0 0 auto; font-size:15px; color:var(--faint); font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+  .att .sc b{color:var(--accent); font-size:20px; letter-spacing:0; margin-left:4px}
+  .att button{font-size:16px; padding:9px 18px}
+  .note{margin-top:34px; padding-top:18px; border-top:1px solid var(--rule); font-size:15.5px; color:var(--faint)}
+  @media (max-width:560px){ .wrap{padding:36px 18px 70px} h1{font-size:32px} body{font-size:19px} form, .how{padding:18px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" id="back" href="../">&larr; Back to albertcosmo.github.io</a>
+  <p class="course" id="course">Quizzes &middot; My answers</p>
+  <h1>My quiz answers</h1>
+  <p class="lead">See the answers you gave in a quiz after you submitted it: your answer to each question, whether it was right, the correct answer and why.</p>
+
+  <div class="how">
+    <h2>What you need</h2>
+    <ol>
+      <li><b>Your student number</b>, as you typed it when you started the quiz.</li>
+      <li><b>Your answer code.</b> It is shown with your result when you submit a quiz, for example <span class="code">K7PM-4QX2</span>. The quizzes you take one after another in the same class share one code. If you have lost it, ask your teacher.</li>
+    </ol>
+  </div>
+
+  <form id="find" autocomplete="off" novalidate>
+    <label for="sid">Student number <input id="sid" maxlength="40" spellcheck="false" autocapitalize="off"></label>
+    <label for="code">Answer code <input id="code" maxlength="12" spellcheck="false" autocapitalize="characters" placeholder="e.g. K7PM-4QX2"></label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button type="submit" id="go">Show my answers</button>
+  </form>
+
+  <div id="out" aria-live="polite"></div>
+
+  <p class="note">Your answers are shown only to someone who has both your student number and your answer code, so keep your code to yourself. On a shared computer, close this tab when you have finished.</p>
+</div>
+
+<script src="../89154/exam-mode.js?v=20261208"></script>
+<script>
+(function(){
+  'use strict';
+  var R = window.examRecords;
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('find'), sid = $('sid'), code = $('code'), err = $('err'), go = $('go'), out = $('out');
+  var LAST = 'myanswers:last';   // the last search, in this tab only, so Back from a quiz shows it again
+
+  // ?c=<class> (from the class page or a quiz) gives the class name and the back link.
+  var CLASSES = {
+    '84202': 'Sophomore English (I), class 84202', '44201': 'Sophomore English (I), class 44201',
+    '19203': 'Sophomore English (I), class 19203', '89154': 'class 89154'
+  };
+  var cls = null;
+  try { cls = new URLSearchParams(location.search).get('c'); } catch (e) {}
+  if (cls && CLASSES[cls]){
+    $('back').href = '../' + cls + '/';
+    $('back').textContent = '← Back to ' + CLASSES[cls];
+    $('course').textContent = CLASSES[cls] + ' · Quizzes';
+  }
+
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function fail(msg, field){ err.textContent = msg; err.hidden = false; if (field) field.focus(); }
+
+  // Ask the "Exam mode reports" Web app for the submitted attempts with this number and code.
+  function fromSheet(id, c){
+    if (!R || !R.url || !window.fetch) return Promise.resolve({ attempts: [], problem: 'net' });
+    var url = R.url + (R.url.indexOf('?') < 0 ? '?' : '&') + 'action=answers&id=' + encodeURIComponent(id) +
+              '&code=' + encodeURIComponent(c) + '&t=' + Date.now();
+    var ask = fetch(url).then(function(r){ return r.text(); }).then(function(t){
+      var d = null;
+      try { d = JSON.parse(t); } catch (e) {}
+      // The receiver answers in plain text until it is updated (see exam-reports.gs).
+      if (!d || typeof d !== 'object') return { attempts: [], problem: 'off' };
+      return { attempts: Array.isArray(d.attempts) ? d.attempts : [] };
+    }, function(){ return { attempts: [], problem: 'net' }; });
+    var late = new Promise(function(done){ setTimeout(function(){ done({ attempts: [], problem: 'net' }); }, 25000); });
+    return Promise.race([ask, late]);
+  }
+
+  // Attempts submitted in this browser in the last two hours with this number and code. They are
+  // shown too, so a result that has not reached the Sheet yet (or a Sheet that cannot be reached) is not missed.
+  function fromHere(id, c){
+    if (!R) return [];
+    return R.local().filter(function(a){ return R.normId(a.id) === R.normId(id) && R.normCode(a.code) === c; });
+  }
+  function merge(sheet, here){
+    var all = sheet.slice();
+    here.forEach(function(h){
+      var dup = sheet.some(function(s){
+        return s.page === h.page && s.passage === h.passage && Math.abs((s.submitted || 0) - (h.submitted || 0)) < 30 * 60 * 1000;
+      });
+      if (!dup) all.push(h);
+    });
+    return all.sort(function(a, b){ return (b.submitted || 0) - (a.submitted || 0); });
+  }
+
+  function show(res){
+    var list = res.attempts || [], h = '';
+    if (res.problem === 'off') h += '<p class="msg">Your answers cannot be looked up yet. Please try again later, or ask your teacher.</p>';
+    if (res.problem === 'net') h += '<p class="msg">The quiz records could not be reached. Check your internet connection and try again.</p>';
+    if (!list.length){
+      if (!res.problem) h += '<p class="msg">No submitted quizzes were found for this student number and answer code. Check both and try again. If you have lost your code, ask your teacher.</p>';
+      out.innerHTML = h;
+      return;
+    }
+    var first = list[0];
+    h += '<h2>Your submitted quizzes</h2>' +
+         '<p class="who">For <b>' + esc(first.name) + '</b> (' + esc(first.id) + '), answer code <span class="code">' + esc(R.fmtCode(res.code)) + '</span>.</p>' +
+         '<ul class="list">';
+    list.forEach(function(a, i){
+      var bits = [];
+      if (a.passage && a.passage !== 'Passage 1') bits.push(esc(a.passage));
+      if (a.submitted) bits.push('submitted ' + esc(R.when(a.submitted)) + ' (Taiwan time)');
+      h += '<li class="att"><div class="t"><b>' + esc(a.test || 'Quiz') + '</b><span>' + bits.join(' · ') + '</span></div>' +
+           (typeof a.score === 'number' ? '<div class="sc">Score<b>' + a.score + ' / ' + esc(a.outOf) + '</b></div>' : '') +
+           '<button type="button" data-i="' + i + '">See my answers</button></li>';
+    });
+    out.innerHTML = h + '</ul>';
+    out.querySelectorAll('button[data-i]').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (!R.open(list[+b.dataset.i])){
+          b.disabled = true; b.textContent = 'Cannot be opened';
+        }
+      });
+    });
+  }
+
+  function find(id, c){
+    err.hidden = true;
+    go.disabled = true; go.textContent = 'Looking up your answers…';
+    out.innerHTML = '';
+    return fromSheet(id, c).then(function(res){
+      res.attempts = merge(res.attempts, fromHere(id, c));
+      // Show the number as typed here (the Sheet drops leading zeros: 01234567 becomes 1234567).
+      res.attempts.forEach(function(a){ a.id = id; });
+      res.code = c;
+      try { sessionStorage.setItem(LAST, JSON.stringify({ id: id, res: res })); } catch (e) {}
+      show(res);
+    }).then(function(){ go.disabled = false; go.textContent = 'Show my answers'; });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var id = sid.value.trim(), c = R ? R.normCode(code.value) : '';
+    if (!id) return fail('Please enter your student number.', sid);
+    if (!/^[A-HJ-NP-Z][2-9A-HJ-NP-Z]{7}$/.test(c)) return fail('Check your answer code: it has 8 letters and numbers, like K7PM-4QX2. It never uses 0, O, 1 or I.', code);
+    code.value = R.fmtCode(c);
+    find(id, c);
+  });
+
+  // Coming back from a quiz page: show the last search again.
+  try {
+    var last = JSON.parse(sessionStorage.getItem(LAST) || 'null');
+    if (last && last.res){ sid.value = last.id; code.value = R.fmtCode(last.res.code); show(last.res); }
+  } catch (e) {}
+  if (!R){ go.disabled = true; fail('This page could not load. Please reload it.'); }
+})();
+</script>
+</body>
+</html>

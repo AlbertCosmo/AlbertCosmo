@@ -14,6 +14,7 @@
   'use strict';
   var params;
   try { params = new URLSearchParams(location.search); } catch (e) { return; }
+  if (params.has('review')) return;   // a recorded attempt shown again (exam-mode.js): nothing to go on to
   var CLASS = params.get('c') || '';
   var EXAM = params.has('exam');
 

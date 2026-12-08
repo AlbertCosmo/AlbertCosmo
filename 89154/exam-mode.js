@@ -13,6 +13,13 @@
  *  - Blocks copy, cut, paste, right-click, dragging and printing. Selecting text still works,
  *    so the highlighter keeps working.
  *  - Hides "Try again", and adds a record of departures and time away to the result.
+ *  - Records the student's answers (what they chose or typed for each question) with the result,
+ *    and gives each sitting an answer code (e.g. K7PM-4QX2), shown with the result. The quizzes a
+ *    student takes one after another on the same device share one code.
+ *
+ * Review mode (?review, opened from the My quiz answers page, my-answers/): the page fills in a
+ * recorded attempt's answers and marks them itself, so the student sees the result they saw when
+ * they submitted. Nothing is sent. The page also defines window.examRecords for my-answers/.
  *
  * A web page cannot stop a student using another device; this only detects and deters.
  */
@@ -20,20 +27,142 @@
   'use strict';
   var params;
   try { params = new URLSearchParams(location.search); } catch (e) { return; }
-  if (!params.has('exam')) return;
-
-  var MAX = parseInt(params.get('exam'), 10);
-  if (!(MAX >= 1 && MAX <= 20)) MAX = 3;
-  var CLASS = params.get('c') || (/\/89154\//.test(location.pathname) ? '89154' : '');
-  // Kept per browser, per class and quiz link. Computers in a lab are shared, so a saved attempt
-  // expires STALE ms after its last activity: the next class on the same computer starts fresh.
-  var KEY = 'exam:' + CLASS + ':' + location.pathname + (location.hash || '#all');
-  var STALE = 2 * 3600 * 1000;
 
   // Where reports go: the Web app URL of the "Exam mode reports" Google Sheet (see exam-reports.gs).
   // Set EXAM_REPORT_URL on the page to override (used in tests).
   var REPORT_URL = window.EXAM_REPORT_URL ||
     'https://script.google.com/macros/s/AKfycbw08J05Fj9jEsNT01fQOm4RlwwwjFEcPdpp2Gm5_F8ob_O7C_nhyWHHjiWb1T0AAb7w/exec';
+  // Computers in a lab are shared, so a saved attempt expires STALE ms after its last activity:
+  // the next class on the same computer starts fresh.
+  var STALE = 2 * 3600 * 1000;
+  // The My quiz answers page, found from this script's own address (89154/exam-mode.js).
+  var MY_ANSWERS = '/my-answers/';
+  try { MY_ANSWERS = new URL('../my-answers/', (document.currentScript && document.currentScript.src) || location.href).href; } catch (e) {}
+  var REVIEW_KEY = 'exam:review';   // the attempt being reviewed, in sessionStorage (this tab only)
+
+  // ---------- shared: review mode and the My quiz answers page use these too
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function lastActivity(st) {
+    var t = st.finishedAt || st.startedAt || 0;
+    (st.events || []).forEach(function (e) { t = Math.max(t, e.at + (e.ms || 0)); });
+    return t;
+  }
+  // Student numbers as typed: case, spaces, dashes and leading zeros do not matter
+  // (the Sheet stores a number like 01234567 as 1234567).
+  function normId(v) {
+    var s = String(v == null ? '' : v).toUpperCase().replace(/[\s\-_.]/g, '');
+    return /^\d+$/.test(s) ? s.replace(/^0+(?=\d)/, '') : s;
+  }
+  function normCode(v) { return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function fmtCode(c) { c = normCode(c); return c.length === 8 ? c.slice(0, 4) + '-' + c.slice(4) : c; }
+  // A page on this site, e.g. /84202/reading-quiz-15.html (never another site or a script).
+  function sitePath(p) { return typeof p === 'string' && /^\/[A-Za-z0-9_\-\/.]*$/.test(p) && p.indexOf('..') < 0; }
+  // A date and time in Taiwan, whatever time zone the device is set to.
+  function when(t) {
+    var o = { timeZone: 'Asia/Taipei', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false };
+    try { return new Date(t).toLocaleString('en-GB', o); }
+    catch (e) { return new Date(t + 8 * 3600000).toISOString().slice(0, 16).replace('T', ' '); }
+  }
+  // Attempts submitted in this browser in the last STALE ms, with their answers, newest first.
+  function localAttempts() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i), st = null;
+        if (!k || k.indexOf('exam:') !== 0) continue;
+        try { st = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+        if (!st || !st.done || !st.answers || !st.who || !(Date.now() - lastActivity(st) < STALE)) continue;
+        out.push({ page: st.page, cls: st.cls, test: st.test, passage: st.passage, name: st.who.name, id: st.who.id,
+                   score: st.score, outOf: st.outOf, submitted: st.finishedAt, answers: st.answers, code: st.code });
+      }
+    } catch (e) {}
+    return out.sort(function (a, b) { return (b.submitted || 0) - (a.submitted || 0); });
+  }
+  // Open a recorded attempt on its quiz page, in review mode. (No #passage-N: review mode opens the
+  // recorded passages itself, and the page should open at the top, where the summary is.)
+  function openReview(rec) {
+    if (!rec || !rec.answers || !sitePath(rec.page)) return false;
+    try { sessionStorage.setItem(REVIEW_KEY, JSON.stringify(rec)); } catch (e) { return false; }
+    location.href = rec.page + '?' + (rec.cls ? 'c=' + encodeURIComponent(rec.cls) + '&' : '') + 'review';
+    return true;
+  }
+  window.examRecords = { url: REPORT_URL, myAnswers: MY_ANSWERS, local: localAttempts, open: openReview,
+                         normId: normId, normCode: normCode, fmtCode: fmtCode, when: when, sitePath: sitePath };
+
+  // ---------- review mode: a recorded attempt, filled in and marked by the page itself
+  function review() {
+    var rec = null;
+    try { rec = JSON.parse(sessionStorage.getItem(REVIEW_KEY) || 'null'); } catch (e) {}
+    var cls = params.get('c');
+    var back = MY_ANSWERS + (cls ? '?c=' + encodeURIComponent(cls) : '');
+    var css = document.createElement('style');
+    css.textContent =
+      '.xm-rv{margin:0 0 28px;padding:18px 22px;border:1.5px solid var(--accent,#6b1723);border-radius:10px;background:var(--card,#fff);color:var(--ink,#111);font-size:17px;line-height:1.55}' +
+      '.xm-rv h2{margin:0 0 6px;font-size:23px;font-weight:650}' +
+      '.xm-rv p{margin:0 0 8px;color:var(--mute,#444)}' +
+      '.xm-rv p:last-child{margin-bottom:0}' +
+      '.xm-rv b{color:var(--ink,#111)}' +
+      '.xm-rv .xm-sc{font-size:19px}' +
+      '.xm-rv .xm-sc b{color:var(--accent,#6b1723);font-size:22px}' +
+      '.xm-rv a{color:var(--accent,#6b1723);font-weight:650}';
+    document.head.appendChild(css);
+    var box = document.createElement('div');
+    box.className = 'xm-rv'; box.setAttribute('role', 'status');
+    var wrap = document.querySelector('.wrap') || document.body;
+    wrap.insertBefore(box, wrap.firstChild);
+    var here = location.pathname.replace(/\.html$/, '');
+    if (!rec || !rec.answers || typeof rec.answers !== 'object' || String(rec.page || '').replace(/\.html$/, '') !== here) {
+      box.innerHTML = '<h2>No answers to show</h2><p>To see your answers, open them from the <a href="' + esc(back) + '">My quiz answers</a> page.</p>';
+      return;
+    }
+    // This is a copy of a result: no timer, no "Try again", no questions about unanswered items.
+    css.textContent += '.psg .reset,.psg .timer,.psg .clock{display:none!important}';
+    window.confirm = function () { return true; };
+    var shown = [];
+    [].forEach.call(document.querySelectorAll('.psg'), function (p) {
+      var a = rec.answers[p.dataset.p];
+      if (!a || typeof a !== 'object') { p.hidden = true; return; }
+      shown.push(p);
+      p.open = true;
+      [].forEach.call(p.querySelectorAll('.q'), function (q) {
+        var v = a[q.dataset.n];
+        if (v == null) return;
+        var f = q.querySelector('input, select');
+        if (f) { f.value = String(v); return; }
+        [].concat(v).forEach(function (k) {
+          [].forEach.call(q.querySelectorAll('.opt'), function (b) {
+            if (b.dataset.k === String(k) && !b.classList.contains('sel')) b.click();
+          });
+        });
+      });
+      var s = p.querySelector('.submit');
+      if (s && !s.hidden) s.click();
+    });
+    var got = 0, outOf = 0;
+    shown.forEach(function (p) {
+      var m = ((p.querySelector('.score b') || {}).textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+      if (m) { got += +m[1]; outOf += +m[2]; }
+    });
+    var hasScore = typeof rec.score === 'number';
+    box.innerHTML = '<h2>Your answers</h2>' +
+      '<p><b>' + esc(rec.name || '') + '</b>' + (rec.id ? ' (' + esc(rec.id) + ')' : '') +
+      (rec.submitted ? ', submitted ' + esc(when(rec.submitted)) + ' (Taiwan time)' : '') + '.</p>' +
+      '<p class="xm-sc">Score: <b>' + (hasScore ? rec.score + ' / ' + (rec.outOf || outOf) : got + ' / ' + outOf) + '</b></p>' +
+      (hasScore && rec.score !== got ? '<p>Marked again today, these answers score <b>' + got + ' / ' + outOf + '</b>. The quiz may have been corrected since you took it.</p>' : '') +
+      '<p>Under each question you can see your answer, the correct answer and why. This is a copy of your result: nothing here is sent or changed.</p>' +
+      '<p><a href="' + esc(back) + '">&larr; Back to My quiz answers</a></p>';
+    document.title = 'Your answers: ' + document.title;
+    window.scrollTo(0, 0);
+  }
+
+  if (params.has('review')) { review(); return; }
+  if (!params.has('exam')) return;
+
+  var MAX = parseInt(params.get('exam'), 10);
+  if (!(MAX >= 1 && MAX <= 20)) MAX = 3;
+  var CLASS = params.get('c') || (/\/89154\//.test(location.pathname) ? '89154' : '');
+  // Kept per browser, per class and quiz link, for STALE ms (see above).
+  var KEY = 'exam:' + CLASS + ':' + location.pathname + (location.hash || '#all');
 
   // ---------- passages in this exam
   var only = /^#passage-[1-3]$/.test(location.hash) ? document.querySelector(location.hash) : null;
@@ -45,14 +174,10 @@
   // ---------- state (kept in this browser so a reload is recorded, not a fresh start)
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  // code: the answer code; answers: { passage: { question: answer } }, recorded at Submit.
   var state = { started: false, done: false, auto: false, startedAt: null, finishedAt: null, events: [],
-                who: null, session: null, seq: 0 };
+                who: null, session: null, seq: 0, code: null, answers: null };
   var previous = load();
-  function lastActivity(st) {
-    var t = st.finishedAt || st.startedAt || 0;
-    (st.events || []).forEach(function (e) { t = Math.max(t, e.at + (e.ms || 0)); });
-    return t;
-  }
   if (previous && !(Date.now() - lastActivity(previous) < STALE)) {
     previous = null;
     try { localStorage.removeItem(KEY); } catch (e) {}
@@ -63,7 +188,8 @@
   var awayStart = null, blurTimer = null, ignoreUntil = 0, autoSubmitting = false;
 
   // For next-quiz.js: who is taking the quiz, and whether a report is still waiting to be sent.
-  window.examMode = { who: function () { return state.who; }, pending: function () { return !!state.outbox; } };
+  window.examMode = { who: function () { return state.who; }, pending: function () { return !!state.outbox; },
+                      code: function () { return state.code; } };
 
   // ---------- styles
   var css = document.createElement('style');
@@ -94,7 +220,10 @@
     '.xm-report{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:16px;line-height:1.5}' +
     '.xm-report ol{margin:6px 0 0;padding-left:22px}' +
     '.xm-report .xm-ok{color:var(--ok);font-weight:700}' +
-    '.xm-report .xm-bad{color:var(--bad);font-weight:700}';
+    '.xm-report .xm-bad{color:var(--bad);font-weight:700}' +
+    '.xm-code{display:block;margin-top:10px}' +
+    '.xm-code b,.xm-card .xm-code b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.12em;letter-spacing:.06em;color:var(--accent);white-space:nowrap}' +
+    '.xm-code a,.xm-card a{color:var(--accent);font-weight:650}';
   document.head.appendChild(css);
 
   // ---------- helpers
@@ -121,12 +250,52 @@
   }
   function totalAway() { return state.events.reduce(function (a, e) { return a + (e.ms || 0); }, 0); }
   function submitted(p) { var b = p.querySelector('.submit'); return !b || b.hidden; }
-  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function newSession() {
     var a = 'abcdefghijklmnopqrstuvwxyz0123456789', s = '', r = null;
     try { r = crypto.getRandomValues(new Uint8Array(20)); } catch (e) {}
     for (var i = 0; i < 20; i++) s += a[(r ? r[i] : Math.floor(Math.random() * 256)) % 36];
     return s;
+  }
+  // The answer code: 8 characters, a letter first, with no 0/O or 1/I to confuse.
+  // With the student number it shows the student their answers on the My quiz answers page.
+  function newCode() {
+    var first = 'ABCDEFGHJKLMNPQRSTUVWXYZ', rest = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', s = '', r = null;
+    try { r = crypto.getRandomValues(new Uint8Array(8)); } catch (e) {}
+    for (var i = 0; i < 8; i++) {
+      var set = i ? rest : first;
+      s += set[(r ? r[i] : Math.floor(Math.random() * 256)) % set.length];
+    }
+    return s;
+  }
+  // The same student taking the next quiz on this device, within STALE, keeps the same code.
+  function codeFor(id) {
+    var best = null, at = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i), st = null;
+        if (!k || k.indexOf('exam:') !== 0 || k === KEY) continue;
+        try { st = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+        if (!st || !st.code || !st.who || normId(st.who.id) !== normId(id)) continue;
+        var t = lastActivity(st);
+        if (Date.now() - t < STALE && t > at) { best = st.code; at = t; }
+      }
+    } catch (e) {}
+    return best;
+  }
+  // The student's answers in a passage, read when Submit is pressed, before the page marks them:
+  // the word typed or chosen for a blank or a list, the letter(s) or TRUE/FALSE/... for the buttons.
+  var snaps = {};
+  function answersIn(p) {
+    var a = {};
+    [].forEach.call(p.querySelectorAll('.q'), function (q) {
+      var n = q.dataset.n;
+      if (!n) return;
+      var f = q.querySelector('input, select');
+      if (f) { a[n] = String(f.value || '').trim().slice(0, 100); return; }
+      var ks = [].map.call(q.querySelectorAll('.opt.sel'), function (b) { return b.dataset.k; });
+      a[n] = ks.length > 1 ? ks : (ks[0] || '');
+    });
+    return a;
   }
   function scoreOf() {
     var got = 0, out = 0, any = false;
@@ -165,7 +334,8 @@
       departures: state.events.length, awaySec: Math.round(totalAway() / 1000), auto: state.auto,
       started: state.startedAt, finished: state.finishedAt,
       log: state.events.map(function (e) { return clock(e.at) + ' ' + e.kind + ' (' + dur(e.ms) + ')'; }).join('; '),
-      results: results(), device: (navigator.userAgent || '').slice(0, 150)
+      results: results(), device: (navigator.userAgent || '').slice(0, 150),
+      answers: state.answers || null, code: state.code || '', page: location.pathname
     });
     save();
     tries = 0; clearTimeout(retryTimer);
@@ -241,7 +411,14 @@
     if (n) {
       h += '<ol>' + state.events.map(function (e) { return '<li>' + clock(e.at) + ' – ' + e.kind + ' (' + dur(e.ms) + ')</li>'; }).join('') + '</ol>';
     }
+    if (state.done && state.code && state.answers) h += codeNote(state.code, true);
     return h + '</div>';
+  }
+  function codeNote(code, full) {
+    return '<span class="xm-code">Your answer code: <b>' + esc(fmtCode(code)) + '</b>. ' +
+      (full ? 'Write it down or take a photo. With your student number, it shows you these answers again on the ' : 'To see your answers, enter it with your student number on the ') +
+      '<a href="' + esc(MY_ANSWERS + (CLASS ? '?c=' + encodeURIComponent(CLASS) : '')) + '" target="_blank" rel="noopener">My quiz answers</a> page' +
+      (full ? ', on any phone or computer.' : '.') + '</span>';
   }
   function renderReports() {
     active.forEach(function (p) {
@@ -273,6 +450,8 @@
     if (state.done || !active.every(submitted)) return;
     var sc = scoreOf();
     state.done = true; state.finishedAt = Date.now(); state.score = sc.score; state.outOf = sc.outOf;
+    state.answers = {};
+    active.forEach(function (p) { if (snaps[p.dataset.p]) state.answers[p.dataset.p] = snaps[p.dataset.p]; });
     save(); updateBadge(); renderReports();
     send('submitted');
     if (awayStart === null) toResult();            // if submitted while away, back() explains it on return
@@ -284,10 +463,14 @@
     checkDone();
   }
   // Submit works at once, unanswered questions included (no pop-up): the page marks the answers,
-  // then the result is recorded and sent.
+  // then the result is recorded and sent. This listener runs first (capture), so it can read the
+  // answers before the page marks them.
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.submit');
-    if (b) setTimeout(checkDone, 0);
+    if (!b) return;
+    var p = b.closest('.psg');
+    if (p && state.started && !state.done && !b.hidden) snaps[p.dataset.p] = answersIn(p);
+    setTimeout(checkDone, 0);
   }, true);
   // a result re-rendered by the page keeps its record
   new MutationObserver(function () { if (state.started) renderReports(); })
@@ -314,7 +497,9 @@
     var n = state.events.length;
     if (state.done) {
       show('<h2>Your answers were submitted</h2><p class="xm-warn">You left the quiz page ' + n + ' times, so your answers were submitted automatically.</p>' + scoreCard() +
-           '<p>Your result has been sent to your teacher.</p><button type="button">See my result</button>', true, function () {
+           '<p>Your result has been sent to your teacher.</p>' +
+           (state.code && state.answers ? '<p>' + codeNote(state.code, false) + '</p>' : '') +
+           '<button type="button">See my result</button>', true, function () {
         hide(); toResult();
       });
     } else {
@@ -365,6 +550,10 @@
       state.who = { name: nv.slice(0, 80), id: iv.slice(0, 40) };
     }
     if (!state.session) state.session = newSession();
+    if (!state.code) state.code = codeFor(state.who.id) || newCode();
+    // what my-answers/ needs to show this attempt again
+    state.page = location.pathname; state.cls = CLASS; state.test = document.title;
+    state.passage = only ? only.id.replace('passage-', 'Passage ') : 'All passages';
     state.started = true;
     if (!state.startedAt) state.startedAt = Date.now();
     save(); hide(); updateBadge();
@@ -391,6 +580,7 @@
     show('<h2>Already submitted</h2><p>This quiz was submitted on this device at ' + clock(previous.finishedAt || previous.startedAt) +
          ' (Taipei time; left the page ' + previous.events.length + (previous.events.length === 1 ? ' time' : ' times') + ').</p>' +
          (typeof previous.score === 'number' ? '<p class="xm-score">Your score: <b>' + previous.score + ' / ' + previous.outOf + '</b></p>' : '') +
+         (previous.code && previous.answers ? '<p>' + codeNote(previous.code, false) + '</p>' : '') +
          '<p>Ask your teacher if you need to take it again.</p>');
     return;
   }

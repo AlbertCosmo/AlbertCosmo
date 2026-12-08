@@ -109,6 +109,9 @@
   .fmt a{color:var(--accent); text-decoration:none; border-bottom:1px solid currentColor;
          word-break:break-all}
   .fmt a:hover{opacity:.7}
+  .fmt a.btn{color:#fff; border-bottom:0; word-break:normal}
+  .fmt a.btn:hover{opacity:.88}
+  @media (prefers-color-scheme: dark){ .fmt a.btn{color:#141414} }
   .links{display:flex; flex-wrap:wrap; gap:14px; margin-top:4px}
 
   .week{display:grid; grid-template-columns:78px 1fr; gap:22px;
@@ -342,6 +345,12 @@
     <div class="num">07</div>
     <h2>Semester Plan</h2>
     <p class="lead">Eighteen weeks. Anything marked <b>Due</b> is a submission deadline; watch this page rather than your memory.</p>
+
+    <div class="fmt">
+      <h3>My Quiz Answers</h3>
+      <p>After you submit a quiz, your result shows an <b>answer code</b>. Write it down or take a photo. With your student number, it shows you your answers again, with the correct answers and why, on any phone or computer.</p>
+      <a class="btn" href="../my-answers/?c=84202">See my quiz answers</a>
+    </div>
 
     <div class="week">
       <div class="wk">Week 1</div>

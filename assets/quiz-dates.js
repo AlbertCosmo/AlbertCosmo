@@ -12,6 +12,9 @@
  * then open every quiz on any day; ?preview=off ends it. Only a SHA-256 hash of the passphrase is
  * kept here.
  *
+ * Review mode: a quiz page opened with ?review from the My quiz answers page, carrying a student's
+ * own submitted attempt for that page, opens on any day (see exam-mode.js).
+ *
  * This is a deterrent, not a lock: the page source and the audio file are public on GitHub.
  *
  * Load in <head>, before the page's other scripts. To add quizzes, list them in DAYS below.
@@ -33,6 +36,14 @@
   var days = DAYS[path];
   if (!days) return;
   var params = new URLSearchParams(location.search);
+  // Review mode (?review, see exam-mode.js): a student's own submitted attempt, opened from the
+  // My quiz answers page with its record for this page, opens on any day.
+  if (params.has('review')) {
+    try {
+      var rv = JSON.parse(sessionStorage.getItem('exam:review') || 'null');
+      if (rv && rv.answers && String(rv.page || '').replace(/\.html$/, '').replace(/\/+$/, '') === path) return;
+    } catch (e) {}
+  }
   var cls = params.get('c') || DEFAULT_CLASS[path.slice(0, path.lastIndexOf('/') + 1)] || '';
   var day = days[cls] || '';
 

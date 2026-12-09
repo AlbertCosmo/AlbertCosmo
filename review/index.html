@@ -107,7 +107,7 @@
   <a class="back" id="back" href="../">&larr; Back</a>
   <p class="course" id="course">Ming Chuan University &middot; Fall 2026 &middot; Quiz review</p>
   <h1>Review your quiz answers</h1>
-  <p class="lead">Enter your student number to see the answers you submitted in the Week 14 and Week 15 quizzes, next to the correct answers and the explanations.</p>
+  <p class="lead">Enter your student number to see the answers you submitted in the Week 14 and Week 15 quizzes, next to the correct answers and the explanations. If your own answers cannot be found, you will still see the correct answers and the explanations, from the day of your class&rsquo;s quiz.</p>
 
   <form class="who" id="who" autocomplete="off">
     <label>Student number
@@ -143,6 +143,12 @@
     r15: { test:'Reading Quiz, Week 15', label:'Reading quiz', src:'../84202/reading-quiz-15.html', type:'reading' }
   };
   var WEEKS = [ { n:14, quizzes:['r14','l14a','l14b'] }, { n:15, quizzes:['r15'] } ];
+  // Quiz day of each class (Taiwan time). When a student's own answers cannot be found, the correct
+  // answers and explanations are still shown, from that class's quiz day on (never before it).
+  // Week 14 days are the ones in assets/quiz-dates.js; Week 15 is one week later.
+  var WEEK14 = { '84202':'2026-12-08', '44201':'2026-12-09', '19203':'2026-12-11' };
+  var WEEK15 = { '84202':'2026-12-15', '44201':'2026-12-16', '19203':'2026-12-18' };
+  var OPENS = { r14:WEEK14, l14a:WEEK14, l14b:WEEK14, r15:WEEK15 };
   var CLASSES = {
     '84202': { back:'../84202/', text:'Sophomore English (I), class 84202' },
     '44201': { back:'../44201/', text:'Sophomore English (I), class 44201' },
@@ -150,7 +156,8 @@
   };
 
   var params = new URLSearchParams(location.search);
-  var cls = CLASSES[params.get('c')];
+  var clsId = params.get('c') || '';
+  var cls = CLASSES[clsId];
   if (cls){
     var bk = document.getElementById('back');
     bk.href = cls.back; bk.innerHTML = '&larr; Back to ' + cls.text;
@@ -232,8 +239,9 @@
   }
 
   // saved: true when the attempt has the student's answers; mine: that answer (string, array or undefined).
+  // saved === null: answer key only (the student's attempt was not found), so no "Your answer" lines.
   function question(n, qd, res, saved, mine, note){
-    var d = el('div', 'q');
+    var d = el('div', 'q'), keyOnly = saved === null;
     var right = [].concat(qd.a || []);
     if (qd.t === 'gap'){
       var acc = qd.acc || [];
@@ -242,7 +250,7 @@
       var you = !saved ? '<span class="na">not saved for this quiz</span>'
               : mine ? '<span class="' + (res && res.ok ? 'ok' : 'bad') + '">' + esc(mine) + '</span>'
               : '<span class="na">no answer</span>';
-      d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> ' + you));
+      if (!keyOnly) d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> ' + you));
       d.appendChild(el('p', 'line', '<span class="lb">Correct answer:</span> <span class="ok">' + acc[0] + '</span>' +
         (acc.length > 1 ? ' (also accepted: ' + acc.slice(1).join(', ') + ')' : '') + (qd.lim ? ' &middot; word limit: ' + qd.lim : '')));
     } else if (qd.t === 'sel'){
@@ -251,7 +259,7 @@
       var y = !saved ? '<span class="na">not saved for this quiz</span>'
             : mine ? '<span class="' + (res && res.ok ? 'ok' : 'bad') + '">' + name(mine) + '</span>'
             : '<span class="na">no answer</span>';
-      d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> ' + y));
+      if (!keyOnly) d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> ' + y));
       d.appendChild(el('p', 'line', '<span class="lb">Correct answer:</span> <span class="ok">' + name(qd.a) + '</span>'));
     } else {
       d.appendChild(el('p', 'qt', '<span class="qn">' + n + '</span>' + (qd.q || '') + mark(res)));
@@ -267,7 +275,8 @@
           (tag ? '<span class="tag">' + tag + '</span>' : '')));
       });
       d.appendChild(ul);
-      if (!saved) d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> <span class="na">not saved for this quiz</span>'));
+      if (keyOnly) {}
+      else if (!saved) d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> <span class="na">not saved for this quiz</span>'));
       else if (!picked.length) d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> <span class="na">no answer</span>'));
       if (qd.t === 'multi') d.appendChild(el('p', 'line', '<span class="lb">Correct answers:</span> <span class="ok">' + right.join(', ') + '</span>'));
     }
@@ -278,7 +287,7 @@
 
   // ---------- one attempt
   function attempt(key, a, info, id){
-    var quiz = QUIZ[key], saved = !!a.answers, ans = a.answers || {}, res = parseResults(a.results);
+    var quiz = QUIZ[key], saved = a.keyOnly ? null : !!a.answers, ans = a.answers || {}, res = parseResults(a.results);
     var sec = el('section', 'att'); sec.id = id;
     var h2 = info.doc.querySelector('.psg summary h2');
     var title = h2 ? h2.textContent.trim() : '';
@@ -290,9 +299,11 @@
     if (a.auto) meta.push('submitted automatically');
     sec.appendChild(el('p', 'meta', meta.join(' &middot; ')));
     if (typeof a.score === 'number') sec.appendChild(el('p', 'score', 'Your score: ' + a.score + ' / ' + a.outOf));
-    if (!saved) sec.appendChild(el('p', 'note', 'Your chosen answers were not saved for this quiz, because saving them started after you took it. ' +
+    if (a.keyOnly) sec.appendChild(el('p', 'note', 'Your own answers to this quiz were not found, so only the correct answers and the explanations are shown.'));
+    else if (!saved) sec.appendChild(el('p', 'note', 'Your chosen answers were not saved for this quiz, because saving them started after you took it. ' +
       'You can still see which questions you got right, the correct answers and the explanations.'));
-    var cut = quiz.cutNotes && a.submitted && a.submitted < AUDIO_FIXED ? quiz.cutNotes : {};
+    // The cut-off recording: attempts submitted before the fix; with no attempt, class 84202 (its quiz day was 8 December).
+    var cut = quiz.cutNotes && (a.submitted ? a.submitted < AUDIO_FIXED : a.keyOnly && clsId === '84202') ? quiz.cutNotes : {};
 
     if (quiz.type === 'reading'){
       var p = info.data[pass ? pass[1] : '1'] || info.data['1'];
@@ -341,55 +352,92 @@
     var url = REPORT_URL + '?id=' + encodeURIComponent(id) + '&tests=' + encodeURIComponent(tests) + '&t=' + Date.now();
     fetch(url, { cache:'no-store' }).then(function(r){ return r.text(); }).then(function(t){
       var d; try { d = JSON.parse(t); } catch (err) { d = null; }
-      if (!d){ message('The review is not ready yet', 'Your answers cannot be looked up yet. Please try again later, or ask your teacher.'); return; }
-      if (!d.ok){ message('Check your student number', 'Type your student number using letters and numbers only.'); return; }
-      return show(id, d.attempts || []);
-    }).catch(function(){
-      message('Could not reach the records', 'Please check your internet connection and try again.');
+      if (d && !d.ok){ message('Check your student number', 'Type your student number using letters and numbers only.'); return; }
+      return show(id, d ? d.attempts || [] : null);
+    }, function(){ return show(id, null); }).catch(function(){
+      message('Could not load the quizzes', 'Please check your internet connection and try again.');
     }).then(function(){ busy = false; go.disabled = false; go.textContent = 'Show my answers'; });
   });
 
+  // The current time from the web server's Date header; the device clock if there is no answer in 5 s.
+  function now(){
+    return new Promise(function(done){
+      var t = setTimeout(function(){ done(Date.now()); }, 5000);
+      fetch(location.pathname + '?rv=' + Date.now(), { method:'HEAD', cache:'no-store' }).then(function(r){
+        var d = Date.parse(r.headers.get('Date') || '');
+        clearTimeout(t); done(isNaN(d) ? Date.now() : d);
+      }, function(){ clearTimeout(t); done(Date.now()); });
+    });
+  }
+  function nice(ymd){
+    var p = ymd.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' +
+      ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getUTCMonth()];
+  }
+
+  // attempts: the student's records, or null when they could not be looked up.
   function show(id, attempts){
-    if (!attempts.length){
-      message('No quizzes found', 'No submitted Week 14 or Week 15 quizzes were found for student number <b>' + esc(id) + '</b>. ' +
-        'Check that this is the number you typed when you started the quiz. If it is, ask your teacher.');
-      return;
-    }
+    var lookedUp = attempts !== null;
+    attempts = attempts || [];
     var byTest = {};
     Object.keys(QUIZ).forEach(function(k){ byTest[QUIZ[k].test] = k; });
-    var need = {};
-    attempts.forEach(function(a){ var k = byTest[a.test]; if (k) need[k] = true; });
-    var keys = Object.keys(need);
-    return Promise.all(keys.map(page)).then(function(infos){
-      var info = {}; keys.forEach(function(k, i){ info[k] = infos[i]; });
-      out.innerHTML = '';
-      var bar = el('div', 'bar', '<p>Showing the quizzes submitted with student number <b>' + esc(id) + '</b>.</p>');
-      var hideBtn = el('button', 'alt', 'Hide my answers'); hideBtn.type = 'button';
-      hideBtn.addEventListener('click', function(){ out.innerHTML = ''; input.value = ''; input.focus(); window.scrollTo(0, 0); });
-      bar.appendChild(hideBtn); out.appendChild(bar);
-      var nav = el('nav'); out.appendChild(nav);
-      var count = 0;
-      WEEKS.forEach(function(w){
-        var ws = el('div', 'week'); ws.id = 'week-' + w.n;
-        ws.appendChild(el('h2', null, 'Week ' + w.n));
-        var any = false;
-        w.quizzes.forEach(function(k){
-          attempts.filter(function(a){ return a.test === QUIZ[k].test; })
-            .sort(function(x, y){ return (x.submitted || 0) - (y.submitted || 0); })
-            .forEach(function(a, i, list){
+    return now().then(function(t){
+      var today = new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      // What each quiz shows: 'mine' (the student's attempts), 'key' (answer key only) or the day it opens.
+      var plan = {}, need = {};
+      Object.keys(QUIZ).forEach(function(k){
+        var mine = attempts.filter(function(a){ return byTest[a.test] === k; });
+        var day = (OPENS[k] || {})[clsId];
+        if (mine.length) { plan[k] = { mine: mine }; need[k] = true; }
+        else if (day && today >= day) { plan[k] = { key: true }; need[k] = true; }
+        else plan[k] = { day: day || '' };
+      });
+      var keys = Object.keys(need);
+      if (!keys.length){
+        if (!clsId || !cls) message('Use the link on your class page', 'Your answers were not found' + (lookedUp ? ' for student number <b>' + esc(id) + '</b>' : '') +
+          '. Open this review from the link on your class page to see the correct answers.');
+        else message('Nothing to review yet', (lookedUp ? 'No submitted Week 14 or Week 15 quizzes were found for student number <b>' + esc(id) + '</b>. ' : '') +
+          'The correct answers are shown here from the day of your class&rsquo;s quiz.');
+        return;
+      }
+      return Promise.all(keys.map(page)).then(function(infos){
+        var info = {}; keys.forEach(function(k, i){ info[k] = infos[i]; });
+        out.innerHTML = '';
+        var found = attempts.length > 0;
+        var head = found ? 'Showing the quizzes submitted with student number <b>' + esc(id) + '</b>.'
+          : lookedUp ? 'No submitted quizzes were found for student number <b>' + esc(id) + '</b>, so the correct answers and the explanations are shown.'
+          : 'Your own answers cannot be looked up at the moment, so the correct answers and the explanations are shown.';
+        var bar = el('div', 'bar', '<p>' + head + '</p>');
+        var hideBtn = el('button', 'alt', 'Hide my answers'); hideBtn.type = 'button';
+        hideBtn.addEventListener('click', function(){ out.innerHTML = ''; input.value = ''; input.focus(); window.scrollTo(0, 0); });
+        bar.appendChild(hideBtn); out.appendChild(bar);
+        var nav = el('nav'); out.appendChild(nav);
+        var count = 0;
+        WEEKS.forEach(function(w){
+          var ws = el('div', 'week'); ws.id = 'week-' + w.n;
+          ws.appendChild(el('h2', null, 'Week ' + w.n));
+          w.quizzes.forEach(function(k){
+            var pl = plan[k], items = pl.mine ? pl.mine.slice().sort(function(x, y){ return (x.submitted || 0) - (y.submitted || 0); })
+                                     : pl.key ? [{ keyOnly: true, passage: 'Passage 1' }] : [];
+            if (!items.length){
+              ws.appendChild(el('p', 'none', QUIZ[k].label + ': ' + (pl.day ? 'the correct answers will be shown here from ' + nice(pl.day) + ' (Taiwan time).'
+                : 'no submitted quiz was found for this student number.')));
+              return;
+            }
+            items.forEach(function(a, i, list){
               var sid = 'w' + w.n + '-' + k + (list.length > 1 ? '-' + (i + 1) : '');
               ws.appendChild(attempt(k, a, info[k], sid));
               var link = el('a', null, 'Week ' + w.n + ': ' + QUIZ[k].label + (list.length > 1 ? ' (attempt ' + (i + 1) + ')' : ''));
               link.href = '#' + sid; nav.appendChild(link);
-              any = true; count++;
+              count++;
             });
+          });
+          out.appendChild(ws);
         });
-        if (!any) ws.appendChild(el('p', 'none', 'No submitted Week ' + w.n + ' quiz was found for this student number.'));
-        out.appendChild(ws);
+        if (count < 2) nav.remove();
+        var target = location.hash && document.getElementById(location.hash.slice(1));
+        (target || bar).scrollIntoView({ block:'start' });
       });
-      if (count < 2) nav.remove();
-      var target = location.hash && document.getElementById(location.hash.slice(1));
-      (target || bar).scrollIntoView({ block:'start' });
     }).catch(function(){
       message('Could not load the quizzes', 'Please check your internet connection and try again.');
     });

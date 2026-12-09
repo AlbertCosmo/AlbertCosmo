@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quiz Review: Your Answers</title>
+<meta name="description" content="Review your own answers to the Week 14 and Week 15 quizzes, with the correct answers and explanations.">
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#0d0d0d; --mute:#3f3e3b; --faint:#67655f;
+    --rule:#ddd9d3; --accent:#6b1723; --card:#ffffff;
+    --ok:#1f6b3a; --okbg:#e8f3ec; --bad:#b42318; --badbg:#fbeceb; --note:#7a4b00; --notebg:#fbf1dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --ink:#f5f3f0; --mute:#c8c6c2; --faint:#a09e9a;
+           --rule:#343434; --accent:#eb9ba5; --card:#1c1c1c;
+           --ok:#8fd4a6; --okbg:#1b2a20; --bad:#f28b82; --badbg:#2e1b1a; --note:#f0c27a; --notebg:#2b2416; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:20px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans TC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:48px 26px 90px}
+  .back{display:inline-block; margin-bottom:22px; color:var(--accent); text-decoration:none; font-size:17px; font-weight:600}
+  .course{margin:0 0 6px; font-size:15px; color:var(--faint); letter-spacing:.05em; text-transform:uppercase; font-weight:600}
+  h1{margin:0 0 10px; font-size:38px; line-height:1.18; font-weight:650; letter-spacing:-.015em}
+  .lead{margin:0 0 26px; color:var(--mute); font-size:19px}
+
+  form.who{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; margin:0 0 10px; padding:22px 24px;
+           background:var(--card); border:1px solid var(--rule); border-radius:10px}
+  form.who label{flex:1 1 240px; display:flex; flex-direction:column; gap:6px; font-size:16px; font-weight:600; color:var(--mute)}
+  form.who input{font:inherit; font-size:20px; padding:10px 12px; border:1.5px solid var(--rule); border-radius:8px;
+                 background:var(--bg); color:var(--ink); letter-spacing:.04em}
+  form.who input:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+  button{font:inherit; font-size:17px; font-weight:650; padding:11px 22px; border-radius:8px; border:0;
+         background:var(--accent); color:#fff; cursor:pointer}
+  button.alt{background:transparent; color:var(--ink); border:1.5px solid var(--rule)}
+  button:disabled{opacity:.6; cursor:default}
+  @media (prefers-color-scheme: dark){ button:not(.alt){color:#141414} }
+  .fine{margin:0 0 30px; font-size:15.5px; color:var(--faint)}
+
+  .msg{padding:20px 24px; margin:0 0 26px; border:1px solid var(--rule); border-radius:10px; background:var(--card)}
+  .msg h2{margin:0 0 6px; font-size:23px}
+  .msg p{margin:0; color:var(--mute)}
+  .bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:0 0 26px;
+       padding:14px 18px; border-radius:10px; background:var(--card); border:1px solid var(--rule)}
+  .bar p{margin:0; font-size:17px; color:var(--mute)}
+  nav{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 30px}
+  nav a{display:inline-block; padding:7px 15px; border:1.5px solid var(--accent); border-radius:999px;
+        color:var(--accent); text-decoration:none; font-size:15.5px; font-weight:600}
+  nav a:hover{background:var(--accent); color:var(--bg)}
+
+  .week{margin:0 0 50px}
+  .week > h2{margin:0 0 18px; font-size:31px; font-weight:650; padding-bottom:8px; border-bottom:3px solid var(--ink)}
+  .week > .none{color:var(--faint); font-size:17.5px; margin:0}
+  section.att{margin:0 0 44px; scroll-margin-top:16px}
+  section.att > h3{margin:0 0 4px; font-size:25px; font-weight:650; line-height:1.3}
+  .meta{margin:0 0 10px; font-size:16.5px; color:var(--faint)}
+  .score{display:inline-block; margin:0 0 6px; padding:4px 14px; border-radius:999px; background:var(--okbg); color:var(--ok); font-weight:700; font-size:18px}
+  .grp{margin:22px 0 4px; padding-top:14px; border-top:2px solid var(--ink)}
+  .grp h4{margin:0 0 2px; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .grp .ins{margin:0; font-size:16px; color:var(--mute)}
+  .q{padding:16px 0; border-bottom:1px solid var(--rule)}
+  .qt{margin:0 0 8px; font-weight:600}
+  .qn{display:inline-block; min-width:1.6em; color:var(--accent); font-weight:700}
+  .mk{display:inline-block; margin-left:8px; padding:0 9px; border-radius:999px; font-size:15px; font-weight:700; vertical-align:2px}
+  .mk.ok{background:var(--okbg); color:var(--ok)}
+  .mk.bad{background:var(--badbg); color:var(--bad)}
+  .opts{list-style:none; margin:0 0 8px; padding:0}
+  .opts li{display:flex; gap:10px; align-items:baseline; padding:4px 10px; margin:3px 0; border-radius:6px; color:var(--mute); font-size:18px; border:1.5px solid transparent}
+  .opts li .k{flex:0 0 auto; font-weight:700; min-width:1.3em}
+  .opts li .t{flex:1 1 auto}
+  .opts li .tag{flex:0 0 auto; font-size:14px; font-weight:700; letter-spacing:.02em; white-space:nowrap}
+  .opts li.ok{background:var(--okbg); color:var(--ink)}
+  .opts li.ok .k, .opts li.ok .tag{color:var(--ok)}
+  .opts li.mine{border-color:currentColor}
+  .opts li.ok.mine{border-color:var(--ok)}
+  .opts li.bad{background:var(--badbg); color:var(--ink); border-color:var(--bad)}
+  .opts li.bad .k, .opts li.bad .tag{color:var(--bad)}
+  .line{margin:0 0 4px; font-size:18px}
+  .line .lb{color:var(--faint); font-weight:600}
+  .line .ok{color:var(--ok); font-weight:700}
+  .line .bad{color:var(--bad); font-weight:700}
+  .line .na{color:var(--faint); font-style:italic}
+  .ex{margin:6px 0 0; font-size:17.5px; color:var(--mute)}
+  .ex q::before{content:"\201C"} .ex q::after{content:"\201D"}
+  .note{margin:8px 0 0; padding:8px 12px; border-radius:6px; background:var(--notebg); color:var(--note); font-size:16px}
+  details.more{margin:16px 0 0; border:1px solid var(--rule); border-radius:8px; background:var(--card)}
+  details.more > summary{cursor:pointer; padding:10px 14px; font-weight:650; font-size:17px; color:var(--accent)}
+  details.more > div{padding:0 16px 12px; font-size:17.5px; color:var(--mute)}
+  details.more .text p{margin:0 0 12px}
+  details.more .pl{font-weight:700; color:var(--accent); margin-right:6px}
+  .vocab{margin:0; padding:0; list-style:none}
+  .vocab li{padding:6px 0; border-bottom:1px solid var(--rule)}
+  .vocab li b{color:var(--ink)}
+  .vocab li i{color:var(--faint)}
+  @media (max-width:560px){ .wrap{padding:30px 18px 70px} h1{font-size:30px} body{font-size:19px} .week > h2{font-size:26px} }
+  @media print{ form.who, .bar button, nav, .back{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" id="back" href="../">&larr; Back</a>
+  <p class="course" id="course">Ming Chuan University &middot; Fall 2026 &middot; Quiz review</p>
+  <h1>Review your quiz answers</h1>
+  <p class="lead">Enter your student number to see the answers you submitted in the Week 14 and Week 15 quizzes, next to the correct answers and the explanations.</p>
+
+  <form class="who" id="who" autocomplete="off">
+    <label>Student number
+      <input id="sid" name="sid" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="20" required>
+    </label>
+    <button type="submit" id="go">Show my answers</button>
+  </form>
+  <p class="fine">Use the same student number you typed when you started the quiz. Only quizzes submitted with that number are shown. On a shared computer, press <b>Hide my answers</b> when you finish.</p>
+
+  <div id="out" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  // Same receiver as the quizzes (89154/exam-mode.js). It returns only the attempts made with the number entered.
+  var REPORT_URL = window.EXAM_REPORT_URL ||
+    'https://script.google.com/macros/s/AKfycbw08J05Fj9jEsNT01fQOm4RlwwwjFEcPdpp2Gm5_F8ob_O7C_nhyWHHjiWb1T0AAb7w/exec';
+
+  // The end of the listening recordings was cut off until it was restored on 9 December at 11:25 (Taiwan time).
+  // Attempts submitted before then (allowing 10 minutes for the site and browsers to update) get these notes.
+  var AUDIO_FIXED = Date.UTC(2026, 11, 9, 3, 35);
+  var CUT = 'The end of the quiz recording was cut off by mistake when you took this quiz, so you could not hear this part.';
+
+  // Quizzes, matched to the records by their page title. The questions, answers and explanations are
+  // read from the quiz pages themselves, so they always match what the students saw.
+  var QUIZ = {
+    r14: { test:'Reading Quiz, Week 14', label:'Reading quiz', src:'../84202/reading-quiz-14.html', type:'reading' },
+    l14a:{ test:'Listening Quiz, Week 14: Pull the Plug', label:'Listening quiz 1', src:'../44201/listening-quiz-14-1.html', type:'listening',
+           cutNotes:{ 6: CUT } },
+    l14b:{ test:'Listening Quiz, Week 14: Paying Lip Service', label:'Listening quiz 2', src:'../44201/listening-quiz-14-2.html', type:'listening',
+           cutNotes:{ 1: CUT + ' It is the second meaning (B).', 10: CUT } },
+    r15: { test:'Reading Quiz, Week 15', label:'Reading quiz', src:'../84202/reading-quiz-15.html', type:'reading' }
+  };
+  var WEEKS = [ { n:14, quizzes:['r14','l14a','l14b'] }, { n:15, quizzes:['r15'] } ];
+  var CLASSES = {
+    '84202': { back:'../84202/', text:'Sophomore English (I), class 84202' },
+    '44201': { back:'../44201/', text:'Sophomore English (I), class 44201' },
+    '19203': { back:'../19203/', text:'Sophomore English (I), class 19203' }
+  };
+
+  var params = new URLSearchParams(location.search);
+  var cls = CLASSES[params.get('c')];
+  if (cls){
+    var bk = document.getElementById('back');
+    bk.href = cls.back; bk.innerHTML = '&larr; Back to ' + cls.text;
+    document.getElementById('course').innerHTML = cls.text + ' (F26) &middot; Quiz review';
+  }
+
+  var form = document.getElementById('who'), input = document.getElementById('sid'), go = document.getElementById('go');
+  var out = document.getElementById('out');
+
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function normId(v){ var s = String(v).replace(/\s+/g, '').toUpperCase(); return s; }
+  function when(t){
+    try {
+      return new Date(t).toLocaleString('en-GB', { weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Taipei' });
+    } catch (e) { return new Date(t + 8 * 3600000).toISOString().slice(0, 16).replace('T', ' '); }
+  }
+  function message(title, text){ out.innerHTML = '<div class="msg" role="alert"><h2>' + title + '</h2><p>' + text + '</p></div>'; }
+
+  // ---------- quiz pages
+  // Read `var NAME = {...}` or `[...]` from a quiz page's script (skipping brackets inside strings).
+  function grab(src, name){
+    var m = new RegExp('var\\s+' + name + '\\s*=\\s*([\\[{])').exec(src);
+    if (!m) return null;
+    var open = m[1], close = open === '{' ? '}' : ']', i = m.index + m[0].length - 1, d = 0, q = null;
+    for (var k = i; k < src.length; k++){
+      var c = src[k];
+      if (q){ if (c === '\\') k++; else if (c === q) q = null; continue; }
+      if (c === '"' || c === "'"){ q = c; continue; }
+      if (c === open) d++;
+      else if (c === close && --d === 0)
+        return new Function('TFNG_GUIDE', 'YNG_GUIDE', 'return (' + src.slice(i, k + 1) + ');')('', '');
+    }
+    return null;
+  }
+  var pages = {};
+  function page(key){
+    if (!pages[key]) pages[key] = fetch(QUIZ[key].src, { cache:'no-cache' }).then(function(r){
+      if (!r.ok) throw new Error('page ' + r.status);
+      return r.text();
+    }).then(function(html){
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var scripts = [].map.call(doc.querySelectorAll('script:not([src])'), function(s){ return s.textContent; }).join('\n');
+      var info = { doc:doc };
+      if (QUIZ[key].type === 'reading'){
+        info.data = grab(scripts, 'DATA');
+        if (!info.data) throw new Error('no data');
+      } else {
+        info.qs = grab(scripts, 'QS'); info.groups = grab(scripts, 'GROUPS') || []; info.starts = grab(scripts, 'starts');
+        if (!info.qs) throw new Error('no data');
+      }
+      return info;
+    });
+    return pages[key];
+  }
+
+  // ---------- one question
+  var ABCD = 'ABCDEF';
+  // "1 ✓, 2 ✗, 3 1/2" -> { 1:{ok:true}, 2:{ok:false}, 3:{ok:false, part:'1/2'} }
+  function parseResults(s){
+    var r = {};
+    String(s || '').split(/\s*,\s*/).forEach(function(x){
+      var m = /^(\d+)\s+(.+)$/.exec(x.trim()); if (!m) return;
+      var v = m[2].trim(), part = /^(\d+)\/(\d+)$/.exec(v);
+      r[m[1]] = part ? { ok: part[1] === part[2], part: v } : { ok: v === '✓' };
+    });
+    return r;
+  }
+  function keysOf(qd){
+    if (qd.t === 'tf') return ['TRUE', 'FALSE'];
+    if (qd.t === 'tfng') return ['TRUE', 'FALSE', 'NOT GIVEN'];
+    if (qd.t === 'yng') return ['YES', 'NO', 'NOT GIVEN'];
+    return (qd.o || []).map(function(_, j){ return ABCD[j]; });
+  }
+  function mark(res){
+    if (!res) return '';
+    if (res.part) return '<span class="mk ' + (res.ok ? 'ok' : 'bad') + '">' + res.part.replace('/', ' / ') + ' marks</span>';
+    return res.ok ? '<span class="mk ok">&#10003; Correct</span>' : '<span class="mk bad">&#10007; Incorrect</span>';
+  }
+
+  // saved: true when the attempt has the student's answers; mine: that answer (string, array or undefined).
+  function question(n, qd, res, saved, mine, note){
+    var d = el('div', 'q');
+    var right = [].concat(qd.a || []);
+    if (qd.t === 'gap'){
+      var acc = qd.acc || [];
+      var post = qd.post || '', sep = /^(\s|[.,;:!?)’”"]|&rdquo;|&rsquo;)/.test(post) ? '' : ' ';
+      d.appendChild(el('p', 'qt', '<span class="qn">' + n + '</span>' + qd.pre + ' ______' + sep + post + mark(res)));
+      var you = !saved ? '<span class="na">not saved for this quiz</span>'
+              : mine ? '<span class="' + (res && res.ok ? 'ok' : 'bad') + '">' + esc(mine) + '</span>'
+              : '<span class="na">no answer</span>';
+      d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> ' + you));
+      d.appendChild(el('p', 'line', '<span class="lb">Correct answer:</span> <span class="ok">' + acc[0] + '</span>' +
+        (acc.length > 1 ? ' (also accepted: ' + acc.slice(1).join(', ') + ')' : '') + (qd.lim ? ' &middot; word limit: ' + qd.lim : '')));
+    } else if (qd.t === 'sel'){
+      d.appendChild(el('p', 'qt', '<span class="qn">' + n + '</span>' + (qd.q || '') + mark(res)));
+      var name = function(k){ var it = (qd.list || []).filter(function(x){ return x[0] === k; })[0]; return esc(k) + (it ? ' ' + it[1] : ''); };
+      var y = !saved ? '<span class="na">not saved for this quiz</span>'
+            : mine ? '<span class="' + (res && res.ok ? 'ok' : 'bad') + '">' + name(mine) + '</span>'
+            : '<span class="na">no answer</span>';
+      d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> ' + y));
+      d.appendChild(el('p', 'line', '<span class="lb">Correct answer:</span> <span class="ok">' + name(qd.a) + '</span>'));
+    } else {
+      d.appendChild(el('p', 'qt', '<span class="qn">' + n + '</span>' + (qd.q || '') + mark(res)));
+      var picked = saved ? [].concat(mine || []) : [];
+      var ul = el('ul', 'opts');
+      keysOf(qd).forEach(function(k, j){
+        var isRight = right.indexOf(k) > -1, isMine = picked.indexOf(k) > -1;
+        var c = isRight ? 'ok' : isMine ? 'bad' : '';
+        if (isMine) c += ' mine';
+        var tag = isRight && isMine ? 'Your answer &#10003;' : isRight ? 'Correct answer' : isMine ? 'Your answer &#10007;' : '';
+        ul.appendChild(el('li', c.trim() || null,
+          '<span class="k">' + k + '</span><span class="t">' + (qd.o && qd.t !== 'tf' && qd.t !== 'tfng' && qd.t !== 'yng' ? qd.o[j] : '') + '</span>' +
+          (tag ? '<span class="tag">' + tag + '</span>' : '')));
+      });
+      d.appendChild(ul);
+      if (!saved) d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> <span class="na">not saved for this quiz</span>'));
+      else if (!picked.length) d.appendChild(el('p', 'line', '<span class="lb">Your answer:</span> <span class="na">no answer</span>'));
+      if (qd.t === 'multi') d.appendChild(el('p', 'line', '<span class="lb">Correct answers:</span> <span class="ok">' + right.join(', ') + '</span>'));
+    }
+    if (qd.ex) d.appendChild(el('p', 'ex', qd.ex));
+    if (note) d.appendChild(el('p', 'note', note));
+    return d;
+  }
+
+  // ---------- one attempt
+  function attempt(key, a, info, id){
+    var quiz = QUIZ[key], saved = !!a.answers, ans = a.answers || {}, res = parseResults(a.results);
+    var sec = el('section', 'att'); sec.id = id;
+    var h2 = info.doc.querySelector('.psg summary h2');
+    var title = h2 ? h2.textContent.trim() : '';
+    var pass = /^Passage (\d)$/.exec(a.passage || '');
+    sec.appendChild(el('h3', null, quiz.label + (title ? ': <i>' + esc(title) + '</i>' : '')));
+    var meta = [];
+    if (a.submitted) meta.push('Submitted ' + when(a.submitted) + ' (Taiwan time)');
+    if (a.cls) meta.push('class ' + esc(a.cls));
+    if (a.auto) meta.push('submitted automatically');
+    sec.appendChild(el('p', 'meta', meta.join(' &middot; ')));
+    if (typeof a.score === 'number') sec.appendChild(el('p', 'score', 'Your score: ' + a.score + ' / ' + a.outOf));
+    if (!saved) sec.appendChild(el('p', 'note', 'Your chosen answers were not saved for this quiz, because saving them started after you took it. ' +
+      'You can still see which questions you got right, the correct answers and the explanations.'));
+    var cut = quiz.cutNotes && a.submitted && a.submitted < AUDIO_FIXED ? quiz.cutNotes : {};
+
+    if (quiz.type === 'reading'){
+      var p = info.data[pass ? pass[1] : '1'] || info.data['1'];
+      p.groups.forEach(function(g){
+        var gr = el('div', 'grp'); gr.appendChild(el('h4', null, g.h)); gr.appendChild(el('p', 'ins', g.ins));
+        if (g.list){ gr.appendChild(el('p', 'ins', g.list.map(function(it){ return '<b>' + it[0] + '</b> ' + it[1]; }).join('<br>'))); }
+        sec.appendChild(gr);
+        g.qs.forEach(function(qd){ sec.appendChild(question(qd.n, qd, res[qd.n], saved, ans[qd.n], cut[qd.n])); });
+      });
+      var psg = info.doc.querySelector('#passage-' + (pass ? pass[1] : '1') + ' .text') || info.doc.querySelector('.psg .text');
+      if (psg){
+        var dt = el('details', 'more'); dt.appendChild(el('summary', null, 'Read the passage again'));
+        var dv = el('div', 'text'); dv.innerHTML = psg.innerHTML; dt.appendChild(dv); sec.appendChild(dt);
+      }
+      if (p.vocab && p.vocab.length){
+        var dv2 = el('details', 'more'); dv2.appendChild(el('summary', null, 'Key vocabulary'));
+        var ul = el('ul', 'vocab');
+        p.vocab.forEach(function(v){ ul.appendChild(el('li', null, '<b>' + v[0] + '</b> <i>(' + v[1] + ')</i>: ' + v[2] + (v[3] ? ' &ldquo;' + v[3] + '&rdquo;' : ''))); });
+        var w = el('div'); w.appendChild(ul); dv2.appendChild(w); sec.appendChild(dv2);
+      }
+    } else {
+      var starts = info.starts || [], gi = 0, last = null;
+      info.qs.forEach(function(qd, i){
+        var newGroup = starts.length ? starts.indexOf(i) > -1 : qd.t !== last;
+        if (newGroup && info.groups[gi]){
+          var gr = el('div', 'grp'); gr.appendChild(el('h4', null, info.groups[gi][0])); gr.appendChild(el('p', 'ins', info.groups[gi][1])); sec.appendChild(gr);
+          gi++;
+        }
+        last = qd.t;
+        sec.appendChild(question(i + 1, qd, res[i + 1], saved, ans[i + 1], cut[i + 1]));
+      });
+    }
+    return sec;
+  }
+
+  // ---------- look up and show
+  var busy = false;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (busy) return;
+    var id = normId(input.value);
+    if (!/^[A-Z0-9-]{3,20}$/.test(id)){ message('Check your student number', 'Type your student number using letters and numbers only.'); input.focus(); return; }
+    busy = true; go.disabled = true; go.textContent = 'Looking…';
+    out.innerHTML = '<p class="fine">Looking for your quizzes&hellip;</p>';
+    var tests = Object.keys(QUIZ).map(function(k){ return QUIZ[k].test; }).join('|');
+    var url = REPORT_URL + '?id=' + encodeURIComponent(id) + '&tests=' + encodeURIComponent(tests) + '&t=' + Date.now();
+    fetch(url, { cache:'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+      var d; try { d = JSON.parse(t); } catch (err) { d = null; }
+      if (!d){ message('The review is not ready yet', 'Your answers cannot be looked up yet. Please try again later, or ask your teacher.'); return; }
+      if (!d.ok){ message('Check your student number', 'Type your student number using letters and numbers only.'); return; }
+      return show(id, d.attempts || []);
+    }).catch(function(){
+      message('Could not reach the records', 'Please check your internet connection and try again.');
+    }).then(function(){ busy = false; go.disabled = false; go.textContent = 'Show my answers'; });
+  });
+
+  function show(id, attempts){
+    if (!attempts.length){
+      message('No quizzes found', 'No submitted Week 14 or Week 15 quizzes were found for student number <b>' + esc(id) + '</b>. ' +
+        'Check that this is the number you typed when you started the quiz. If it is, ask your teacher.');
+      return;
+    }
+    var byTest = {};
+    Object.keys(QUIZ).forEach(function(k){ byTest[QUIZ[k].test] = k; });
+    var need = {};
+    attempts.forEach(function(a){ var k = byTest[a.test]; if (k) need[k] = true; });
+    var keys = Object.keys(need);
+    return Promise.all(keys.map(page)).then(function(infos){
+      var info = {}; keys.forEach(function(k, i){ info[k] = infos[i]; });
+      out.innerHTML = '';
+      var bar = el('div', 'bar', '<p>Showing the quizzes submitted with student number <b>' + esc(id) + '</b>.</p>');
+      var hideBtn = el('button', 'alt', 'Hide my answers'); hideBtn.type = 'button';
+      hideBtn.addEventListener('click', function(){ out.innerHTML = ''; input.value = ''; input.focus(); window.scrollTo(0, 0); });
+      bar.appendChild(hideBtn); out.appendChild(bar);
+      var nav = el('nav'); out.appendChild(nav);
+      var count = 0;
+      WEEKS.forEach(function(w){
+        var ws = el('div', 'week'); ws.id = 'week-' + w.n;
+        ws.appendChild(el('h2', null, 'Week ' + w.n));
+        var any = false;
+        w.quizzes.forEach(function(k){
+          attempts.filter(function(a){ return a.test === QUIZ[k].test; })
+            .sort(function(x, y){ return (x.submitted || 0) - (y.submitted || 0); })
+            .forEach(function(a, i, list){
+              var sid = 'w' + w.n + '-' + k + (list.length > 1 ? '-' + (i + 1) : '');
+              ws.appendChild(attempt(k, a, info[k], sid));
+              var link = el('a', null, 'Week ' + w.n + ': ' + QUIZ[k].label + (list.length > 1 ? ' (attempt ' + (i + 1) + ')' : ''));
+              link.href = '#' + sid; nav.appendChild(link);
+              any = true; count++;
+            });
+        });
+        if (!any) ws.appendChild(el('p', 'none', 'No submitted Week ' + w.n + ' quiz was found for this student number.'));
+        out.appendChild(ws);
+      });
+      if (count < 2) nav.remove();
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      (target || bar).scrollIntoView({ block:'start' });
+    }).catch(function(){
+      message('Could not load the quizzes', 'Please check your internet connection and try again.');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -149,6 +149,29 @@
     });
     return r.join(', ');
   }
+  // The student's own answers in one passage, read just before the page marks them (marking clears the
+  // selection): { "1": "B", "2": ["A", "C"], "7": "lazy" }. Unanswered questions are left out.
+  // These are kept in the Sheet, so students can review them later on the review page.
+  function answersIn(p) {
+    var a = {};
+    p.querySelectorAll('.q').forEach(function (q) {
+      var n = q.dataset.n; if (!n) return;
+      var inp = q.querySelector('input[type="text"],input:not([type])'), sel = q.querySelector('select');
+      if (inp) { var v = inp.value.replace(/\s+/g, ' ').trim().slice(0, 60); if (v) a[n] = v; return; }
+      if (sel) { if (sel.value) a[n] = sel.value; return; }
+      var k = [].map.call(q.querySelectorAll('.opt.sel'), function (b) { return b.dataset.k; });
+      if (!k.length) return;
+      a[n] = (q.qd && q.qd.t === 'multi') ? k.sort() : k[0];
+    });
+    return a;
+  }
+  function keepAnswers(p) {
+    if (!state.started || state.done || !p || active.indexOf(p) < 0) return;
+    var a = answersIn(p);
+    state.answers = state.answers || {};
+    Object.keys(a).forEach(function (n) { state.answers[n] = a[n]; });
+    save();
+  }
   // ---------- reports to the Sheet
   // Each attempt has its own random session id and its own row, so students never overwrite each other.
   // When a whole room submits at once Google may be busy, so a report is retried until the receiver
@@ -165,7 +188,7 @@
       departures: state.events.length, awaySec: Math.round(totalAway() / 1000), auto: state.auto,
       started: state.startedAt, finished: state.finishedAt,
       log: state.events.map(function (e) { return clock(e.at) + ' ' + e.kind + ' (' + dur(e.ms) + ')'; }).join('; '),
-      results: results(), device: (navigator.userAgent || '').slice(0, 150)
+      results: results(), answers: state.answers || null, device: (navigator.userAgent || '').slice(0, 150)
     });
     save();
     tries = 0; clearTimeout(retryTimer);
@@ -284,10 +307,10 @@
     checkDone();
   }
   // Submit works at once, unanswered questions included (no pop-up): the page marks the answers,
-  // then the result is recorded and sent.
+  // then the result is recorded and sent. This runs first (capture), so the answers are read before marking.
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.submit');
-    if (b) setTimeout(checkDone, 0);
+    if (b) { keepAnswers(b.closest('.psg')); setTimeout(checkDone, 0); }
   }, true);
   // a result re-rendered by the page keeps its record
   new MutationObserver(function () { if (state.started) renderReports(); })

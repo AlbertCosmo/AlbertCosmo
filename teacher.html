@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Final Exam: Teacher</title>
+<title>Teacher</title>
 <style>
   :root{
     --bg:#fbfaf8; --ink:#0d0d0d; --mute:#3f3e3b; --faint:#67655f;
@@ -79,7 +79,7 @@
 <body>
 <div class="wrap">
   <section id="login" class="panel login">
-    <h1>Final exam: teacher</h1>
+    <h1>Teacher</h1>
     <form id="lf" autocomplete="off">
       <label>Teacher passphrase<input type="password" id="pass" autocomplete="current-password"></label>
       <p class="err" id="lerr" hidden></p>
@@ -133,7 +133,7 @@
   </section>
 </div>
 
-<script src="config.js?v=20261211"></script>
+<script src="final/config.js?v=20261211"></script>
 <script>
 (function () {
   'use strict';
@@ -213,7 +213,7 @@
     $('#login').hidden = true; $('#main').hidden = false;
     $('#title').textContent = r.title || 'Final exam';
     $('#sub').innerHTML = 'Exam <b>' + esc(r.exam || '(none)') + '</b>' + (r.build ? ' &middot; build ' + esc(r.build) : '') +
-      ' &middot; <a href="./' + '" target="_blank" rel="noopener">student page</a>';
+      ' &middot; <a href="final/" target="_blank" rel="noopener">student page</a>';
     var al = [];
     if (r.exErr) al.push(esc(r.exErr));
     if (!r.keySet) al.push('No Exam key in the Settings tab: students cannot open the exam.');
@@ -333,7 +333,7 @@
     if (!data) return;
     var d = document.createElement('div');
     d.className = 'big';
-    d.innerHTML = '<div class="l">Exam PIN</div><div class="p">' + esc(data.pin || '–') + '</div><div class="u">' + esc(location.host + location.pathname.replace(/teacher\.html$/, '')) + '</div>';
+    d.innerHTML = '<div class="l">Exam PIN</div><div class="p">' + esc(data.pin || '–') + '</div><div class="u">' + esc(location.host + location.pathname.replace(/teacher\.html$/, '') + 'final/') + '</div>';
     d.addEventListener('click', function () { d.remove(); });
     document.body.appendChild(d);
   });

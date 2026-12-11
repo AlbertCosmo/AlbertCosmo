@@ -104,7 +104,7 @@ let PIN = '', tp;
 try {
   await step('teacher page: passphrase, new PIN', async () => {
     tp = await newPage('teacher');
-    await tp.goto(`${srv.siteUrl}/final/teacher.html`);
+    await tp.goto(`${srv.siteUrl}/teacher.html`);
     await tp.fill('#pass', 'wrong');
     await tp.click('#lf button');
     await tp.waitForSelector('#lerr:not([hidden])');

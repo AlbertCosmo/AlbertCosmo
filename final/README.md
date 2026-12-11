@@ -4,7 +4,7 @@ One page for the whole final exam: reading and listening are sections of the sam
 Students move between them freely and submit once at the end; they then see their score.
 
 - Student page: `https://albertcosmo.github.io/final/` (add `?c=84202` to show and record the class)
-- Teacher page: `https://albertcosmo.github.io/final/teacher.html`
+- Teacher page: `https://albertcosmo.github.io/teacher.html` (at the site root, so it can hold other teacher tools later)
 
 What a student does:
 
@@ -140,7 +140,7 @@ Typed answers are compared without regard to capitals, accents, punctuation, ext
 
 ## How it works, and what it protects
 
-- `index.html` and `exam.js`: the student page. `teacher.html`: the teacher page. `config.js`: the server address. `final-exam.gs`: the server (Apps Script). `tools/build.mjs`: builds an exam. `exams/<name>/`: the built exams.
+- `index.html` and `exam.js`: the student page. `../teacher.html`: the teacher page. `config.js`: the server address. `final-exam.gs`: the server (Apps Script). `tools/build.mjs`: builds an exam. `exams/<name>/`: the built exams.
 - The clock and the answers live on the server, which is what makes pausing and moving computers possible.
 - The papers are encrypted (AES-256-GCM). The server gives a student the key to their own version only, after the PIN. Before the PIN, nobody can read the questions, even from the website's files.
 - The correct answers never reach the students' computers: the server marks the exam. The answer file on the website holds only keyed hashes of the answers, useless without the Exam key.

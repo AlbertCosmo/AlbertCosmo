@@ -1,5 +1,5 @@
 /**
- * Final exam server (Google Apps Script) for final/index.html (students) and final/teacher.html (teacher).
+ * Final exam server (Google Apps Script) for final/index.html (students) and teacher.html at the site root (teacher).
  *
  * It keeps one row per student in the Attempts tab: the version they were given, their answers (saved every
  * few seconds), their clock, and their score. The clock runs on this server, so the teacher can pause it,

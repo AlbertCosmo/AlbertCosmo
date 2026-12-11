@@ -1,0 +1,1091 @@
+{
+ "exam": "demo",
+ "title": "Final Exam: Practice Run",
+ "minutes": 30,
+ "versions": {
+  "A": {
+   "sections": [
+    {
+     "title": "Reading",
+     "kind": "reading",
+     "intro": "<p>Read the passage and answer questions 1–10.</p>",
+     "parts": [
+      {
+       "label": "Passage",
+       "title": "Behind the perfect picture",
+       "text": "<p><span class=\"pl\">A</span>Scroll through any social media app and you will see hundreds of faces that look almost perfect. They have smooth skin, bright eyes, white teeth and not a single spot. Very few of these pictures show what people really look like. Many have been changed with editing apps or with filters that work in real time, so the changes happen before the photo is even taken.</p>\n          <p><span class=\"pl\">B</span>Editing photos is not new. Fashion magazines have changed pictures of models for decades, and professional photographers have always chosen the best light and the best angle. What has changed is who does the editing. Today, almost anyone with a smartphone can make their face thinner or their eyes larger in a few seconds. Then they can share the result with thousands of people.</p>\n          <p><span class=\"pl\">C</span>Many young people say that these images affect how they feel about themselves. When we look at other people’s photos, we naturally compare ourselves with them. If the photos are edited, the comparison is not fair, because we are comparing our real face with someone else’s improved one. Some users even begin to prefer their filtered face to the one they see in the mirror. Doctors have reported patients who bring edited selfies to a clinic and ask to look like them in real life.</p>\n          <p><span class=\"pl\">D</span>Some governments have tried to deal with the problem. Since 2017, France has required commercial photos to carry a label if a model’s body shape has been made thinner or larger. In 2022, Norway went further. Now, advertisers and influencers who are paid to promote products must show a label when a body in an advertisement has been changed. Supporters say that labels remind viewers that what they are seeing is not real. Critics reply that a small label is easy to miss, and that most edited images are not advertisements at all.</p>\n          <p><span class=\"pl\">E</span>Not everyone in the fashion world is happy with the perfect image either. Some models have spoken publicly about how much work goes into a single photograph. It needs a team of make-up artists and stylists, hours of lighting, and then digital changes afterwards. They point out that even they do not look like their own pictures. A few brands now promise not to retouch the bodies of the models in their advertisements.</p>\n          <p><span class=\"pl\">F</span>Experts suggest a few simple habits for healthier scrolling. First, remember that a photo is a choice, not a fact: someone chose what to show and what to hide. Second, notice how you feel after using an app; if you often feel worse, you can unfollow accounts that make you anxious. Finally, follow people who post unedited pictures. Seeing ordinary skin and ordinary bodies more often can help us accept our own.</p>",
+       "groups": [
+        {
+         "h": "Questions 1–2",
+         "ins": "Choose the correct answer: A, B, C or D.",
+         "qs": [
+          {
+           "n": 1,
+           "t": "mcq",
+           "q": "Paragraph A: What do some filters do?",
+           "o": [
+            "They make faces look older.",
+            "They change the photo before you take it.",
+            "They work only for famous people.",
+            "They cost more than editing apps."
+           ],
+           "a": "B",
+           "ex": "Paragraph A: <q>the changes happen before the photo is even taken</q>."
+          },
+          {
+           "n": 2,
+           "t": "mcq",
+           "q": "Paragraph C: Why is it <i>not fair</i> to compare ourselves with edited photos?",
+           "o": [
+            "Other people have better phones.",
+            "We look at too many photos.",
+            "We compare our real face with a changed, better-looking face.",
+            "Edited photos always show models."
+           ],
+           "a": "C",
+           "ex": "Paragraph C: <q>we are comparing our real face with someone else’s improved one</q>. <i>Improved</i> = changed to look better."
+          }
+         ]
+        },
+        {
+         "h": "Questions 3–6",
+         "ins": "Read each sentence. Choose <b>TRUE</b> if the passage says the same thing. Choose <b>FALSE</b> if the passage says something different.",
+         "qs": [
+          {
+           "n": 3,
+           "t": "tf",
+           "q": "Editing photos is something new.",
+           "a": "FALSE",
+           "ex": "Paragraph B: <q>Editing photos is not new.</q> Magazines have done it for decades."
+          },
+          {
+           "n": 4,
+           "t": "tf",
+           "q": "France made its label rule before Norway did.",
+           "a": "TRUE",
+           "ex": "Paragraph D: France <q>Since 2017</q>; Norway <q>In 2022</q>. 2017 is before 2022."
+          },
+          {
+           "n": 5,
+           "t": "tf",
+           "q": "In Norway, only companies must use the label.",
+           "a": "FALSE",
+           "ex": "Paragraph D: <q>advertisers and influencers</q> must use it. Influencers are people, not companies, so <i>only companies</i> is wrong."
+          },
+          {
+           "n": 6,
+           "t": "tf",
+           "q": "Critics say that a small label is easy to miss.",
+           "a": "TRUE",
+           "ex": "Paragraph D: <q>Critics reply that a small label is easy to miss</q>."
+          }
+         ],
+         "guide": "TF"
+        },
+        {
+         "h": "Questions 7–10",
+         "ins": "Fill in each blank with <b>ONE WORD</b> from the passage.",
+         "qs": [
+          {
+           "n": 7,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Paragraph B: Today, almost anyone with a",
+           "post": "can make their face thinner in a few seconds.",
+           "acc": [
+            "smartphone",
+            "smartphones",
+            "smart-phone"
+           ],
+           "ex": "Paragraph B: <q>almost anyone with a smartphone</q>."
+          },
+          {
+           "n": 8,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Paragraph C: Some patients bring edited",
+           "post": "to a clinic and ask to look like them.",
+           "acc": [
+            "selfies",
+            "selfie"
+           ],
+           "ex": "Paragraph C: <q>patients who bring edited selfies to a clinic</q>."
+          },
+          {
+           "n": 9,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Paragraph E: One photograph needs a team of make-up artists and",
+           "post": ".",
+           "acc": [
+            "stylists",
+            "stylist"
+           ],
+           "ex": "Paragraph E: <q>a team of make-up artists and stylists</q>."
+          },
+          {
+           "n": 10,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Paragraph F: If an app often makes you feel worse, you can",
+           "post": "the accounts that make you anxious.",
+           "acc": [
+            "unfollow"
+           ],
+           "ex": "Paragraph F: <q>you can unfollow accounts that make you anxious</q>. <i>Unfollow</i> = stop following."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Listening",
+     "kind": "listening",
+     "intro": "<p>Listen to the recording and answer questions 11–20. You can play it as often as you need.</p>",
+     "parts": [
+      {
+       "label": "Recording",
+       "title": "Dead Giveaway",
+       "audio": {
+        "src": "../../../assets/audio/dead-giveaway.mp3",
+        "label": "Listen: Dead Giveaway"
+       },
+       "groups": [
+        {
+         "h": "Questions 11–12",
+         "ins": "Choose the correct answer: A, B, C or D.",
+         "qs": [
+          {
+           "n": 11,
+           "t": "mcq",
+           "q": "What does “a dead giveaway” mean?",
+           "o": [
+            "A free gift from a shop",
+            "A piece of sad news",
+            "Something that clearly shows the truth",
+            "A secret that nobody knows"
+           ],
+           "a": "C",
+           "ex": "A dead giveaway is something that clearly shows the truth about something."
+          },
+          {
+           "n": 12,
+           "t": "mcq",
+           "q": "Which one is a dead giveaway?",
+           "o": [
+            "A boy says, “I didn’t eat the chocolate,” but he has chocolate on his face.",
+            "A girl eats lunch at twelve o’clock.",
+            "A man reads a book on the train.",
+            "A woman is late because of heavy traffic."
+           ],
+           "a": "A",
+           "ex": "The chocolate on his face clearly shows the truth: he ate it."
+          }
+         ]
+        },
+        {
+         "h": "Questions 13–16",
+         "ins": "Choose <b>TRUE</b> or <b>FALSE</b>.",
+         "guide": "<p><b>TRUE</b> = the recording says the same thing.</p><p><b>FALSE</b> = the recording says something different.</p>",
+         "qs": [
+          {
+           "n": 13,
+           "t": "tf",
+           "q": "Bob usually wears a suit to work.",
+           "a": "FALSE",
+           "ex": "Bob usually wears shorts and sneakers. That is why his suit today is a surprise."
+          },
+          {
+           "n": 14,
+           "t": "tf",
+           "q": "In “dead giveaway”, the word “dead” means “totally” or “completely”.",
+           "a": "TRUE",
+           "ex": "Here <i>dead</i> has nothing to do with dying. It means <i>totally</i> or <i>completely</i>."
+          },
+          {
+           "n": 15,
+           "t": "tf",
+           "q": "A dead giveaway hides the truth.",
+           "a": "FALSE",
+           "ex": "It does the opposite: it clearly <i>shows</i> the truth."
+          },
+          {
+           "n": 16,
+           "t": "tf",
+           "q": "We say “dead giveaway” when one clue makes a secret easy to see.",
+           "a": "TRUE",
+           "ex": "One clue, Bob’s suit, makes his secret easy to see: he has a job interview."
+          }
+         ]
+        },
+        {
+         "h": "Questions 17–20",
+         "ins": "Fill in each blank with a word from the word box. You will not use every word.",
+         "words": [
+          "accounting",
+          "boots",
+          "interview",
+          "meeting",
+          "sneakers",
+          "suit"
+         ],
+         "qs": [
+          {
+           "n": 17,
+           "t": "box",
+           "pre": "Bob works in the",
+           "post": "department.",
+           "a": "accounting",
+           "ex": "Bob is from accounting."
+          },
+          {
+           "n": 18,
+           "t": "box",
+           "pre": "Bob usually wears shorts and",
+           "post": ".",
+           "a": "sneakers",
+           "ex": "His usual clothes are shorts and sneakers."
+          },
+          {
+           "n": 19,
+           "t": "box",
+           "pre": "Today, Bob is wearing a",
+           "post": ".",
+           "a": "suit",
+           "ex": "Today he is wearing a suit, which is very different from his usual clothes."
+          },
+          {
+           "n": 20,
+           "t": "box",
+           "pre": "Bob’s clothes show that he has a job",
+           "post": ".",
+           "a": "interview",
+           "ex": "The suit is a dead giveaway: Bob has a job interview."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "B": {
+   "sections": [
+    {
+     "title": "Reading",
+     "kind": "reading",
+     "intro": "<p>Read the passage and answer questions 1–10.</p>",
+     "parts": [
+      {
+       "label": "Passage",
+       "title": "Behind the perfect picture",
+       "text": "<p><span class=\"pl\">A</span>Scroll through any social media app and you will see hundreds of faces that look almost perfect. They have smooth skin, bright eyes, white teeth and not a single spot. Very few of these pictures show what people really look like. Many have been changed with editing apps or with filters that work in real time, so the changes happen before the photo is even taken.</p>\n          <p><span class=\"pl\">B</span>Editing photos is not new. Fashion magazines have changed pictures of models for decades, and professional photographers have always chosen the best light and the best angle. What has changed is who does the editing. Today, almost anyone with a smartphone can make their face thinner or their eyes larger in a few seconds. Then they can share the result with thousands of people.</p>\n          <p><span class=\"pl\">C</span>Many young people say that these images affect how they feel about themselves. When we look at other people’s photos, we naturally compare ourselves with them. If the photos are edited, the comparison is not fair, because we are comparing our real face with someone else’s improved one. Some users even begin to prefer their filtered face to the one they see in the mirror. Doctors have reported patients who bring edited selfies to a clinic and ask to look like them in real life.</p>\n          <p><span class=\"pl\">D</span>Some governments have tried to deal with the problem. Since 2017, France has required commercial photos to carry a label if a model’s body shape has been made thinner or larger. In 2022, Norway went further. Now, advertisers and influencers who are paid to promote products must show a label when a body in an advertisement has been changed. Supporters say that labels remind viewers that what they are seeing is not real. Critics reply that a small label is easy to miss, and that most edited images are not advertisements at all.</p>\n          <p><span class=\"pl\">E</span>Not everyone in the fashion world is happy with the perfect image either. Some models have spoken publicly about how much work goes into a single photograph. It needs a team of make-up artists and stylists, hours of lighting, and then digital changes afterwards. They point out that even they do not look like their own pictures. A few brands now promise not to retouch the bodies of the models in their advertisements.</p>\n          <p><span class=\"pl\">F</span>Experts suggest a few simple habits for healthier scrolling. First, remember that a photo is a choice, not a fact: someone chose what to show and what to hide. Second, notice how you feel after using an app; if you often feel worse, you can unfollow accounts that make you anxious. Finally, follow people who post unedited pictures. Seeing ordinary skin and ordinary bodies more often can help us accept our own.</p>",
+       "groups": [
+        {
+         "h": "Questions 1–3",
+         "ins": "Choose the correct letter, A, B, C or D.",
+         "qs": [
+          {
+           "n": 1,
+           "t": "mcq",
+           "q": "According to paragraph A, what is special about some filters?",
+           "o": [
+            "They are used only by famous people.",
+            "They change the picture before it is taken.",
+            "They make faces look older.",
+            "They cost more than editing apps."
+           ],
+           "a": "B",
+           "ex": "Paragraph A: <q>filters that work in real time, so the changes happen before the photo is even taken</q>."
+          },
+          {
+           "n": 2,
+           "t": "mcq",
+           "q": "What does the writer say has changed about photo editing?",
+           "o": [
+            "Only professionals can do it now.",
+            "Fashion magazines have stopped doing it.",
+            "Ordinary people can now do it quickly.",
+            "It now takes much longer than before."
+           ],
+           "a": "C",
+           "ex": "Paragraph B: <q>almost anyone with a smartphone can make their face thinner or their eyes larger in a few seconds</q>. <i>Anyone with a smartphone</i> = ordinary people; <i>in a few seconds</i> = quickly. A is the opposite."
+          },
+          {
+           "n": 3,
+           "t": "mcq",
+           "q": "Why is comparing ourselves with edited photos <i>not fair</i>?",
+           "o": [
+            "Other people have better phones than we do.",
+            "We compare our real face with an improved one.",
+            "Edited photos are always pictures of models.",
+            "We look at too many photos every day."
+           ],
+           "a": "B",
+           "ex": "Paragraph C: <q>we are comparing our real face with someone else’s improved one</q>."
+          }
+         ]
+        },
+        {
+         "h": "Questions 4–7",
+         "ins": "Do the following statements agree with the information in the passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+         "qs": [
+          {
+           "n": 4,
+           "t": "tfng",
+           "q": "France introduced its label rule before Norway did.",
+           "a": "TRUE",
+           "ex": "Paragraph D: France <q>Since 2017</q>; Norway <q>In 2022</q>. 2017 is before 2022."
+          },
+          {
+           "n": 5,
+           "t": "tfng",
+           "q": "Norway’s rule applies only to companies, not to individual people.",
+           "a": "FALSE",
+           "ex": "Paragraph D: the rule covers <q>advertisers and influencers</q>. Influencers are individual people, so the word <i>only</i> makes the statement false."
+          },
+          {
+           "n": 6,
+           "t": "tfng",
+           "q": "Most people in Norway support the new rule.",
+           "a": "NOT GIVEN",
+           "ex": "Paragraph D mentions <i>supporters</i> and <i>critics</i>, but it never says how many people in Norway support the rule."
+          },
+          {
+           "n": 7,
+           "t": "tfng",
+           "q": "Critics believe that the labels are hard to notice.",
+           "a": "TRUE",
+           "ex": "Paragraph D: <q>a small label is easy to miss</q>. <i>Easy to miss</i> = hard to notice."
+          }
+         ],
+         "guide": "TFNG"
+        },
+        {
+         "h": "Questions 8–10",
+         "ins": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+         "qs": [
+          {
+           "n": 8,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Models say that a single photograph needs a team of make-up artists and",
+           "post": ".",
+           "acc": [
+            "stylists"
+           ],
+           "ex": "Paragraph E: <q>a team of make-up artists and stylists</q>."
+          },
+          {
+           "n": 9,
+           "t": "gap",
+           "lim": 1,
+           "pre": "A few brands promise not to",
+           "post": "the bodies of the models in their advertisements.",
+           "acc": [
+            "retouch"
+           ],
+           "ex": "Paragraph E: <q>A few brands now promise not to retouch the bodies of the models</q>."
+          },
+          {
+           "n": 10,
+           "t": "gap",
+           "lim": 1,
+           "pre": "If an app often makes you feel worse, you can",
+           "post": "accounts that make you anxious.",
+           "acc": [
+            "unfollow"
+           ],
+           "ex": "Paragraph F: <q>you can unfollow accounts that make you anxious</q>."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Listening",
+     "kind": "listening",
+     "intro": "<p>Listen to the recording and answer questions 11–20. You can play it as often as you need.</p>",
+     "parts": [
+      {
+       "label": "Recording",
+       "title": "Let Sleeping Dogs Lie",
+       "audio": {
+        "src": "../../../assets/audio/let-sleeping-dogs-lie.mp3",
+        "label": "Listen: Let Sleeping Dogs Lie"
+       },
+       "groups": [
+        {
+         "h": "Questions 11–12",
+         "ins": "Choose the correct answer: A, B, C or D.",
+         "qs": [
+          {
+           "n": 11,
+           "t": "mcq",
+           "q": "Why is Anna’s friend Rick upset?",
+           "o": [
+            "Anna forgot his birthday.",
+            "Anna was late for their game.",
+            "Anna beat him badly at pool.",
+            "Anna broke his phone."
+           ],
+           "a": "C",
+           "ex": "Anna played pool with Rick and beat him by a lot."
+          },
+          {
+           "n": 12,
+           "t": "mcq",
+           "q": "What does “let sleeping dogs lie” mean?",
+           "o": [
+            "Get up early in the morning.",
+            "Leave a problem alone, so it does not get worse.",
+            "Tell a friend something that is not true.",
+            "Take good care of your pets."
+           ],
+           "a": "B",
+           "ex": "When we let sleeping dogs lie, we do nothing, so we do not make a problem worse."
+          }
+         ]
+        },
+        {
+         "h": "Questions 13–16",
+         "ins": "Choose <b>TRUE</b> or <b>FALSE</b>.",
+         "guide": "<p><b>TRUE</b> = the recording says the same thing.</p><p><b>FALSE</b> = the recording says something different.</p>",
+         "qs": [
+          {
+           "n": 13,
+           "t": "tf",
+           "q": "Anna and Rick played basketball.",
+           "a": "FALSE",
+           "ex": "They played <i>pool</i>, not basketball."
+          },
+          {
+           "n": 14,
+           "t": "tf",
+           "q": "Rick is happy that Anna won.",
+           "a": "FALSE",
+           "ex": "Rick is upset because Anna beat him."
+          },
+          {
+           "n": 15,
+           "t": "tf",
+           "q": "Dan thinks pool lessons for Rick are a bad idea.",
+           "a": "TRUE",
+           "ex": "Dan tells Anna to leave it alone: lessons will not make Rick feel better."
+          },
+          {
+           "n": 16,
+           "t": "tf",
+           "q": "Sometimes the best thing to do about a problem is nothing.",
+           "a": "TRUE",
+           "ex": "That is the meaning of the idiom: do nothing, and the problem will not get worse."
+          }
+         ]
+        },
+        {
+         "h": "Questions 17–20",
+         "ins": "Fill in each blank with a word from the word box. You will not use every word.",
+         "words": [
+          "beat",
+          "better",
+          "lessons",
+          "money",
+          "slowly",
+          "worse"
+         ],
+         "qs": [
+          {
+           "n": 17,
+           "t": "box",
+           "pre": "Anna",
+           "post": "Rick at pool, and now he is upset.",
+           "a": "beat",
+           "ex": "Anna beat Rick at pool by a lot."
+          },
+          {
+           "n": 18,
+           "t": "box",
+           "pre": "Anna wants to give Rick some pool",
+           "post": ".",
+           "a": "lessons",
+           "ex": "Anna’s plan is to offer Rick pool lessons."
+          },
+          {
+           "n": 19,
+           "t": "box",
+           "pre": "Dan says that lessons will not make Rick feel",
+           "post": ".",
+           "a": "better",
+           "ex": "Dan’s advice: lessons from Anna will not help Rick feel better."
+          },
+          {
+           "n": 20,
+           "t": "box",
+           "pre": "When we let sleeping dogs lie, we try not to make a problem",
+           "post": ".",
+           "a": "worse",
+           "ex": "The idiom means: do not make a problem any worse."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "C": {
+   "sections": [
+    {
+     "title": "Reading",
+     "kind": "reading",
+     "intro": "<p>Read the passage and answer questions 1–10.</p>",
+     "parts": [
+      {
+       "label": "Passage",
+       "title": "Facing the audience",
+       "text": "<p><span class=\"pl\">A</span>Many people would rather do almost anything than speak in front of an audience. Surveys in several countries have found that public speaking is one of the most common fears that people report. Even experienced teachers, actors and business leaders admit that they still feel nervous before they go on stage.</p>\n          <p><span class=\"pl\">B</span>The feelings are easy to recognise: a fast heartbeat, a dry mouth, shaking hands and a mind that suddenly goes blank. These reactions come from the body’s ‘fight or flight’ response. When the brain sees a threat, it releases adrenaline, a hormone that prepares the body to fight or to run away. This response was useful for our ancestors when they met a dangerous animal. Unfortunately, the brain reacts in a similar way to a room full of people looking at us. Yet the audience cannot actually hurt us.</p>\n          <p><span class=\"pl\">C</span>Why should an audience feel so threatening? One explanation is that, for most of human history, people lived in small groups and depended on them to survive. Being rejected by the group was dangerous, so we became very sensitive to what others think of us. When we stand in front of a crowd, we feel that we are being judged, and the old alarm system switches on.</p>\n          <p><span class=\"pl\">D</span>The good news is that nervousness does not have to stop us. Preparation is the most obvious help. Speakers who practise their talk out loud several times, ideally in front of a friend, are less likely to forget what they want to say. It also helps to arrive early and check the room and the equipment. Speakers can then chat with a few audience members before starting, so that the crowd feels friendlier.</p>\n          <p><span class=\"pl\">E</span>Another useful technique concerns how we describe our feelings. Many people tell themselves to calm down, but this rarely works, because a racing heart cannot be slowed by an order. In a study at Harvard Business School, people gave a short speech. Before speaking, some said ‘I am excited’ and others said ‘I am calm’. Observers rated the ‘excited’ speakers as more confident and more persuasive. Nervousness and excitement feel very similar in the body. So it may be easier to change the name we give the feeling than to change the feeling itself.</p>\n          <p><span class=\"pl\">F</span>Finally, it is worth remembering that audiences notice much less than speakers think. Psychologists call this the ‘illusion of transparency’: people tend to believe their nervousness is obvious to others. In fact, listeners often cannot see it. Most audiences want the speaker to succeed. A small mistake, a pause or a lost word is rarely as important to them as it feels to the person at the front of the room.</p>",
+       "groups": [
+        {
+         "h": "Questions 1–3",
+         "ins": "Choose the correct letter, A, B, C or D.",
+         "qs": [
+          {
+           "n": 1,
+           "t": "mcq",
+           "q": "What does the writer say about experienced speakers in paragraph A?",
+           "o": [
+            "They never feel nervous.",
+            "They still feel nervous before speaking.",
+            "They prefer large audiences to small ones.",
+            "They are afraid of many other things."
+           ],
+           "a": "B",
+           "ex": "Paragraph A: <q>Even experienced teachers, actors and business leaders admit that they still feel nervous before they go on stage.</q>"
+          },
+          {
+           "n": 2,
+           "t": "mcq",
+           "q": "According to paragraph B, how does the body react to an audience?",
+           "o": [
+            "In a completely different way from its reaction to danger.",
+            "In a similar way to its reaction to a dangerous animal.",
+            "Only when the speaker has little experience.",
+            "In a way that helps the speaker remember the talk."
+           ],
+           "a": "B",
+           "ex": "Paragraph B: the response was useful when our ancestors <q>met a dangerous animal</q>, and <q>the brain reacts in a similar way to a room full of people looking at us</q>."
+          },
+          {
+           "n": 3,
+           "t": "mcq",
+           "q": "According to paragraph C, why may people care so much about what others think?",
+           "o": [
+            "Being rejected by the group was once dangerous.",
+            "People today live in very small groups.",
+            "Crowds are more dangerous than animals.",
+            "Most people dislike being alone."
+           ],
+           "a": "A",
+           "ex": "Paragraph C: <q>Being rejected by the group was dangerous, so we became very sensitive to what others think of us.</q> B is wrong: small groups were how people lived <i>for most of human history</i>, not today."
+          }
+         ]
+        },
+        {
+         "h": "Questions 4–7",
+         "ins": "Do the following statements agree with the information in the passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+         "qs": [
+          {
+           "n": 4,
+           "t": "tfng",
+           "q": "Practising a talk out loud makes speakers less likely to forget it.",
+           "a": "TRUE",
+           "ex": "Paragraph D: speakers who practise out loud <q>are less likely to forget what they want to say</q>."
+          },
+          {
+           "n": 5,
+           "t": "tfng",
+           "q": "Speakers should avoid talking to audience members before the talk begins.",
+           "a": "FALSE",
+           "ex": "Paragraph D says the opposite: it helps to <q>chat with a few audience members before starting</q>."
+          },
+          {
+           "n": 6,
+           "t": "tfng",
+           "q": "Telling yourself to calm down is usually an effective way to reduce nervousness.",
+           "a": "FALSE",
+           "ex": "Paragraph E: <q>Many people tell themselves to calm down, but this rarely works</q>. <i>Rarely works</i> is the opposite of <i>usually effective</i>."
+          },
+          {
+           "n": 7,
+           "t": "tfng",
+           "q": "All of the people in the Harvard study were university students.",
+           "a": "NOT GIVEN",
+           "ex": "Paragraph E describes the study, but it never says who the people in it were."
+          }
+         ],
+         "guide": "TFNG"
+        },
+        {
+         "h": "Questions 8–10",
+         "ins": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+         "qs": [
+          {
+           "n": 8,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Observers rated the speakers who said ‘I am excited’ as more confident and more",
+           "post": ".",
+           "acc": [
+            "persuasive"
+           ],
+           "ex": "Paragraph E: <q>Observers rated the ‘excited’ speakers as more confident and more persuasive.</q>"
+          },
+          {
+           "n": 9,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Nervousness and",
+           "post": "feel very similar in the body.",
+           "acc": [
+            "excitement"
+           ],
+           "ex": "Paragraph E: <q>Nervousness and excitement feel very similar in the body</q>."
+          },
+          {
+           "n": 10,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Speakers often believe that their nervousness is",
+           "post": "to others, but listeners often cannot see it.",
+           "acc": [
+            "obvious"
+           ],
+           "ex": "Paragraph F: <q>people tend to believe their nervousness is obvious to others</q>."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Listening",
+     "kind": "listening",
+     "intro": "<p>Listen to the recording and answer questions 11–20. You can play it as often as you need.</p>",
+     "parts": [
+      {
+       "label": "Recording",
+       "title": "Pull the Plug",
+       "audio": {
+        "src": "../../../assets/audio/pull-the-plug.mp3",
+        "label": "Listen: Pull the Plug"
+       },
+       "groups": [
+        {
+         "h": "Questions 11–12",
+         "ins": "Choose <b>ALL</b> the answers that are correct. There may be more than one.",
+         "qs": [
+          {
+           "t": "multi",
+           "q": "Which of these expenses are mentioned as part of Dan&rsquo;s party budget?",
+           "o": [
+            "A 10-piece jazz band",
+            "A $1,000 snake handler",
+            "A $500 chocolate fountain",
+            "A $1,000 pickleball court rental"
+           ],
+           "a": [
+            "A",
+            "B",
+            "C"
+           ],
+           "ex": "The jazz band, the snake handler (&ldquo;the snake handler alone costs $1,000&rdquo;) and the &ldquo;$500 chocolate fountain&rdquo; are all mentioned. A pickleball court rental is never mentioned.",
+           "n": 11
+          },
+          {
+           "t": "multi",
+           "q": "Which statements correctly describe the idiom &ldquo;pull the plug&rdquo;, based on the recording?",
+           "o": [
+            "It means putting an end to a plan or activity.",
+            "Its literal image is about disconnecting electricity.",
+            "It means giving more money to a project that is over budget.",
+            "It can apply to a whole event or to just one part of it."
+           ],
+           "a": [
+            "A",
+            "B",
+            "D"
+           ],
+           "ex": "The narrator says it means &ldquo;to put an end to a plan or activity&rdquo; (A), after starting from the image of a plug that &ldquo;provides electricity&rdquo; (B). Dan wants to pull the plug on &ldquo;this whole thing&rdquo;, the whole party, but the woman suggests pulling the plug on one part, the chocolate fountain (D). Nothing is said about adding money (C).",
+           "n": 12
+          }
+         ]
+        },
+        {
+         "h": "Questions 13–16",
+         "ins": "Choose <b>TRUE</b> or <b>FALSE</b>.",
+         "qs": [
+          {
+           "t": "tf",
+           "q": "Dan is planning his first annual pickleball celebration party.",
+           "a": "TRUE",
+           "ex": "Dan: &ldquo;My first annual pickleball celebration party is way over budget.&rdquo;",
+           "n": 13
+          },
+          {
+           "t": "tf",
+           "q": "The recording says that the 10-piece jazz band costs $1,000.",
+           "a": "FALSE",
+           "ex": "It is the snake handler that costs $1,000: &ldquo;the snake handler alone costs $1,000.&rdquo; No price is given for the band.",
+           "n": 14
+          },
+          {
+           "t": "tf",
+           "q": "Dan immediately agrees to cancel the chocolate fountain instead of the whole party.",
+           "a": "FALSE",
+           "ex": "Dan never agrees. After her suggestion, the woman just has to say his name again: &ldquo;Dan.&rdquo;",
+           "n": 15
+          },
+          {
+           "t": "tf",
+           "q": "The narrator would cancel the snake handler, not the chocolate fountain.",
+           "a": "TRUE",
+           "ex": "Narrator: &ldquo;If I were Dan, I&rsquo;d pull the plug on the snake handler, not the chocolate fountain.&rdquo;",
+           "n": 16
+          }
+         ]
+        },
+        {
+         "h": "Questions 17–20",
+         "ins": "Complete each sentence from the recording. Write <b>ONE word</b> in each blank.",
+         "qs": [
+          {
+           "t": "gap",
+           "pre": "&ldquo;A plug provides",
+           "post": ". So, what happens when you pull the plug?&rdquo;",
+           "acc": [
+            "electricity"
+           ],
+           "ex": "&ldquo;A plug provides <b>electricity</b>.&rdquo;",
+           "n": 17
+          },
+          {
+           "t": "gap",
+           "pre": "&ldquo;My first annual pickleball celebration party is way over",
+           "post": ".&rdquo;",
+           "acc": [
+            "budget"
+           ],
+           "ex": "&ldquo;&hellip;is way over <b>budget</b>.&rdquo;",
+           "n": 18
+          },
+          {
+           "t": "gap",
+           "pre": "&ldquo;Maybe I just pull the plug on this",
+           "post": "thing.&rdquo;",
+           "acc": [
+            "whole"
+           ],
+           "ex": "&ldquo;Maybe I just pull the plug on this <b>whole</b> thing.&rdquo;",
+           "n": 19
+          },
+          {
+           "t": "gap",
+           "pre": "&ldquo;Pulling the plug just means to put an",
+           "post": "to a plan or activity.&rdquo;",
+           "acc": [
+            "end"
+           ],
+           "ex": "&ldquo;Pulling the plug just means to put an <b>end</b> to a plan or activity.&rdquo;",
+           "n": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "D": {
+   "sections": [
+    {
+     "title": "Reading",
+     "kind": "reading",
+     "intro": "<p>Read the passage and answer questions 1–10.</p>",
+     "parts": [
+      {
+       "label": "Passage",
+       "title": "First aid for the mind",
+       "text": "<p><span class=\"pl\">A</span>If you cut your finger, you know what to do: you clean the cut and cover it. Most children learn basic first aid for the body at an early age. But some injuries are emotional: a failure, a rejection or a period of loneliness. Very few of us know how to treat them. Often we simply wait and hope that the pain will go away by itself.</p>\n          <p><span class=\"pl\">B</span>Psychologists argue that emotional injuries deserve the same attention as physical ones. Like a physical wound, an emotional wound can become worse if it is ignored. A person who is rejected may start to believe that they are worthless; a person who fails once may decide never to try again. These reactions are understandable, but they can turn a small injury into a long-term problem.</p>\n          <p><span class=\"pl\">C</span>Loneliness is one example. Feeling lonely from time to time is normal, but long-term loneliness is linked to poorer physical health, including problems with sleep and with the heart. Some researchers have even compared its effects on health with those of smoking. One difficulty is that loneliness can make people more careful and more suspicious with others. As a result, they reach out less, and the feeling of being alone becomes stronger.</p>\n          <p><span class=\"pl\">D</span>Another common problem is rumination: going over the same upsetting event again and again in our minds. When something hurts us, it is natural to think about it. However, replaying a painful scene many times rarely brings new answers. Instead, it keeps the emotion fresh and can increase the risk of anxiety and depression. One simple way to stop rumination is to distract yourself, even for just a few minutes. Choose an activity that needs concentration, such as a puzzle, a sport or a conversation.</p>\n          <p><span class=\"pl\">E</span>The way we talk to ourselves also matters. After a failure, many people are much harsher with themselves than they would ever be with a friend. A useful exercise is to ask: ‘What would I say to a friend in this situation?’ Most of us would be kind and encouraging, and we would remind our friend of their strengths. Treating ourselves with the same kindness, sometimes called self-compassion, is not the same as making excuses. Studies suggest that it helps people to recover from setbacks and to try again.</p>\n          <p><span class=\"pl\">F</span>None of this means that we should handle every problem alone. Emotional first aid, like physical first aid, is for small, everyday injuries. If painful feelings continue for weeks, the right step is to talk to a doctor, a counsellor or someone you trust. The same is true if they make it hard to study, work or sleep. Many universities offer free counselling services for exactly this reason.</p>",
+       "groups": [
+        {
+         "h": "Questions 1–3",
+         "ins": "Choose the correct letter, A, B, C or D.",
+         "qs": [
+          {
+           "n": 1,
+           "t": "mcq",
+           "q": "What is the main point of paragraph A?",
+           "o": [
+            "Children should learn more first aid at school.",
+            "Many people do not know how to treat emotional pain.",
+            "Emotional pain is less serious than a cut finger.",
+            "Most small cuts do not need to be covered."
+           ],
+           "a": "B",
+           "ex": "Paragraph A, about emotional injuries such as a failure or a rejection: <q>Very few of us know how to treat them.</q> C is not stated: paragraph B says emotional injuries deserve <i>the same</i> attention."
+          },
+          {
+           "n": 2,
+           "t": "mcq",
+           "q": "According to paragraph B, what can happen if an emotional wound is ignored?",
+           "o": [
+            "It heals more quickly.",
+            "It can become a long-term problem.",
+            "It causes a physical injury.",
+            "It is soon forgotten."
+           ],
+           "a": "B",
+           "ex": "Paragraph B: an emotional wound <q>can become worse if it is ignored</q>, and our reactions <q>can turn a small injury into a long-term problem</q>. A and D are the opposite."
+          },
+          {
+           "n": 3,
+           "t": "mcq",
+           "q": "Why can loneliness become stronger over time?",
+           "o": [
+            "Lonely people often sleep too much.",
+            "Lonely people often start smoking.",
+            "Lonely people reach out to others less.",
+            "Lonely people often move to new places."
+           ],
+           "a": "C",
+           "ex": "Paragraph C: loneliness makes people <q>more careful and more suspicious</q>, <q>As a result, they reach out less, and the feeling of being alone becomes stronger</q>. B is a trap: smoking is only used as a comparison."
+          }
+         ]
+        },
+        {
+         "h": "Questions 4–7",
+         "ins": "Do the following statements agree with the information in the passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+         "qs": [
+          {
+           "n": 4,
+           "t": "tfng",
+           "q": "Feeling lonely now and then is a sign of a serious health problem.",
+           "a": "FALSE",
+           "ex": "Paragraph C: <q>Feeling lonely from time to time is normal</q>. Only <i>long-term</i> loneliness is linked to poorer health."
+          },
+          {
+           "n": 5,
+           "t": "tfng",
+           "q": "Thinking about a painful event many times usually helps people understand it better.",
+           "a": "FALSE",
+           "ex": "Paragraph D: <q>replaying a painful scene many times rarely brings new answers</q>. Instead, it keeps the emotion fresh."
+          },
+          {
+           "n": 6,
+           "t": "tfng",
+           "q": "Puzzles are more effective than sport for interrupting rumination.",
+           "a": "NOT GIVEN",
+           "ex": "Paragraph D lists a puzzle, a sport and a conversation as examples, but it never compares them."
+          },
+          {
+           "n": 7,
+           "t": "tfng",
+           "q": "People are often kinder to their friends than to themselves.",
+           "a": "TRUE",
+           "ex": "Paragraph E: <q>many people are much harsher with themselves than they would ever be with a friend</q>. Harsher with yourself = kinder to a friend."
+          }
+         ],
+         "guide": "TFNG"
+        },
+        {
+         "h": "Questions 8–10",
+         "ins": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+         "qs": [
+          {
+           "n": 8,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Going over the same upsetting event again and again is called",
+           "post": ".",
+           "acc": [
+            "rumination"
+           ],
+           "ex": "Paragraph D: <q>rumination: going over the same upsetting event again and again in our minds</q>."
+          },
+          {
+           "n": 9,
+           "t": "gap",
+           "lim": 1,
+           "pre": "If painful feelings continue for",
+           "post": ", you should talk to a doctor, a counsellor or someone you trust.",
+           "acc": [
+            "weeks"
+           ],
+           "ex": "Paragraph F: <q>If painful feelings continue for weeks</q>."
+          },
+          {
+           "n": 10,
+           "t": "gap",
+           "lim": 1,
+           "pre": "Many universities offer free",
+           "post": "services.",
+           "acc": [
+            "counselling",
+            "counseling"
+           ],
+           "ex": "Paragraph F: <q>Many universities offer free counselling services</q>. The American spelling <i>counseling</i> is also accepted."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Listening",
+     "kind": "listening",
+     "intro": "<p>Listen to the recording and answer questions 11–20. You can play it as often as you need.</p>",
+     "parts": [
+      {
+       "label": "Recording",
+       "title": "Paying Lip Service",
+       "audio": {
+        "src": "../../../assets/audio/paying-lip-service.mp3",
+        "label": "Listen: Paying Lip Service"
+       },
+       "groups": [
+        {
+         "h": "Questions 11–12",
+         "ins": "Choose <b>ALL</b> the answers that are correct. There may be more than one.",
+         "qs": [
+          {
+           "t": "multi",
+           "q": "According to the narrator, what are the two meanings of &ldquo;paying lip service&rdquo;?",
+           "o": [
+            "Talking about doing something without actually doing it",
+            "Saying you support a cause without doing anything helpful for it",
+            "Charging someone extra money for spoken advice",
+            "Quietly helping a friend without telling anyone"
+           ],
+           "a": [
+            "A",
+            "B"
+           ],
+           "ex": "Narrator: paying lip service &ldquo;is when you talk about doing something, but you don&rsquo;t actually do it&rdquo; (A). It &ldquo;can also mean you say you support a cause, but you don&rsquo;t actually do anything helpful for it&rdquo; (B).",
+           "n": 11
+          },
+          {
+           "t": "multi",
+           "q": "Which statements are true about the man&rsquo;s friend?",
+           "o": [
+            "He often talks about how much he loves helping people.",
+            "He said he was busy when the man asked for help.",
+            "He helped the man move a couch up five flights of stairs.",
+            "Because of him, the man says that good friends are hard to find."
+           ],
+           "a": [
+            "A",
+            "B",
+            "D"
+           ],
+           "ex": "The friend &ldquo;is always talking about how he loves to help others&rdquo; (A), but when the man asked for help, he &ldquo;said he was busy&rdquo; (B). That is why the man says &ldquo;good friends are hard to find&rdquo; (D). Nobody helps with the couch (C).",
+           "n": 12
+          }
+         ]
+        },
+        {
+         "h": "Questions 13–16",
+         "ins": "Choose <b>TRUE</b> or <b>FALSE</b>.",
+         "qs": [
+          {
+           "t": "tf",
+           "q": "At the start of the conversation, Anna agrees that good friends are hard to find.",
+           "a": "FALSE",
+           "ex": "Anna answers: &ldquo;Are they? I hadn&rsquo;t noticed.&rdquo;",
+           "n": 13
+          },
+          {
+           "t": "tf",
+           "q": "The man needs help carrying a heavy couch up five flights of stairs.",
+           "a": "TRUE",
+           "ex": "&ldquo;Just moving my heavy couch up five flights of stairs.&rdquo;",
+           "n": 14
+          },
+          {
+           "t": "tf",
+           "q": "Anna offers to help move the couch as soon as she hears what the man needs.",
+           "a": "FALSE",
+           "ex": "As soon as he starts to ask, she says: &ldquo;No, no, I&rsquo;m really busy.&rdquo;",
+           "n": 15
+          },
+          {
+           "t": "tf",
+           "q": "At the end of the conversation, Anna is paying lip service herself.",
+           "a": "TRUE",
+           "ex": "Anna asks &ldquo;What do you need help with?&rdquo;, which sounds like she wants to help. Then she uses the same excuse as the friend: &ldquo;I&rsquo;m really busy.&rdquo; She talks about helping but does not help.",
+           "n": 16
+          }
+         ]
+        },
+        {
+         "h": "Questions 17–20",
+         "ins": "Complete each sentence from the recording. Write <b>ONE word</b> in each blank.",
+         "qs": [
+          {
+           "t": "gap",
+           "pre": "&ldquo;You know, Anna, good friends are hard to",
+           "post": ".&rdquo;",
+           "acc": [
+            "find"
+           ],
+           "ex": "&ldquo;Good friends are hard to <b>find</b>.&rdquo;",
+           "n": 17
+          },
+          {
+           "t": "gap",
+           "pre": "&ldquo;Sounds like your friend was just paying you lip",
+           "post": ".&rdquo;",
+           "acc": [
+            "service"
+           ],
+           "ex": "&ldquo;&hellip;just paying you lip <b>service</b>.&rdquo;",
+           "n": 18
+          },
+          {
+           "t": "gap",
+           "pre": "&ldquo;Just moving my heavy couch up five",
+           "post": "of stairs.&rdquo;",
+           "acc": [
+            "flights"
+           ],
+           "ex": "&ldquo;&hellip;up five <b>flights</b> of stairs.&rdquo;",
+           "n": 19
+          },
+          {
+           "t": "gap",
+           "pre": "&ldquo;Lip service can also mean you say you support a",
+           "post": ", but you don&rsquo;t actually do anything helpful for it.&rdquo;",
+           "acc": [
+            "cause"
+           ],
+           "ex": "&ldquo;&hellip;you say you support a <b>cause</b>&hellip;&rdquo;",
+           "n": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

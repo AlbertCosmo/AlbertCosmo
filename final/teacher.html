@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Final Exam: Teacher</title>
+<style>
+  :root{
+    --bg:#fbfaf8; --ink:#0d0d0d; --mute:#3f3e3b; --faint:#67655f;
+    --rule:#ddd9d3; --accent:#6b1723; --card:#ffffff;
+    --ok:#1e7a3c; --okbg:#e8f3ec; --bad:#b42318; --badbg:#fbeceb; --warn:#8a5a00; --warnbg:#fbf1dc; --info:#1f4f8a; --infobg:#e8eef8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --ink:#f5f3f0; --mute:#c8c6c2; --faint:#a09e9a; --rule:#343434; --accent:#eb9ba5; --card:#1c1c1c;
+           --ok:#8fd4a6; --okbg:#1b2a20; --bad:#f28b82; --badbg:#2e1b1a; --warn:#f0c27a; --warnbg:#2b2416; --info:#9cc0f0; --infobg:#18222f; }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans TC",sans-serif;
+       -webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:1400px; margin:0 auto; padding:24px 22px 80px}
+  h1{margin:0 0 4px; font-size:28px; font-weight:650; letter-spacing:-.01em}
+  .sub{margin:0 0 18px; color:var(--faint); font-size:15px}
+  button{font:inherit; font-size:14.5px; font-weight:650; padding:7px 14px; border-radius:7px; border:1.5px solid var(--accent);
+         background:var(--accent); color:#fff; cursor:pointer}
+  button.alt{background:transparent; color:var(--ink); border-color:var(--rule)}
+  button.warnb{background:transparent; color:var(--bad); border-color:var(--bad)}
+  button:disabled{opacity:.5; cursor:default}
+  @media (prefers-color-scheme: dark){ button:not(.alt):not(.warnb){color:#141414} }
+  input, select{font:inherit; padding:7px 10px; border:1.5px solid var(--rule); border-radius:7px; background:var(--bg); color:var(--ink)}
+  .panel{background:var(--card); border:1px solid var(--rule); border-radius:10px; padding:16px 18px}
+  .login{max-width:480px; margin:10vh auto}
+  .login label{display:flex; flex-direction:column; gap:6px; font-weight:650; margin:12px 0}
+  .err{color:var(--bad); font-weight:650}
+
+  .top{display:grid; grid-template-columns:minmax(260px,340px) 1fr; gap:16px; margin-bottom:16px}
+  .pinbox{text-align:center}
+  .pinbox .lbl{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); font-weight:700}
+  .pinnum{font:700 46px/1.15 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.18em; margin:4px 0 10px}
+  .pinnum.closed{font-size:26px; letter-spacing:.02em; color:var(--faint); font-family:inherit; padding:10px 0}
+  .pinbox .btns{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+  .facts{display:flex; flex-wrap:wrap; gap:8px 22px; margin:0 0 10px; font-size:15px; color:var(--mute)}
+  .facts b{color:var(--ink)}
+  .badge{display:inline-block; padding:2px 10px; border-radius:999px; font-size:13.5px; font-weight:700}
+  .b-ok{background:var(--okbg); color:var(--ok)} .b-bad{background:var(--badbg); color:var(--bad)}
+  .b-warn{background:var(--warnbg); color:var(--warn)} .b-info{background:var(--infobg); color:var(--info)}
+  .counts{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px}
+  .tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  .tools .sp{flex:1}
+  .upd{font-size:13.5px; color:var(--faint)}
+  .alert{margin:0 0 12px; padding:10px 14px; border-radius:8px; background:var(--badbg); color:var(--bad); font-weight:650}
+
+  table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--rule); border-radius:10px; overflow:hidden; font-size:15px}
+  th, td{padding:8px 10px; text-align:left; border-top:1px solid var(--rule); vertical-align:middle}
+  th{font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:700; border-top:0; background:var(--bg); white-space:nowrap}
+  td.id{font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.acts{white-space:nowrap}
+  td.acts button{padding:4px 10px; font-size:13.5px; margin:2px 0}
+  tr.paused td{background:var(--warnbg)}
+  tr.done td{color:var(--mute)}
+  tr.detail td{background:var(--bg); font-size:14px; color:var(--mute); border-top:0}
+  tr.detail b{color:var(--ink)}
+  .stale{color:var(--bad); font-weight:700}
+  .ok-t{color:var(--ok); font-weight:650; font-size:13.5px}
+  .linkish{background:none; border:0; color:var(--accent); padding:0; font-weight:600; text-decoration:underline; cursor:pointer}
+  .help{margin-top:22px; font-size:15px; color:var(--mute)}
+  .help h2{font-size:18px; margin:0 0 6px; color:var(--ink)}
+  .help ol{margin:0; padding-left:22px}
+  .big{position:fixed; inset:0; z-index:100; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer}
+  .big .l{font-size:3vw; font-weight:650; color:var(--mute)}
+  .big .p{font:700 22vw/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.08em}
+  .big .u{font-size:2.2vw; color:var(--faint); margin-top:2vw}
+  @media (max-width:900px){ .top{grid-template-columns:1fr} th.opt, td.opt{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="login" class="panel login">
+    <h1>Final exam: teacher</h1>
+    <form id="lf" autocomplete="off">
+      <label>Teacher passphrase<input type="password" id="pass" autocomplete="current-password"></label>
+      <p class="err" id="lerr" hidden></p>
+      <button type="submit">Open</button>
+    </form>
+  </section>
+
+  <section id="main" hidden>
+    <h1 id="title">Final exam</h1>
+    <p class="sub" id="sub"></p>
+    <div id="alerts"></div>
+    <div class="top">
+      <div class="panel pinbox">
+        <div class="lbl">PIN for students</div>
+        <div class="pinnum" id="pin">&ndash;</div>
+        <div class="btns">
+          <button type="button" id="newpin">New PIN</button>
+          <button type="button" class="alt" id="closepin">Close</button>
+          <button type="button" class="alt" id="showpin">Show large</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="facts" id="facts"></div>
+        <div class="counts" id="counts"></div>
+        <div class="tools">
+          <select id="fcls" aria-label="Class"><option value="">All classes</option></select>
+          <input id="fq" placeholder="Search number or name" aria-label="Search">
+          <span class="sp"></span>
+          <button type="button" class="alt" id="pauseall">Pause everyone</button>
+          <button type="button" class="alt" id="resumeall">Resume everyone</button>
+          <button type="button" class="alt" id="refresh">Refresh</button>
+          <span class="upd" id="upd"></span>
+        </div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Student no.</th><th>Name</th><th>Class</th><th>Ver.</th><th>Status</th><th>Time left</th><th>Answered</th>
+        <th class="opt">Left page</th><th class="opt">Seen</th><th class="opt">PCs</th><th>Score</th><th>Actions</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="12">Loading&hellip;</td></tr></tbody>
+    </table>
+    <div class="help">
+      <h2>Moving a student to another computer</h2>
+      <ol>
+        <li>Press <b>Pause</b> on the student&rsquo;s row. Their clock stops; wait until the row says <b>answers saved</b> (if their computer still works).</li>
+        <li>On the new computer the student opens the exam link and types their student number, checks the headset and types the PIN.
+            (If they do this first, their page waits until you pause.)</li>
+        <li>The row now shows <b>PCs 2</b>. Press <b>Resume</b>: the clock goes on from where it stopped, with all their answers.</li>
+      </ol>
+      <p><b>Reopen</b> lets a submitted student continue (it comes back paused). <b>Reset</b> deletes the attempt so the student starts again from the beginning (the old row stays in the Sheet, marked reset).</p>
+    </div>
+  </section>
+</div>
+
+<script src="config.js?v=20261211"></script>
+<script>
+(function () {
+  'use strict';
+  var API = (window.FINAL_CONFIG || {}).api || '';
+  function $(s) { return document.querySelector(s); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mmss(ms) { var neg = ms < 0, s = Math.ceil(Math.abs(ms) / 1000); return (neg ? '−' : '') + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function ago(t, now) { if (!t) return '–'; var s = Math.max(0, Math.round((now - t) / 1000)); return s < 60 ? s + ' s ago' : Math.floor(s / 60) + ' min ago'; }
+  function tpe(t) { try { return new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Taipei' }); } catch (e) { return ''; } }
+  function rnd() { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return (x % 36).toString(36); }).join(''); }
+
+  var useGet = false;
+  function call(body) {
+    var text = JSON.stringify(body);
+    var post = function () { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: text }); };
+    var get = function () { return fetch(API + '?p=' + encodeURIComponent(text) + '&t=' + Date.now(), { cache: 'no-store' }); };
+    var p = useGet ? get() : post().catch(function () { return get().then(function (r) { useGet = true; return r; }); });
+    return p.then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+  }
+
+  var pass = '';
+  try { pass = sessionStorage.getItem('final:tpass') || ''; } catch (e) {}
+  var data = null, fetchedAt = 0, open = {}, timer = null, busy = false;
+  var ERR = { 'bad-pass': 'That passphrase is not right.', 'locked': 'Too many wrong passphrases. Wait 10 minutes.',
+              'no-passphrase': 'Set a Teacher passphrase in the Settings tab of the exam Sheet first.' };
+
+  function teacher(what, extra) {
+    var b = { a: 'teacher', pass: pass, do: what };
+    if (what !== 'list') b.op = rnd();
+    Object.keys(extra || {}).forEach(function (k) { b[k] = extra[k]; });
+    return call(b);
+  }
+
+  $('#lf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    pass = $('#pass').value;
+    load(true);
+  });
+
+  function load(fromLogin) {
+    if (!API) { $('#lerr').textContent = 'The server address is missing in final/config.js.'; $('#lerr').hidden = false; return; }
+    clearTimeout(timer);
+    teacher('list').then(function (r) {
+      if (!r.ok) {
+        if (r.error === 'bad-pass' || r.error === 'locked' || r.error === 'no-passphrase') {
+          $('#main').hidden = true; $('#login').hidden = false;
+          $('#lerr').textContent = ERR[r.error]; $('#lerr').hidden = false;
+          try { sessionStorage.removeItem('final:tpass'); } catch (e) {}
+          return;
+        }
+        $('#upd').textContent = 'Server problem: ' + (r.detail || r.error);
+      } else {
+        try { sessionStorage.setItem('final:tpass', pass); } catch (e) {}
+        show(r);
+      }
+      timer = setTimeout(load, 5000);
+    }, function () {
+      if (fromLogin) { $('#lerr').textContent = 'Cannot reach the server.'; $('#lerr').hidden = false; }
+      else $('#upd').innerHTML = '<span class="stale">Cannot reach the server; trying again…</span>';
+      timer = setTimeout(load, 5000);
+    });
+  }
+
+  function act(what, extra, confirmText) {
+    if (confirmText && !confirm(confirmText)) return;
+    if (busy) return;
+    busy = true; document.body.style.cursor = 'progress';
+    teacher(what, extra).then(function (r) {
+      busy = false; document.body.style.cursor = '';
+      if (!r.ok) { alert('That did not work: ' + (r.detail || r.error)); return; }
+      show(r);
+    }, function () { busy = false; document.body.style.cursor = ''; alert('Cannot reach the server. Try again.'); });
+  }
+
+  function show(r) {
+    data = r; fetchedAt = performance.now();
+    $('#login').hidden = true; $('#main').hidden = false;
+    $('#title').textContent = r.title || 'Final exam';
+    $('#sub').innerHTML = 'Exam <b>' + esc(r.exam || '(none)') + '</b>' + (r.build ? ' &middot; build ' + esc(r.build) : '') +
+      ' &middot; <a href="./' + '" target="_blank" rel="noopener">student page</a>';
+    var al = [];
+    if (r.exErr) al.push(esc(r.exErr));
+    if (!r.keySet) al.push('No Exam key in the Settings tab: students cannot open the exam.');
+    else if (r.exam && !r.exErr && !r.keyOk) al.push('The Exam key in the Settings tab does not belong to this exam: students cannot open it.');
+    if (r.pinFails >= 30) al.push(r.pinFails + ' wrong PINs in the last 10 minutes. If that is unexpected, press New PIN.');
+    $('#alerts').innerHTML = al.map(function (a) { return '<p class="alert">' + a + '</p>'; }).join('');
+    var pin = $('#pin');
+    pin.textContent = r.pin || 'Closed'; pin.classList.toggle('closed', !r.pin);
+    $('#closepin').disabled = !r.pin;
+    $('#facts').innerHTML = '<span><b>' + r.minutes + '</b> minutes</span>' +
+      '<span>Versions <b>' + esc((r.versions || []).join(', ') || '–') + '</b></span>' +
+      '<span>Auto-submit after leaving the page <b>' + (r.maxDeps ? r.maxDeps + ' times' : 'never') + '</b></span>' +
+      '<span>Roster <b>' + (r.roster ? r.roster + ' students' : 'none (students type their name)') + '</b></span>' +
+      '<span>' + (r.keyOk ? '<span class="badge b-ok">Exam key OK</span>' : '<span class="badge b-bad">Exam key not OK</span>') + '</span>';
+    var sel = $('#fcls'), had = sel.value, classes = {};
+    r.attempts.forEach(function (a) { if (a.cls) classes[a.cls] = 1; });
+    sel.innerHTML = '<option value="">All classes</option>' + Object.keys(classes).sort().map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+    sel.value = classes[had] ? had : '';
+    rows();
+  }
+
+  function rows() {
+    if (!data) return;
+    var now = data.now + (performance.now() - fetchedAt), cls = $('#fcls').value, q = $('#fq').value.trim().toLowerCase();
+    var list = data.attempts.filter(function (a) {
+      return (!cls || a.cls === cls) && (!q || a.id.toLowerCase().indexOf(q) > -1 || a.name.toLowerCase().indexOf(q) > -1);
+    }).sort(function (x, y) { return (x.cls + ' ' + x.id).localeCompare(y.cls + ' ' + y.id); });
+    var c = { run: 0, paused: 0, done: 0, stale: 0 };
+    list.forEach(function (a) {
+      if (a.status === 'in progress') { c.run++; if (!a.seen || now - a.seen > 45000) c.stale++; }
+      else if (a.status === 'paused') c.paused++;
+      else if (a.status === 'submitted') c.done++;
+    });
+    $('#counts').innerHTML = '<span class="badge b-info">' + c.run + ' in progress</span><span class="badge b-warn">' + c.paused + ' paused</span>' +
+      '<span class="badge b-ok">' + c.done + ' submitted</span>' + (c.stale ? '<span class="badge b-bad">' + c.stale + ' not seen for 45 s</span>' : '');
+    $('#upd').textContent = 'Updated ' + tpe(data.now);
+    var tb = $('#rows');
+    if (!list.length) { tb.innerHTML = '<tr data-key="none"><td colspan="12">' + (data.attempts.length ? 'No student matches.' : 'No students have started yet.') + '</td></tr>'; return; }
+    if (holding) return;                 // never change a button while it is being pressed
+    var since = performance.now() - fetchedAt, want = [];
+    list.forEach(function (a) {
+      var run = a.status === 'in progress', paused = a.status === 'paused', done = a.status === 'submitted';
+      var left = a.remaining == null ? null : a.remaining - (run ? since : 0);
+      var st = run ? (left < 0 ? '<span class="badge b-bad">Time up</span>' : '<span class="badge b-info">In progress</span>')
+             : paused ? '<span class="badge b-warn">Paused</span> ' + (a.ack ? '<span class="ok-t">answers saved</span>' : '<span class="upd">waiting for its computer</span>')
+             : done ? '<span class="badge b-ok">Submitted</span>' : esc(a.status);
+      var stale = run && (!a.seen || now - a.seen > 45000);
+      var btns = '';
+      if (run) btns += '<button data-a="pause">Pause</button> ';
+      if (paused) btns += '<button data-a="resume">Resume</button> ';
+      if (!done) btns += '<button class="alt" data-a="time">+5 min</button> <button class="alt" data-a="submit">Submit</button> ';
+      if (done) btns += '<button class="alt" data-a="reopen">Reopen</button> ';
+      btns += '<button class="warnb" data-a="reset">Reset</button>';
+      want.push({ key: 'r|' + a.id, id: a.id, cls: paused ? 'paused' : done ? 'done' : '', cells: [
+        ['id', esc(a.id)],
+        ['', '<button class="linkish" data-a="log" title="Show the record">' + esc(a.name) + '</button>'],
+        ['', esc(a.cls)], ['', esc(a.ver)], ['', st],
+        ['num', (left == null ? '–' : mmss(left)) + (a.extraMin ? ' <span class="upd">(' + (a.extraMin > 0 ? '+' : '') + a.extraMin + ' min)</span>' : '')],
+        ['num', a.answered + (a.total ? ' / ' + a.total : '')],
+        ['num opt', a.deps ? '<span class="stale">' + a.deps + '</span>' : '0'],
+        ['num opt', stale ? '<span class="stale">' + ago(a.seen, now) + '</span>' : ago(a.seen, now)],
+        ['num opt', String(a.pcs)],
+        ['num', typeof a.score === 'number' ? '<b>' + a.score + '</b> / ' + a.outOf : '–'],
+        ['acts', btns]] });
+      if (open[a.id]) want.push({ key: 'd|' + a.id, id: a.id, cls: 'detail', cells: [['', ''], ['', (a.secs ? '<b>Sections:</b> ' + esc(a.secs) + '<br>' : '') +
+        '<b>Events:</b> ' + esc(a.events || '–') + '<br><b>Left the page:</b> ' + esc(a.depLog || 'never'), 11]] });
+    });
+    // Change only what changed, so that buttons stay where they are between updates.
+    var old = {};
+    [].slice.call(tb.children).forEach(function (tr) { old[tr.dataset.key] = tr; });
+    var prev = null;
+    want.forEach(function (w) {
+      var tr = old[w.key];
+      delete old[w.key];
+      if (!tr) { tr = document.createElement('tr'); tr.dataset.key = w.key; tr.dataset.id = w.id; }
+      if (tr.className !== w.cls) tr.className = w.cls;
+      while (tr.children.length > w.cells.length) tr.removeChild(tr.lastChild);
+      w.cells.forEach(function (c, i) {
+        var td = tr.children[i] || tr.appendChild(document.createElement('td'));
+        if (td.className !== c[0]) td.className = c[0];
+        if (c[2]) td.colSpan = c[2];
+        if (td.html !== c[1]) { td.innerHTML = c[1]; td.html = c[1]; }
+      });
+      var at = prev ? prev.nextSibling : tb.firstChild;
+      if (at !== tr) tb.insertBefore(tr, at);
+      prev = tr;
+    });
+    Object.keys(old).forEach(function (k) { tb.removeChild(old[k]); });
+  }
+  var holding = false;
+  $('#rows').addEventListener('pointerdown', function () { holding = true; });
+  document.addEventListener('pointerup', function () { setTimeout(function () { holding = false; }, 0); });
+  document.addEventListener('pointercancel', function () { holding = false; });
+
+  $('#rows').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-a]'); if (!b) return;
+    var id = b.closest('tr').dataset.id, a = (data.attempts.filter(function (x) { return x.id === id; })[0]) || {};
+    var who = a.name + ' (' + id + ')';
+    switch (b.dataset.a) {
+      case 'log': open[id] = !open[id]; rows(); return;
+      case 'pause': return act('pause', { id: id });
+      case 'resume': return act('resume', { id: id });
+      case 'time': return act('time', { id: id, min: 5 });
+      case 'submit': return act('submit', { id: id }, 'Submit the exam of ' + who + ' now, with the answers saved so far?');
+      case 'reopen': return act('reopen', { id: id }, 'Reopen the exam of ' + who + '? It comes back paused; press Resume when the student is ready.');
+      case 'reset': return act('reset', { id: id }, 'Reset ' + who + '? Their answers are kept in the Sheet, but they start again from the beginning, possibly with another version.');
+    }
+  });
+  $('#newpin').addEventListener('click', function () { act('pin', { pin: 'new' }, data && data.pin ? 'Make a new PIN? The old one stops working for students who have not started yet.' : null); });
+  $('#closepin').addEventListener('click', function () { act('pin', { pin: 'close' }, 'Close the exam? Nobody can start or move to another computer until you make a new PIN. Students already in the exam carry on.'); });
+  $('#pauseall').addEventListener('click', function () { var c = $('#fcls').value; act('pauseAll', { cls: c }, 'Pause every student' + (c ? ' in class ' + c : '') + ' who is in progress?'); });
+  $('#resumeall').addEventListener('click', function () { var c = $('#fcls').value; act('resumeAll', { cls: c }, 'Resume every paused student' + (c ? ' in class ' + c : '') + '?'); });
+  $('#refresh').addEventListener('click', function () { act('check'); });
+  $('#fcls').addEventListener('change', rows);
+  $('#fq').addEventListener('input', rows);
+  $('#showpin').addEventListener('click', function () {
+    if (!data) return;
+    var d = document.createElement('div');
+    d.className = 'big';
+    d.innerHTML = '<div class="l">Exam PIN</div><div class="p">' + esc(data.pin || '–') + '</div><div class="u">' + esc(location.host + location.pathname.replace(/teacher\.html$/, '')) + '</div>';
+    d.addEventListener('click', function () { d.remove(); });
+    document.body.appendChild(d);
+  });
+  setInterval(rows, 1000);
+
+  if (pass) load(false);
+})();
+</script>
+</body>
+</html>

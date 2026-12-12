@@ -287,8 +287,4 @@ table.mx .stepq{display:block;font-family:var(--serif);font-weight:400;font-styl
 .trio figcaption small{display:block;font-size:.86em;color:var(--faint);margin-top:.25em}
 body.presenting .trio .im{height:25vh}
 @media (max-width:700px){.trio{grid-template-columns:1fr}.trio .im{height:14em}}
-
-/* labelled flow rows (presentation 2, slide 13) */
-.flowlab{font-size:.74em;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:.2em!important;margin-bottom:.35em!important}
-.flowlab + .flow{margin-bottom:.7em}
 .appx a{overflow-wrap:anywhere}
